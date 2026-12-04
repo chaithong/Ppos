@@ -16,6 +16,7 @@ using System.Reflection;
 using System.Windows.Forms;
 using ZXing;
 using ZXing.SkiaSharp;
+using System.Management;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace Ppos.Class
@@ -63,7 +64,7 @@ namespace Ppos.Class
                 gen_trx_no( inv_sale,  trx_no,  id_member,  dec_point,  inc_point,  transfer,  cash,  cash_change, Class_Parameter.inv_bar).GeneratePdf(path_save);
 
                 // สั่งปริ้น
-                if(Class_Parameter.inv_print_name != string.Empty && Class_Parameter.inv_print_name != "ไม่ปริ้น")
+                if(Class_Parameter.inv_print_name != string.Empty && Class_Parameter.inv_print_name != Class_Parameter.inv_not_print)
                 {
                     PrintPdfFile(path_save, Class_Parameter.inv_print_name);
                 }
@@ -400,7 +401,7 @@ namespace Ppos.Class
                                             // ตัวหนา
                                             if (Class_Parameter.inv_sum_bold)
                                             {
-                                                table.Cell().PaddingVertical(2).Text("จำนวนรวม").FontSize(Class_Parameter.inv_sum_fontsize).Bold();
+                                                table.Cell().PaddingVertical(2).Text("รวม").FontSize(Class_Parameter.inv_sum_fontsize).Bold();
                                                 table.Cell().PaddingVertical(2).AlignRight().Text(qtyTotal.ToString("#,##0.###")).FontSize(Class_Parameter.inv_sum_fontsize).Bold();
                                                 table.Cell().PaddingVertical(2).AlignRight().Text(priceTotal.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize).Bold();
 
@@ -443,7 +444,7 @@ namespace Ppos.Class
                                             }
                                             else
                                             {
-                                                table.Cell().PaddingVertical(2).Text("จำนวนรวม").FontSize(Class_Parameter.inv_sum_fontsize);
+                                                table.Cell().PaddingVertical(2).Text("รวม").FontSize(Class_Parameter.inv_sum_fontsize);
                                                 table.Cell().PaddingVertical(2).AlignRight().Text(qtyTotal.ToString("#,##0.###")).FontSize(Class_Parameter.inv_sum_fontsize);
                                                 table.Cell().PaddingVertical(2).AlignRight().Text(priceTotal.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize);
 
@@ -514,9 +515,13 @@ namespace Ppos.Class
                                                 {
                                                     table.Cell().ColumnSpan(2).PaddingVertical(2).Text("เงินสด").FontSize(Class_Parameter.inv_sum_fontsize).Bold();
                                                     table.Cell().PaddingVertical(2).AlignRight().Text(cash.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize).Bold();
-                                                    // เงินทอน                                   
-                                                    table.Cell().ColumnSpan(2).PaddingVertical(2).Text("เงินทอน").FontSize(Class_Parameter.inv_sum_fontsize).Bold();
-                                                    table.Cell().PaddingVertical(2).AlignRight().Text(cash_change.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize).Bold();
+                                                    // เงินทอน
+                                                    if(cash_change >0)
+                                                    {
+                                                        table.Cell().ColumnSpan(2).PaddingVertical(2).Text("เงินทอน").FontSize(Class_Parameter.inv_sum_fontsize).Bold();
+                                                        table.Cell().PaddingVertical(2).AlignRight().Text(cash_change.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize).Bold();
+
+                                                    }
 
                                                 }
                                             }
@@ -533,9 +538,13 @@ namespace Ppos.Class
                                                 {
                                                     table.Cell().ColumnSpan(2).PaddingVertical(2).Text("เงินสด").FontSize(Class_Parameter.inv_sum_fontsize);
                                                     table.Cell().PaddingVertical(2).AlignRight().Text(cash.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize);
-                                                    // เงินทอน                                   
-                                                    table.Cell().ColumnSpan(2).PaddingVertical(2).Text("เงินทอน").FontSize(Class_Parameter.inv_sum_fontsize);
-                                                    table.Cell().PaddingVertical(2).AlignRight().Text(cash_change.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize);
+                                                    // เงินทอน
+                                                    if(cash_change > 0)
+                                                    {
+                                                        table.Cell().ColumnSpan(2).PaddingVertical(2).Text("เงินทอน").FontSize(Class_Parameter.inv_sum_fontsize);
+                                                        table.Cell().PaddingVertical(2).AlignRight().Text(cash_change.ToString(Class_Parameter.inv_point_0 ? "#,##0.00" : "#,##0.##")).FontSize(Class_Parameter.inv_sum_fontsize);
+
+                                                    }
 
                                                 }
                                             }
@@ -628,12 +637,12 @@ namespace Ppos.Class
                                                             // ตัวหนา
                                                             if (Class_Parameter.inv_pro_bold)
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text(dr["pro_desc"].ToString()).FontSize(Class_Parameter.inv_pro_fontsize).Bold();
+                                                                col.Item().PaddingTop(2).AlignLeft().Text(dr["pro_desc"].ToString()).FontSize(Class_Parameter.inv_pro_fontsize).Bold();
 
                                                             }
                                                             else
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text(dr["pro_desc"].ToString()).FontSize(Class_Parameter.inv_pro_fontsize);
+                                                                col.Item().PaddingTop(2).AlignLeft().Text(dr["pro_desc"].ToString()).FontSize(Class_Parameter.inv_pro_fontsize);
 
                                                             }
                                                         }
@@ -644,11 +653,11 @@ namespace Ppos.Class
                                                     // ตัวหนา
                                                     if (Class_Parameter.inv_pro_bold)
                                                     {
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ซื้อเสื้อ 2 ตัว ลด 50 บาท").FontSize(Class_Parameter.inv_pro_fontsize).Bold();
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("ซื้อเสื้อ 2 ตัว ลด 50 บาท").FontSize(Class_Parameter.inv_pro_fontsize).Bold();
                                                     }
                                                     else
                                                     {
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ซื้อเสื้อ 2 ตัว ลด 50 บาท").FontSize(Class_Parameter.inv_pro_fontsize);
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("ซื้อเสื้อ 2 ตัว ลด 50 บาท").FontSize(Class_Parameter.inv_pro_fontsize);
                                                     }
 
                                                 }
@@ -696,12 +705,12 @@ namespace Ppos.Class
                                                             // ต้วหนา
                                                             if (Class_Parameter.inv_member_bold)
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) + dec_point - inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) + dec_point - inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                             }
                                                             else
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) + dec_point - inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) + dec_point - inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                             }
                                                         }
@@ -710,12 +719,12 @@ namespace Ppos.Class
                                                             // ต้วหนา
                                                             if (Class_Parameter.inv_member_bold)
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) - dec_point + inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) - dec_point + inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                             }
                                                             else
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) - dec_point + inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือ : " + (Convert.ToInt32(dt_member.Rows[0]["point_balance"]) - dec_point + inc_point).ToString()).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                             }
                                                         }
@@ -729,12 +738,12 @@ namespace Ppos.Class
                                                                     // ต้วหนา
                                                                     if (Class_Parameter.inv_member_bold)
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ใช้แต้ม : -" + dec_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("ใช้แต้ม : -" + dec_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                                     }
                                                                     else
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ใช้แต้ม : -" + dec_point).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("ใช้แต้ม : -" + dec_point).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                                     }
                                                                 }
@@ -743,12 +752,12 @@ namespace Ppos.Class
                                                                     // ต้วหนา
                                                                     if (Class_Parameter.inv_member_bold)
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("คืนแต้ม : +" + dec_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("คืนแต้ม : +" + dec_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                                     }
                                                                     else
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("คืนแต้ม : +" + dec_point).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("คืนแต้ม : +" + dec_point).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                                     }
                                                                 }
@@ -760,12 +769,12 @@ namespace Ppos.Class
                                                                     // ต้วหนา
                                                                     if (Class_Parameter.inv_member_bold)
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ได้แต้ม : +" + inc_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("ได้แต้ม : +" + inc_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                                     }
                                                                     else
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ได้แต้ม : +" + inc_point).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("ได้แต้ม : +" + inc_point).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                                     }
                                                                 }
@@ -774,12 +783,12 @@ namespace Ppos.Class
                                                                     // ต้วหนา
                                                                     if (Class_Parameter.inv_member_bold)
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ดึงแต้ม : -" + inc_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("ดึงแต้ม : -" + inc_point).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                                     }
                                                                     else
                                                                     {
-                                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ดึงแต้ม : -" + inc_point).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                        col.Item().PaddingTop(2).AlignLeft().Text("ดึงแต้ม : -" + inc_point).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                                     }
                                                                 }
@@ -788,12 +797,12 @@ namespace Ppos.Class
                                                             // ต้วหนา
                                                             if (Class_Parameter.inv_member_bold)
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือสุทธิ : " + dt_member.Rows[0]["point_balance"].ToString()).FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                                col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือสุทธิ : " + dt_member.Rows[0]["point_balance"].ToString()).FontSize(Class_Parameter.inv_member_fontsize).Bold();
 
                                                             }
                                                             else
                                                             {
-                                                                col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือสุทธิ : " + dt_member.Rows[0]["point_balance"].ToString()).FontSize(Class_Parameter.inv_member_fontsize);
+                                                                col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือสุทธิ : " + dt_member.Rows[0]["point_balance"].ToString()).FontSize(Class_Parameter.inv_member_fontsize);
 
                                                             }
                                                         }
@@ -816,17 +825,17 @@ namespace Ppos.Class
                                                     if (Class_Parameter.inv_member_bold)
                                                     {
 
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือ : 200").FontSize(Class_Parameter.inv_member_fontsize).Bold();
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ใช้แต้ม : -100").FontSize(Class_Parameter.inv_member_fontsize).Bold();
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ได้แต้ม : +10").FontSize(Class_Parameter.inv_member_fontsize).Bold();
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือสุทธิ : 110").FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือ : 200").FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("ใช้แต้ม : -100").FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("ได้แต้ม : +10").FontSize(Class_Parameter.inv_member_fontsize).Bold();
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือสุทธิ : 110").FontSize(Class_Parameter.inv_member_fontsize).Bold();
                                                     }
                                                     else
                                                     {
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือ : 200").FontSize(Class_Parameter.inv_member_fontsize);
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ใช้แต้ม : -100").FontSize(Class_Parameter.inv_member_fontsize);
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("ได้แต้ม : +10").FontSize(Class_Parameter.inv_member_fontsize);
-                                                        col.Item().PaddingTop(2).PaddingLeft(5).AlignLeft().Text("แต้มคงเหลือสุทธิ : 110").FontSize(Class_Parameter.inv_member_fontsize);
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือ : 200").FontSize(Class_Parameter.inv_member_fontsize);
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("ใช้แต้ม : -100").FontSize(Class_Parameter.inv_member_fontsize);
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("ได้แต้ม : +10").FontSize(Class_Parameter.inv_member_fontsize);
+                                                        col.Item().PaddingTop(2).AlignLeft().Text("แต้มคงเหลือสุทธิ : 110").FontSize(Class_Parameter.inv_member_fontsize);
                                                     }
 
                                                 }
@@ -912,32 +921,69 @@ namespace Ppos.Class
                 return null!;
             }
         }
-
         public static void PrintPdfFile(string pdfPath, string printerName)
         {
             try
             {
                 using (var document = PdfDocument.Load(pdfPath))
                 {
-                    using (var printDocument = document.CreatePrintDocument())
+                    if (document.PageCount == 0) return;
+
+                    using (var printDocument = document.CreatePrintDocument(PdfPrintMode.ShrinkToMargin))
                     {
-                        // ระบุชื่อเครื่องพิมพ์
-                        printDocument.PrinterSettings.PrinterName = printerName;
+                        if (!string.IsNullOrEmpty(printerName))
+                        {
+                            printDocument.PrinterSettings.PrinterName = printerName;
+                        }
 
-                        // ซ่อนหน้าต่างแสดงสถานะการพิมพ์
+                        // 1. คำนวณขนาดเริ่มต้นจากหน้าแรก (หน่วย Point -> 1/100 นิ้ว)
+                        PaperSize initialSize = CalculateReceiptPaperSize(document.PageSizes[0], Class_Parameter.inv_width);
+                        printDocument.DefaultPageSettings.PaperSize = initialSize;
+                        printDocument.DefaultPageSettings.Landscape = false;
+                        printDocument.DefaultPageSettings.Margins = new Margins(0, 0, 0, 0);
+
+                        int currentPageIndex = 0;
+
+                        // 2. คำนวณความสูงใหม่แบบหน้าต่อหน้า (รองรับกรณีพิมพ์หลายใบเสร็จพร้อมกัน)
+                        printDocument.QueryPageSettings += (sender, e) =>
+                        {
+                            if (currentPageIndex < document.PageCount)
+                            {
+                                e.PageSettings.PaperSize = CalculateReceiptPaperSize(document.PageSizes[currentPageIndex], Class_Parameter.inv_width);
+                                currentPageIndex++;
+                            }
+
+                            e.PageSettings.Landscape = false;
+                            e.PageSettings.Margins = new Margins(0, 0, 0, 0);
+                        };
+
                         printDocument.PrintController = new StandardPrintController();
-
-                        // สั่งพิมพ์ทันที
                         printDocument.Print();
                     }
                 }
             }
-            catch (Exception ex)
+            catch
             {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
 
+            }
+           
         }
+
+        private static PaperSize CalculateReceiptPaperSize(SizeF pdfPageSizeInPoints, double targetWidthMm)
+        {
+            // แปลงความกว้างเป้าหมายจาก mm เป็น 1/100 นิ้ว
+            double targetWidthHundredthsInch = (targetWidthMm / 25.4) * 100.0;
+
+            // คำนวณอัตราส่วน (สูง / กว้าง) ของไฟล์ PDF ต้นฉบับ
+            double aspectRatio = pdfPageSizeInPoints.Height / pdfPageSizeInPoints.Width;
+
+            // หาความสูงใหม่ให้ได้สัดส่วนพอดีกับความกว้างกระดาษใบเสร็จ (บวกเผื่อขอบล่างเล็กน้อย 5 หน่วยป้องกันตัดชิดตัวอักษรเกินไป)
+            int width = (int)Math.Round(targetWidthHundredthsInch);
+            int height = (int)Math.Round(targetWidthHundredthsInch * aspectRatio) + 5;
+
+            return new PaperSize("AutoReceipt", width, height);
+        }
+      
         public static byte[] GenerateQrCodeBytes(string content)
         {
             try

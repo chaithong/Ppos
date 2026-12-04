@@ -418,7 +418,7 @@
             pictureBox.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox.TabIndex = 2;
             pictureBox.TabStop = false;
-            pictureBox.Click += pictureBox_Click;
+            pictureBox.MouseClick += pictureBox_MouseClick;
             // 
             // tableLayoutPanel_top
             // 

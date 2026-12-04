@@ -225,6 +225,7 @@ namespace Ppos
             {
                 if (e.CloseReason == CloseReason.UserClosing)
                 {
+                   
                     if (MessageBox.Show("ต้องการออกจากโปรแกรมใช่หรือไม่ ?", "ออกโปรแกรม", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.Cancel)
                     {
                         e.Cancel = true; // ยกเลิกการปิด
@@ -329,6 +330,11 @@ namespace Ppos
         {
             try
             {
+                if (Class_Parameter.Active && !Class_Parameter.runbackground)
+                {
+                    Form_Sale form_Sale = new Form_Sale();
+                    submenu_click(form_Sale, button_sale);
+                }
                 return;
 
                 // pictureBox_logo.Enabled = false;
@@ -841,7 +847,7 @@ namespace Ppos
             {
                 if (Class_Parameter.Active && !Class_Parameter.runbackground)
                 {
-                    Form_Point_Trans form_Point_Trans = new Form_Point_Trans();
+                    Form_Point form_Point_Trans = new Form_Point();
                     submenu_click(form_Point_Trans, (Button)sender);
                 }
             }
@@ -856,6 +862,21 @@ namespace Ppos
             {
 
                 menu_click(panel_report);
+            }
+            catch
+            {
+
+            }
+        }
+        private void button_report_all_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Class_Parameter.Active && !Class_Parameter.runbackground)
+                {
+                    Form_Report_All form_Report_All = new Form_Report_All();
+                    submenu_click(form_Report_All, (Button)sender);
+                }
             }
             catch
             {
@@ -877,13 +898,13 @@ namespace Ppos
 
             }
         }
-        private void button_report_trans_Click(object sender, EventArgs e)
+        private void button_report_cost_Click(object sender, EventArgs e)
         {
             try
             {
                 if (Class_Parameter.Active && !Class_Parameter.runbackground)
                 {
-                    Form_Report_Trans form_Report_Trans = new Form_Report_Trans();
+                    Form_Report_Cost form_Report_Trans = new Form_Report_Cost();
                     submenu_click(form_Report_Trans, (Button)sender);
                 }
             }
@@ -892,6 +913,40 @@ namespace Ppos
 
             }
         }
+        private void button_report_adjust_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Class_Parameter.Active && !Class_Parameter.runbackground)
+                {
+                    Form_Report_Adjust form_Report_Adjust = new Form_Report_Adjust();
+                    submenu_click(form_Report_Adjust, (Button)sender);
+                }
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void button_report_profit_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Class_Parameter.Active && !Class_Parameter.runbackground)
+                {
+                    Form_Report_Profit form_Report_Profit = new Form_Report_Profit();
+                    submenu_click(form_Report_Profit, (Button)sender);
+                }
+            }
+            catch
+            {
+
+            }
+        }
+       
+      
+
         private void button_setting_Click(object sender, EventArgs e)
         {
             try

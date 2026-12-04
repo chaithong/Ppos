@@ -219,11 +219,7 @@ namespace Ppos.Class
                             {
                                 for (int i = 0; i < dt.Rows.Count; i++)
                                 {
-                                    if (dt.Rows[i]["title"].ToString() == "print")
-                                    {
-                                        Class_Parameter.inv_print = Convert.ToBoolean(dt.Rows[i]["desc"].ToString());
-                                    }
-                                    else if (dt.Rows[i]["title"].ToString() == "print_name")
+                                    if (dt.Rows[i]["title"].ToString() == "print_name")
                                     {
                                         Class_Parameter.inv_print_name = dt.Rows[i]["desc"].ToString()!;
                                     }

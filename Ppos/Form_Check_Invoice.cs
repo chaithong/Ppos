@@ -260,6 +260,11 @@ namespace Ppos
                 if (backgroundWorker_search.IsBusy)
                 {
                     backgroundWorker_search.CancelAsync();
+                    while (backgroundWorker_search.IsBusy)
+                    {
+                        // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                        System.Windows.Forms.Application.DoEvents();
+                    }
                 }
                 count_search = 0;
                 if (!timer_search.Enabled)
@@ -444,7 +449,8 @@ namespace Ppos
                                 Math.Round(Convert.ToDouble(dt.Rows[i]["discount_member"]), 2).ToString("#,##0.##"),
                                 Math.Round(Convert.ToDouble(dt.Rows[i]["discount_custom"]), 2).ToString("#,##0.##"),
                                 Math.Round(Convert.ToDouble(dt.Rows[i]["discount_point"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["discount_round"]), 2).ToString("#,##0.##"),
+                              //  Math.Round(Convert.ToDouble(dt.Rows[i]["discount_round"]),2).ToString("#,##0.##"),
+                              ( Math.Round(Convert.ToDouble(dt.Rows[i]["price_sum"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_promotion"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_member"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_custom"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_point"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["price_net"]))).ToString("0.##"),
                                 Math.Round(Convert.ToDouble(dt.Rows[i]["price_net"]), 2).ToString("#,##0.##"),
                                 Math.Round(Convert.ToDouble(dt.Rows[i]["pay_cash"]), 2).ToString("#,##0.##"),
                                 Math.Round(Convert.ToDouble(dt.Rows[i]["pay_transfer"]), 2).ToString("#,##0.##"),
@@ -508,6 +514,11 @@ namespace Ppos
                     if (backgroundWorker_search.IsBusy)
                     {
                         backgroundWorker_search.CancelAsync();
+                        while (backgroundWorker_search.IsBusy)
+                        {
+                            // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                            System.Windows.Forms.Application.DoEvents();
+                        }
                     }
 
                     Class_Parameter.runbackground = true;
@@ -535,6 +546,11 @@ namespace Ppos
                     if (backgroundWorker_search.IsBusy)
                     {
                         backgroundWorker_search.CancelAsync();
+                        while (backgroundWorker_search.IsBusy)
+                        {
+                            // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                            System.Windows.Forms.Application.DoEvents();
+                        }
                     }
 
                     Class_Parameter.runbackground = true;
@@ -585,6 +601,11 @@ namespace Ppos
                     if (backgroundWorker_search.IsBusy)
                     {
                         backgroundWorker_search.CancelAsync();
+                        while (backgroundWorker_search.IsBusy)
+                        {
+                            // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                            System.Windows.Forms.Application.DoEvents();
+                        }
                     }
 
                     Class_Parameter.runbackground = true;
@@ -672,6 +693,11 @@ namespace Ppos
                 if (backgroundWorker_search.IsBusy)
                 {
                     backgroundWorker_search.CancelAsync();
+                    while (backgroundWorker_search.IsBusy)
+                    {
+                        // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                        System.Windows.Forms.Application.DoEvents();
+                    }
                 }
 
                 Class_Parameter.runbackground = true;

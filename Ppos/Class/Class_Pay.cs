@@ -17,9 +17,9 @@ namespace Ppos.Class
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
                         // ส่วนลด แต้ม
-                        if(point >0 && price_net_effective_member() >0)
+                        if (point > 0 && price_net_effective_member() > 0)
                         {
-                           
+
                             // update discount_point
                             cmd_sqlite.CommandText = "UPDATE Invoice_Body_Temp SET discount_point = " + point / price_net_effective_member() + " * price_net " +
                                                      "WHERE void = false and hole = false and effective_member = true";
@@ -32,7 +32,7 @@ namespace Ppos.Class
                         }
                         double p_net = price_net();
                         // ส่วนลดท้ายบิล
-                        if(Form_Pay.discount_price != string.Empty)
+                        if (Form_Pay.discount_price != string.Empty)
                         {
                             if (Convert.ToDouble(Form_Pay.discount_price) > 0)
                             {
@@ -47,7 +47,7 @@ namespace Ppos.Class
                                 cmd_sqlite.ExecuteNonQuery();
                             }
                         }
-                       
+
                         p_net = price_net();
                         // ส่วนลดปัดเศษ                              
                         if (Form_Sale.discount_round > 0 && p_net > 0)
@@ -65,92 +65,97 @@ namespace Ppos.Class
                             cmd_sqlite.ExecuteNonQuery();
                         }
                         // ภาษี
-                        cmd_sqlite.CommandText = "UPDATE Invoice_Body_Temp set "+
-                                                  "price_non_vat = abs(case when sale_vat = false then price_net else 0 end), "+
-                                                  "price_vat = abs(case when sale_vat = true then price_net / ("+((Convert.ToDouble(Class_Parameter.vat_rate) / 100)+1)+") else 0 end), "+
-                                                  "vat = abs(case when sale_vat = true then price_net / "+ ((Convert.ToDouble(Class_Parameter.vat_rate) / 100) + 1) + " * "+ (Convert.ToDouble(Class_Parameter.vat_rate) / 100) + " else 0 end) "+
+                        cmd_sqlite.CommandText = "UPDATE Invoice_Body_Temp set " +
+                                                  "price_non_vat = abs(case when sale_vat = false then price_net else 0 end), " +
+                                                  "price_vat = abs(case when sale_vat = true then price_net / (" + ((Convert.ToDouble(Class_Parameter.vat_rate) / 100) + 1) + ") else 0 end), " +
+                                                  "vat = abs(case when sale_vat = true then price_net / " + ((Convert.ToDouble(Class_Parameter.vat_rate) / 100) + 1) + " * " + (Convert.ToDouble(Class_Parameter.vat_rate) / 100) + " else 0 end) " +
                                                   "where void = false and hole = false";
                         cmd_sqlite.ExecuteNonQuery();
 
-                        string trx_no = Class_Tax_Invoice.Generate();
-                        // adjust qty
-                        cmd_sqlite.CommandText = @"SELECT ibt.item_barcode,ibt.qty_small,sum(ibt.item_qty) as qty,ibt.item_cost_avg
+                        // ทดสอบหลายบิล
+                       // for (int inv = 0; inv < 100; inv++)
+                        {
+
+
+                            string trx_no = Class_Tax_Invoice.Generate();
+                            // adjust qty
+                            cmd_sqlite.CommandText = @"SELECT ibt.item_barcode,ibt.qty_small,sum(ibt.item_qty) as qty,ibt.item_cost_avg
                                                    from Invoice_Body_Temp ibt 
                                                    where ibt.void = false and ibt.hole = false
                                                    group by ibt.item_barcode ,ibt.qty_small ,ibt.item_cost_avg  ";
 
-                        SQLiteDataReader reader = cmd_sqlite.ExecuteReader();
-                        System.Data.DataTable dt = new System.Data.DataTable();
-                        dt.Load(reader);
-                        if (dt.Rows.Count > 0)
-                        {
-                            for (int i = 0; i < dt.Rows.Count; i++)
+                            SQLiteDataReader reader = cmd_sqlite.ExecuteReader();
+                            System.Data.DataTable dt = new System.Data.DataTable();
+                            dt.Load(reader);
+                            if (dt.Rows.Count > 0)
                             {
-                                Class_Item_Adjust.Decrease(
-                                    dt.Rows[i]["item_barcode"].ToString()!,
-                                    dt.Rows[i]["qty_small"].ToString()!,
-                                    dt.Rows[i]["qty"].ToString()!,
-                                    dt.Rows[i]["item_cost_avg"].ToString()!,
-                                    "บิลขาย",
-                                    trx_no
-                                    );
-                            }
-                        }
-                        int inc_point = increase_point();
-                        // update point member
-                        if (Form_Sale.id_member != "")
-                        {
-                            // ถ้าใช้ point จะลด point
-                            if (point > 0)
-                            {
-                                Class_Member_Detail.decrease_point(Form_Sale.id_member,
-                                        price_net(),
-                                        price_net_ineffective_member(),
-                                        price_net_effective_member(),
-                                        point,
-                                        "ใช้แต้ม",
-                                        trx_no);
-                            }
-                            // ถ้ามีสินค้าที่มีผลกับสมาชิก
-                            if (price_net_effective_member() > 0)
-                            {
-                                // ถ้าผลรวมตามเงื่อนไขสมาชิกแล้วได้มากกว่า 1 แต้ม
-                                if (inc_point > 0)
+                                for (int i = 0; i < dt.Rows.Count; i++)
                                 {
-                                    Class_Member_Detail.increase_point(Form_Sale.id_member, 
-                                        price_net(),
-                                        price_net_ineffective_member(), 
-                                        price_net_effective_member(),
-                                        inc_point,
-                                        "ได้แต้ม",
-                                        trx_no);
-
+                                    Class_Item_Adjust.Decrease(
+                                        dt.Rows[i]["item_barcode"].ToString()!,
+                                        dt.Rows[i]["qty_small"].ToString()!,
+                                        dt.Rows[i]["qty"].ToString()!,
+                                        dt.Rows[i]["item_cost_avg"].ToString()!,
+                                        "บิลขาย",
+                                        trx_no
+                                        );
                                 }
                             }
-                        }
-                        // insert head
-                        cmd_sqlite.CommandText = @"insert into Invoice_Head
+                            int inc_point = increase_point();
+                            // update point member
+                            if (Form_Sale.id_member != "")
+                            {
+                                // ถ้าใช้ point จะลด point
+                                if (point > 0)
+                                {
+                                    Class_Member_Detail.decrease_point(Form_Sale.id_member,
+                                            price_net(),
+                                            price_net_ineffective_member(),
+                                            price_net_effective_member(),
+                                            point,
+                                            "ใช้แต้ม",
+                                            trx_no);
+                                }
+                                // ถ้ามีสินค้าที่มีผลกับสมาชิก
+                                if (price_net_effective_member() > 0)
+                                {
+                                    // ถ้าผลรวมตามเงื่อนไขสมาชิกแล้วได้มากกว่า 1 แต้ม
+                                    if (inc_point > 0)
+                                    {
+                                        Class_Member_Detail.increase_point(Form_Sale.id_member,
+                                            price_net(),
+                                            price_net_ineffective_member(),
+                                            price_net_effective_member(),
+                                            inc_point,
+                                            "ได้แต้ม",
+                                            trx_no);
+
+                                    }
+                                }
+                            }
+                            // insert head
+                            cmd_sqlite.CommandText = @"insert into Invoice_Head
                                                   (created_by,created_date,updated_by,updated_date,status,trx_no,item_qty,price_sum,id_member,percent_discount_member,point_increase,discount_promotion,discount_member,discount_custom,discount_point,discount_round,price_net,pay_cash,pay_transfer,change,price_non_vat,price_vat,vat,void_date,return_date,trx_no_reference)
-                                                  SELECT '"+Class_Parameter.User_Login+@"',
+                                                  SELECT '" + Class_Parameter.User_Login + @"',
                                                   datetime('now', 'localtime'),
                                                   '',
                                                   '',
                                                   'C',
-                                                  '"+trx_no+@"',
+                                                  '" + trx_no + @"',
                                                   sum(item_qty), 
                                                   sum(item_price_sum),
                                                   id_member,
                                                   percent_discount_member,
-                                                  "+ increase_point() + @",
+                                                  " + increase_point() + @",
                                                   sum(discount_promotion),
                                                   sum(discount_member),
                                                   sum(discount_custom),
                                                   sum(discount_point),
                                                   sum(discount_round),
                                                   sum(price_net),
-                                                  "+cash+ @",
-                                                  "+transfer+@",
-                                                  "+change+@",
+                                                  " + cash + @",
+                                                  " + transfer + @",
+                                                  " + change + @",
                                                   sum(price_non_vat ), 
                                                   sum(price_vat),
                                                   sum(vat),
@@ -159,26 +164,29 @@ namespace Ppos.Class
                                                   ''
                                                   FROM Invoice_Body_Temp
                                                   WHERE void = false and hole = false";
-                        cmd_sqlite.ExecuteNonQuery();
+                            cmd_sqlite.ExecuteNonQuery();
 
-                        // insert body
-                        cmd_sqlite.CommandText = @"insert into Invoice_Body 
+                            // insert body
+                            cmd_sqlite.CommandText = @"insert into Invoice_Body 
                                                    (created_by,created_date,updated_by,updated_date,trx_no,void,return,small_barcode,item_barcode,item_code,item_name,item_qty,item_unit,item_price,item_price_sum,item_cost_avg,small_qty,qty_small,pro_id,pro_type,pro_desc,criterion_type,criterion_value,offer_type,offer_value,discount_type,repeat,discount_promotion,id_member,percent_discount_member,discount_member,discount_custom,discount_point,discount_round,price_net,price_non_vat,price_vat,vat,sale_vat,premium,effective_member)
-                                                  SELECT created_by, created_date, updated_by, updated_date,'"+trx_no+ @"', void, return, small_barcode, item_barcode, item_code, item_name, item_qty, item_unit, item_price, item_price_sum,item_cost_avg, small_qty, qty_small, pro_id, pro_type, pro_desc, criterion_type, criterion_value, offer_type, offer_value, discount_type, repeat, discount_promotion, id_member, percent_discount_member, discount_member, discount_custom, discount_point, discount_round, price_net, price_non_vat, price_vat, vat, sale_vat, premium, effective_member
+                                                  SELECT created_by, created_date, updated_by, updated_date,'" + trx_no + @"', void, return, small_barcode, item_barcode, item_code, item_name, item_qty, item_unit, item_price, item_price_sum,item_cost_avg, small_qty, qty_small, pro_id, pro_type, pro_desc, criterion_type, criterion_value, offer_type, offer_value, discount_type, repeat, discount_promotion, id_member, percent_discount_member, discount_member, discount_custom, discount_point, discount_round, price_net, price_non_vat, price_vat, vat, sale_vat, premium, effective_member
                                                   FROM Invoice_Body_Temp
                                                   WHERE hole = false";
-                        cmd_sqlite.ExecuteNonQuery();
+                            cmd_sqlite.ExecuteNonQuery();
 
-                        // ลบ temp
-                        cmd_sqlite.CommandText = @"DELETE from Invoice_Body_Temp WHERE hole = false";
-                        cmd_sqlite.ExecuteNonQuery();
+                           
 
+                           
+                            // สร้างในเสร็จ
+                            Class_Invoice.Generate(true, trx_no, Form_Sale.id_member, point, inc_point, transfer, cash, change);
+                        }
                         // ขายล่าสุด
                         Class_Last_Sale.last_sale();
                         // ขายดี
                         Class_Hot_Sale.hot_sale();
-                        // สร้างในเสร็จ
-                        Class_Invoice.Generate(true,trx_no, Form_Sale.id_member, point, inc_point, transfer, cash,  change);
+                        // ลบ temp
+                        cmd_sqlite.CommandText = @"DELETE from Invoice_Body_Temp WHERE hole = false";
+                        cmd_sqlite.ExecuteNonQuery();
                     }
                 }
             }

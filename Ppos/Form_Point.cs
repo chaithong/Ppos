@@ -17,7 +17,7 @@ using Excel = Microsoft.Office.Interop.Excel;
 
 namespace Ppos
 {
-    public partial class Form_Point_Trans : Form
+    public partial class Form_Point : Form
     {
         string set_member_total;
         string path_load;
@@ -28,7 +28,7 @@ namespace Ppos
         System.Data.DataTable dt, dt_trans;
         DateTime currentDate = DateTime.Now;
         BackgroundWorker worker;
-        public Form_Point_Trans()
+        public Form_Point()
         {
             InitializeComponent();
             try

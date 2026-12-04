@@ -378,7 +378,7 @@
             label1.Name = "label1";
             label1.Size = new Size(459, 91);
             label1.TabIndex = 2;
-            label1.Text = "มูลค่าสุทธิ";
+            label1.Text = "ราคาสุทธิ";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             label1.MouseEnter += label_enter;
             label1.MouseLeave += label_leave;

@@ -1,6 +1,6 @@
 ﻿namespace Ppos
 {
-    partial class Form_Point_Trans
+    partial class Form_Point
     {
         /// <summary>
         /// Required designer variable.

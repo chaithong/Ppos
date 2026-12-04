@@ -41,14 +41,15 @@ namespace Ppos
                 dataGridView_item.EnableHeadersVisualStyles = false;
                 dataGridView_item.MouseWheel += new MouseEventHandler(dataGridView_item_MouseWheel!);
 
-                this.Text = "บิล" + Form_Check_Invoice.trx_no_status + " " + Form_Check_Invoice.trx_no_detail;
+              // this.Text = "บิล" + Form_Check_Invoice.trx_no_status + " " + Form_Check_Invoice.trx_no_detail;
+                this.Text =  Form_Check_Invoice.trx_no_detail;
 
                 if (Form_Check_Invoice.trx_no_status == "ขาย")
                 {
                     button_void.Visible = true;
                     button_void.Image = Class_Image.resizeImage(Ppos.Properties.Resources.uncheck, new System.Drawing.Size(40, 40));
                 }
-
+                button_print.Image = Class_Image.resizeImage(Ppos.Properties.Resources.print, new System.Drawing.Size(30, 30));
 
             }
             catch
@@ -228,13 +229,18 @@ namespace Ppos
                                 label_dis_point.Text = dis_point.ToString("#,##0.##");
 
                                 dis_custom += Convert.ToDouble(dt.Rows[i]["discount_custom"]);
-                                label_dis_custom.Text = dis_custom.ToString("#,##0.##");
-
-                                dis_round += Convert.ToDouble(dt.Rows[i]["discount_round"]);
-                                label_dis_round.Text = dis_round.ToString("#,##0.##");
+                                label_dis_custom.Text = dis_custom.ToString("#,##0.##");                                
 
                                 price_net += Convert.ToDouble(dt.Rows[i]["price_net"]);
                                 label_price_net.Text = price_net.ToString("#,##0.##");
+
+                                dis_round = Convert.ToDouble(label_sum_price.Text) - 
+                                    Convert.ToDouble(label_dis_pro.Text) - 
+                                    Convert.ToDouble(label_dis_member.Text) - 
+                                    Convert.ToDouble(label_dis_point.Text) -
+                                    Convert.ToDouble(label_dis_custom.Text) - 
+                                    Convert.ToDouble(label_price_net.Text);
+                                label_dis_round.Text = dis_round.ToString("0.##");
 
 
                             }
@@ -446,7 +452,7 @@ namespace Ppos
         {
             try
             {
-                if (Class_Parameter.inv_print_name != "ไม่ปริ้น")
+                if (Class_Parameter.inv_print_name != Class_Parameter.inv_not_print)
                 {
                     button_print.Enabled = false;
                     backgroundWorker_print.RunWorkerAsync();

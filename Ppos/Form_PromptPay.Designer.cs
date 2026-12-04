@@ -365,6 +365,9 @@
             label_amount.Size = new Size(463, 80);
             label_amount.TabIndex = 1;
             label_amount.TextAlign = ContentAlignment.MiddleCenter;
+            label_amount.Click += label_amount_Click;
+            label_amount.MouseEnter += label_amount_MouseEnter;
+            label_amount.MouseLeave += label_amount_MouseLeave;
             // 
             // textBox_amount
             // 

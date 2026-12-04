@@ -162,7 +162,7 @@ namespace Ppos
             try
             {
                 search();
-                timer_show.Start();
+               // timer_show.Start();
 
             }
             catch

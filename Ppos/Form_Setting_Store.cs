@@ -49,7 +49,7 @@ namespace Ppos
                 }
                 else
                 {
-                    pictureBox.Image = Ppos.Properties.Resources.logo_Ppos;
+                    //   pictureBox.Image = Ppos.Properties.Resources.logo_Ppos;
                 }
                 Enabled(false);
                 getStore();
@@ -129,43 +129,43 @@ namespace Ppos
                 }
                 else
                 {
-                   // if (store_no.Text.Trim() != string.Empty)
-                  //  {
-                        if (store_name.Text.Trim() != string.Empty)
+                    // if (store_no.Text.Trim() != string.Empty)
+                    //  {
+                    if (store_name.Text.Trim() != string.Empty)
+                    {
+                        // ถ้ามีภาพ master
+                        if (System.IO.File.Exists(Form_Login.logo_path + @"\master.Png"))
                         {
-                            // ถ้ามีภาพ master
-                            if (System.IO.File.Exists(Form_Login.logo_path + @"\master.Png"))
+                            // ถ้ามีภาพเดิม ชื่อเดิมจะทำการลบก่อน
+                            if (System.IO.File.Exists(Form_Login.logo_path + @"\Logo.Png"))
                             {
-                                // ถ้ามีภาพเดิม ชื่อเดิมจะทำการลบก่อน
-                                if (System.IO.File.Exists(Form_Login.logo_path + @"\Logo.Png"))
-                                {
 
-                                    System.IO.File.Delete(Form_Login.logo_path + @"\Logo.Png");
-                                }
-                                // เปลี่ยนชื่อ master เป็น barcode
-                                System.IO.File.Move(Form_Login.logo_path + @"\master.Png", Form_Login.logo_path + @"\Logo.Png");
+                                System.IO.File.Delete(Form_Login.logo_path + @"\Logo.Png");
                             }
-                            insertStore();
-                            Enabled(false);
-                            // ปุ่มแก้ไข
-                            edit_save = true;
-                            button_edit_save.Image = Class_Image.resizeImage(Ppos.Properties.Resources.edits, new Size(50, 50));
-                            button_edit_save.Text = "แก้ไข";
+                            // เปลี่ยนชื่อ master เป็น barcode
+                            System.IO.File.Move(Form_Login.logo_path + @"\master.Png", Form_Login.logo_path + @"\Logo.Png");
+                        }
+                        insertStore();
+                        Enabled(false);
+                        // ปุ่มแก้ไข
+                        edit_save = true;
+                        button_edit_save.Image = Class_Image.resizeImage(Ppos.Properties.Resources.edits, new Size(50, 50));
+                        button_edit_save.Text = "แก้ไข";
 
-                            // ปิดปุ่มยกเลิก
-                            button_cancel.Enabled = false;
-                        }
-                        else
-                        {
-                            MessageBox.Show("กรุณากรองชื่อร้านก่อนบันทึก !!!", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            store_name.Focus();
-                        }
-                  /*  }
+                        // ปิดปุ่มยกเลิก
+                        button_cancel.Enabled = false;
+                    }
                     else
                     {
-                        MessageBox.Show("กรุณากรองรหัสร้านก่อนบันทึก !!!", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        store_no.Focus();
-                    }*/
+                        MessageBox.Show("กรุณากรองชื่อร้านก่อนบันทึก !!!", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        store_name.Focus();
+                    }
+                    /*  }
+                      else
+                      {
+                          MessageBox.Show("กรุณากรองรหัสร้านก่อนบันทึก !!!", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                          store_no.Focus();
+                      }*/
 
                 }
             }
@@ -196,7 +196,8 @@ namespace Ppos
                 }
                 else
                 {
-                    pictureBox.Image = Ppos.Properties.Resources.logo_Ppos;
+                    pictureBox.Image = null;
+                   // pictureBox.Image = Ppos.Properties.Resources.logo_Ppos;
                 }
 
                 getStore();
@@ -215,33 +216,57 @@ namespace Ppos
 
             }
         }
-
-        private void pictureBox_Click(object sender, EventArgs e)
+        private void pictureBox_MouseClick(object sender, MouseEventArgs e)
         {
             try
             {
-                OpenFileDialog openFileDialog = new OpenFileDialog();
-                openFileDialog.Title = "เลือกรูปภาพ Logo";
-                openFileDialog.Filter = "Image Files|*.png|Image Files|*.jpg";
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                if (e.Button == MouseButtons.Left)
                 {
-                    var bitmaps = new Bitmap(openFileDialog.FileName);
-                    var bitmap = resizeBitmap(bitmaps);
-                    if (bitmap is not null)
-                    {
-                        if (System.IO.File.Exists(Form_Login.logo_path + @"\master.Png"))
-                        {
-                            System.IO.File.Delete(Form_Login.logo_path + @"\master.Png");
-                        }
-                        Class_RoundedCorners.CreateRoundedCorners(bitmap, Corners).Save(Form_Login.logo_path + @"\master.Png", ImageFormat.Png);
+                    OpenFileDialog openFileDialog = new OpenFileDialog();
+                    openFileDialog.Title = "เลือกรูปภาพ Logo";
+                    openFileDialog.Filter = "Image Files|*.png|Image Files|*.jpg";
 
-                        pictureBox.Image = Class_RoundedCorners.CreateRoundedCorners(bitmap, Corners);
-                    }
-                    else
+                    if (openFileDialog.ShowDialog() == DialogResult.OK)
                     {
-                        pictureBox.Image = Ppos.Properties.Resources.picture;
+                        var bitmaps = new Bitmap(openFileDialog.FileName);
+                        var bitmap = resizeBitmap(bitmaps);
+                        if (bitmap is not null)
+                        {
+                            if (System.IO.File.Exists(Form_Login.logo_path + @"\master.Png"))
+                            {
+                                System.IO.File.Delete(Form_Login.logo_path + @"\master.Png");
+                            }
+                            Class_RoundedCorners.CreateRoundedCorners(bitmap, Corners).Save(Form_Login.logo_path + @"\master.Png", ImageFormat.Png);
+
+                            pictureBox.Image = Class_RoundedCorners.CreateRoundedCorners(bitmap, Corners);
+                        }
+                        else
+                        {
+                            pictureBox.Image = Ppos.Properties.Resources.picture;
+                        }
                     }
+                }
+                else if (e.Button == MouseButtons.Right)
+                {
+                    if(pictureBox.Image != null)
+                    {
+                        if(MessageBox.Show("ต้องการลบรูปภาพใช่หรือไม่ ?","แจ้งเตือน",MessageBoxButtons.OKCancel,MessageBoxIcon.Question) == DialogResult.OK)
+                        {
+                            // ลบ master
+                            if (System.IO.File.Exists(Form_Login.logo_path + @"\master.Png"))
+                            {
+                                System.IO.File.Delete(Form_Login.logo_path + @"\master.Png");
+                            }
+                            // ลบ logo
+                            if (System.IO.File.Exists(Form_Login.logo_path + @"\Logo.Png"))
+                            {
+                                System.IO.File.Delete(Form_Login.logo_path + @"\Logo.Png");
+                            }
+                            pictureBox.Image = null;
+                        }
+                       
+                    }
+                   
                 }
             }
             catch
@@ -249,6 +274,7 @@ namespace Ppos
 
             }
         }
+      
         public static Bitmap resizeBitmap(Bitmap bitmaps)
         {
             try
@@ -453,5 +479,7 @@ namespace Ppos
 
             }
         }
+
+      
     }
 }

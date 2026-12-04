@@ -581,13 +581,11 @@ namespace Ppos
                 {
                     cash = Convert.ToDouble(textBox_cash.Text.Replace(",", ""));
                 }
-              
                 Class_Pay.update_pay(cash,
-                                     Convert.ToDouble(label_transfer.Text.Replace(",", "")),
-                                     Convert.ToInt32(label_point.Text.Replace(",", "")),
-                                     Convert.ToDouble(label_change.Text.Replace(",", ""))
-                                     );
-                
+                                                    Convert.ToDouble(label_transfer.Text.Replace(",", "")),
+                                                    Convert.ToInt32(label_point.Text.Replace(",", "")),
+                                                    Convert.ToDouble(label_change.Text.Replace(",", ""))
+                                                    );
             }
             catch (Exception ex)
             {

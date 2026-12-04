@@ -1,9 +1,14 @@
 ﻿using Ppos.Class;
+using QuestPDF.Drawing;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Text;
 using System.Windows.Forms;
 
@@ -16,11 +21,13 @@ namespace Ppos
         public Form_PromptPay()
         {
             InitializeComponent();
-            button_confirm.Image = Class_Image.resizeImage(Ppos.Properties.Resources.sales, new Size(70, 70));
-            button_ok.Image = Class_Image.resizeImage(Ppos.Properties.Resources.edits, new Size(60, 60));
+
+
+            button_confirm.Image = Class_Image.resizeImage(Ppos.Properties.Resources.sales, new System.Drawing.Size(70, 70));
+            button_ok.Image = Class_Image.resizeImage(Ppos.Properties.Resources.edits, new System.Drawing.Size(60, 60));
             //  button_exit.Image = Class_Image.resizeImage(Ppos.Properties.Resources.exits, new Size(40, 40));
 
-           // 
+            // 
         }
 
 
@@ -53,8 +60,8 @@ namespace Ppos
                     if (double.TryParse(textBox_amount.Text, out double am))
                     {
                         if (am > 0)
-                        {                        
-                            Image qr = Class_PromptPay.Generate(Convert.ToDouble(textBox_amount.Text).ToString());
+                        {
+                            System.Drawing.Image qr = Class_PromptPay.Generate(Convert.ToDouble(textBox_amount.Text).ToString());
                             if (qr is not null)
                             {
                                 label_amount.Text = Convert.ToDouble(textBox_amount.Text).ToString("#,##0.##");
@@ -65,7 +72,7 @@ namespace Ppos
                             {
                                 MessageBox.Show("ไม่สามารถสร้าง QR Code ได้ !!", "ผิดพลาด", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
-                           
+
                         }
 
                     }
@@ -132,13 +139,13 @@ namespace Ppos
                             e.Handled = true;
                         }
                     }
-                   /* else if (dotIndex == -1)
-                    {
-                        if (txt.TextLength >= 5) // ไม่เกิน 5 หลัก
-                        {
-                            e.Handled = true;
-                        }
-                    }*/
+                    /* else if (dotIndex == -1)
+                     {
+                         if (txt.TextLength >= 5) // ไม่เกิน 5 หลัก
+                         {
+                             e.Handled = true;
+                         }
+                     }*/
                 }
             }
             catch
@@ -258,11 +265,137 @@ namespace Ppos
         {
             try
             {
-                if(Convert.ToDouble(textBox_amount.Text) > Convert.ToDouble(Form_Pay.amount_promptpay))
+                if (Convert.ToDouble(textBox_amount.Text) > Convert.ToDouble(Form_Pay.amount_promptpay))
                 {
                     textBox_amount.Text = Form_Pay.amount_promptpay;
                     textBox_amount.SelectionStart = textBox_amount.TextLength;
                 }
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void label_amount_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // ตรวจสอบว่ามีรูปภาพอยู่ใน PictureBox หรือไม่
+                if (pictureBox_QRCode.Image != null)
+                {
+                    QuestPDF.Settings.License = LicenseType.Community;
+
+                    string fontRegularPath = System.IO.Path.Combine(System.Windows.Forms.Application.StartupPath, "Font", "Sarabun-Regular.ttf");
+                    string fontBoldPath = System.IO.Path.Combine(System.Windows.Forms.Application.StartupPath, "Font", "Sarabun-Bold.ttf");
+
+                    if (File.Exists(fontRegularPath)) FontManager.RegisterFontFromFile(fontRegularPath);
+                    if (File.Exists(fontBoldPath)) FontManager.RegisterFontFromFile(fontBoldPath);
+
+
+
+                    // 2. เปิด SaveFileDialog ให้ผู้ใช้เลือก Path ที่ต้องการบันทึก
+                    using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+                    {
+                        saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+                        saveFileDialog.Title = "บันทึกไฟล์ PDF";
+                        saveFileDialog.FileName = "Document_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".pdf";
+
+
+
+                        try
+                        {
+                            // 3. แปลงรูปภาพจาก PictureBox เป็น byte[]
+                            byte[] imageBytes = ImageToByteArray(pictureBox_QRCode.Image);
+
+                            // 4. สร้างโครงสร้าง PDF ด้วย QuestPDF
+                            Document.Create(container =>
+                            {
+                                container.Page(page =>
+                                {
+                                    page.ContinuousSize(Class_Parameter.inv_width, Unit.Millimetre);
+                                    page.Margin(Class_Parameter.inv_margin, Unit.Millimetre);
+                                    page.DefaultTextStyle(x => x.FontFamily("Sarabun").FontSize(9));
+
+                                    // ส่วนหัวกระดาษ (ถ้าต้องการ)
+                                    page.Header().AlignCenter()
+                                        .Text("ยอดเงิน "+ label_amount.Text +" บาท")
+                                        .Bold().FontSize(20);
+
+                                    // ส่วนเนื้อหา (ใส่รูปภาพ)
+                                    page.Content()
+                                        .PaddingVertical(1, Unit.Millimetre)
+                                        .Column(col =>
+                                        {
+                                            // ใส่รูปภาพและปรับขนาดให้พอดีกับความกว้างหน้ากระดาษ
+                                            col.Item().Image(imageBytes).FitWidth();
+                                        });
+
+                                    // ส่วนท้ายกระดาษ
+                                    /* page.Footer()
+                                         .AlignCenter()
+                                         .Text(x =>
+                                         {
+                                             x.Span("หน้า ");
+                                             x.CurrentPageNumber();
+                                         });*/
+                                });
+                            })
+                            .GeneratePdf(Path.Combine(Form_Login.invoice_path, "QRCode.pdf")); // 5. บันทึกไฟล์ตาม Path ที่เลือก
+
+                            if (Class_Parameter.inv_print_name != string.Empty && Class_Parameter.inv_print_name != Class_Parameter.inv_not_print && pictureBox_QRCode.Image != null)
+                            {
+                                label_amount.Enabled = false;
+                                Class_Invoice.PrintPdfFile(Path.Combine(Form_Login.invoice_path, "QRCode.pdf"), Class_Parameter.inv_print_name);
+                                label_amount.Enabled = true;
+                            }
+
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+
+                    }
+                }
+            }
+            catch
+            {
+
+            }
+        }
+        // ฟังก์ชันเสริมสำหรับแปลง System.Drawing.Image เป็น byte[]
+        private byte[] ImageToByteArray(System.Drawing.Image image)
+        {
+            using (var ms = new MemoryStream())
+            {
+                // บันทึกเป็น PNG เพื่อรักษาคุณภาพและความโปร่งใส (ถ้ามี)
+                image.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                return ms.ToArray();
+            }
+        }
+
+        private void label_amount_MouseEnter(object sender, EventArgs e)
+        {
+            try
+            {
+                System.Windows.Forms.Label label = (System.Windows.Forms.Label)sender;
+
+                label.Font = new System.Drawing.Font(label.Font.FontFamily, label.Font.Size + 2, label.Font.Style);
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void label_amount_MouseLeave(object sender, EventArgs e)
+        {
+            try
+            {
+                System.Windows.Forms.Label label = (System.Windows.Forms.Label)sender;
+
+                label.Font = new System.Drawing.Font(label.Font.FontFamily, label.Font.Size - 2, label.Font.Style);
             }
             catch
             {

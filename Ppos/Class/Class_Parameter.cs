@@ -141,7 +141,7 @@ namespace Ppos.Class
 
         // Invoice set
 
-        public static bool inv_print { get; set; } = true;
+        public static string inv_not_print { get; set; } = "ไม่พิมพ์";
         public static string inv_print_name { get; set; } = "";
 
         public static float inv_width { get; set; } = 80;

@@ -1,6 +1,6 @@
 ﻿namespace Ppos
 {
-    partial class Form_Report_Trans
+    partial class Form_Report_Cost
     {
         /// <summary>
         /// Required designer variable.
@@ -69,9 +69,13 @@
             pictureBox_item = new PictureBox();
             tableLayoutPanel_name = new TableLayoutPanel();
             tableLayoutPanel_date = new TableLayoutPanel();
-            label_date = new Label();
-            button_back_date = new Button();
-            button_next_date = new Button();
+            label_date_from = new Label();
+            button_back_date_from = new Button();
+            button_next_date_from = new Button();
+            button_next_date_to = new Button();
+            button_back_date_to = new Button();
+            label_date_to = new Label();
+            label2 = new Label();
             label_item_name = new Label();
             button_excel = new Button();
             customGroupBox_right_bottom = new CustomGroupBox();
@@ -127,7 +131,7 @@
             tableLayoutPanel_back.RowCount = 1;
             tableLayoutPanel_back.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel_back.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel_back.Size = new Size(1186, 574);
+            tableLayoutPanel_back.Size = new Size(1686, 574);
             tableLayoutPanel_back.TabIndex = 0;
             // 
             // customGroupBox_left
@@ -143,7 +147,7 @@
             customGroupBox_left.Margin = new Padding(0);
             customGroupBox_left.Name = "customGroupBox_left";
             customGroupBox_left.Padding = new Padding(10);
-            customGroupBox_left.Size = new Size(296, 574);
+            customGroupBox_left.Size = new Size(421, 574);
             customGroupBox_left.TabIndex = 1;
             customGroupBox_left.TabStop = false;
             // 
@@ -160,7 +164,7 @@
             tableLayoutPanel_left.RowCount = 2;
             tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
             tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_left.Size = new Size(276, 551);
+            tableLayoutPanel_left.Size = new Size(401, 551);
             tableLayoutPanel_left.TabIndex = 0;
             // 
             // dataGridView_item
@@ -205,7 +209,7 @@
             dataGridView_item.ScrollBars = ScrollBars.None;
             dataGridView_item.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView_item.ShowCellToolTips = false;
-            dataGridView_item.Size = new Size(276, 431);
+            dataGridView_item.Size = new Size(401, 431);
             dataGridView_item.TabIndex = 2;
             dataGridView_item.TabStop = false;
             dataGridView_item.CellClick += dataGridView_item_CellClick;
@@ -267,7 +271,7 @@
             panel_search.Location = new Point(0, 0);
             panel_search.Margin = new Padding(0);
             panel_search.Name = "panel_search";
-            panel_search.Size = new Size(276, 120);
+            panel_search.Size = new Size(401, 120);
             panel_search.TabIndex = 3;
             // 
             // label_search
@@ -278,7 +282,7 @@
             label_search.ForeColor = Color.Gray;
             label_search.Location = new Point(0, 0);
             label_search.Name = "label_search";
-            label_search.Size = new Size(276, 84);
+            label_search.Size = new Size(401, 84);
             label_search.TabIndex = 1;
             label_search.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -289,7 +293,7 @@
             textBox_search.Font = new Font("Segoe UI", 16.2F);
             textBox_search.Location = new Point(0, 84);
             textBox_search.Name = "textBox_search";
-            textBox_search.Size = new Size(276, 36);
+            textBox_search.Size = new Size(401, 36);
             textBox_search.TabIndex = 0;
             textBox_search.TextAlign = HorizontalAlignment.Center;
             textBox_search.TextChanged += textBox_search_TextChanged;
@@ -303,13 +307,13 @@
             tableLayoutPanel_right.Controls.Add(customGroupBox_right_top, 0, 0);
             tableLayoutPanel_right.Controls.Add(customGroupBox_right_bottom, 0, 1);
             tableLayoutPanel_right.Dock = DockStyle.Fill;
-            tableLayoutPanel_right.Location = new Point(296, 0);
+            tableLayoutPanel_right.Location = new Point(421, 0);
             tableLayoutPanel_right.Margin = new Padding(0);
             tableLayoutPanel_right.Name = "tableLayoutPanel_right";
             tableLayoutPanel_right.RowCount = 2;
             tableLayoutPanel_right.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
             tableLayoutPanel_right.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_right.Size = new Size(890, 574);
+            tableLayoutPanel_right.Size = new Size(1265, 574);
             tableLayoutPanel_right.TabIndex = 2;
             // 
             // customGroupBox_right_top
@@ -325,30 +329,30 @@
             customGroupBox_right_top.Margin = new Padding(10, 0, 10, 0);
             customGroupBox_right_top.Name = "customGroupBox_right_top";
             customGroupBox_right_top.Padding = new Padding(10);
-            customGroupBox_right_top.Size = new Size(870, 120);
+            customGroupBox_right_top.Size = new Size(1245, 120);
             customGroupBox_right_top.TabIndex = 0;
             customGroupBox_right_top.TabStop = false;
             // 
             // tableLayoutPanel_top
             // 
             tableLayoutPanel_top.BackColor = Color.White;
-            tableLayoutPanel_top.ColumnCount = 5;
+            tableLayoutPanel_top.ColumnCount = 4;
             tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50F));
-            tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
             tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
-            tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
+            tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            tableLayoutPanel_top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             tableLayoutPanel_top.Controls.Add(button_sort, 0, 0);
             tableLayoutPanel_top.Controls.Add(pictureBox_item, 1, 0);
             tableLayoutPanel_top.Controls.Add(tableLayoutPanel_name, 2, 0);
-            tableLayoutPanel_top.Controls.Add(button_excel, 4, 0);
+            tableLayoutPanel_top.Controls.Add(button_excel, 3, 0);
             tableLayoutPanel_top.Dock = DockStyle.Fill;
             tableLayoutPanel_top.Location = new Point(10, 13);
             tableLayoutPanel_top.Margin = new Padding(0);
             tableLayoutPanel_top.Name = "tableLayoutPanel_top";
             tableLayoutPanel_top.RowCount = 1;
             tableLayoutPanel_top.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_top.Size = new Size(850, 97);
+            tableLayoutPanel_top.Size = new Size(1225, 97);
             tableLayoutPanel_top.TabIndex = 5;
             // 
             // button_sort
@@ -373,7 +377,7 @@
             pictureBox_item.Location = new Point(50, 0);
             pictureBox_item.Margin = new Padding(0);
             pictureBox_item.Name = "pictureBox_item";
-            pictureBox_item.Size = new Size(150, 97);
+            pictureBox_item.Size = new Size(100, 97);
             pictureBox_item.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox_item.TabIndex = 0;
             pictureBox_item.TabStop = false;
@@ -386,88 +390,156 @@
             tableLayoutPanel_name.Controls.Add(tableLayoutPanel_date, 0, 0);
             tableLayoutPanel_name.Controls.Add(label_item_name, 0, 1);
             tableLayoutPanel_name.Dock = DockStyle.Fill;
-            tableLayoutPanel_name.Location = new Point(200, 0);
+            tableLayoutPanel_name.Location = new Point(150, 0);
             tableLayoutPanel_name.Margin = new Padding(0);
             tableLayoutPanel_name.Name = "tableLayoutPanel_name";
             tableLayoutPanel_name.RowCount = 2;
             tableLayoutPanel_name.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel_name.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            tableLayoutPanel_name.Size = new Size(450, 97);
+            tableLayoutPanel_name.Size = new Size(925, 97);
             tableLayoutPanel_name.TabIndex = 3;
             // 
             // tableLayoutPanel_date
             // 
-            tableLayoutPanel_date.ColumnCount = 5;
+            tableLayoutPanel_date.ColumnCount = 9;
             tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50F));
             tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
             tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
+            tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50F));
+            tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
+            tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50F));
             tableLayoutPanel_date.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel_date.Controls.Add(label_date, 2, 0);
-            tableLayoutPanel_date.Controls.Add(button_back_date, 1, 0);
-            tableLayoutPanel_date.Controls.Add(button_next_date, 3, 0);
+            tableLayoutPanel_date.Controls.Add(label_date_from, 2, 0);
+            tableLayoutPanel_date.Controls.Add(button_back_date_from, 1, 0);
+            tableLayoutPanel_date.Controls.Add(button_next_date_from, 3, 0);
+            tableLayoutPanel_date.Controls.Add(button_next_date_to, 7, 0);
+            tableLayoutPanel_date.Controls.Add(button_back_date_to, 5, 0);
+            tableLayoutPanel_date.Controls.Add(label_date_to, 6, 0);
+            tableLayoutPanel_date.Controls.Add(label2, 4, 0);
             tableLayoutPanel_date.Dock = DockStyle.Fill;
             tableLayoutPanel_date.Location = new Point(0, 0);
             tableLayoutPanel_date.Margin = new Padding(0);
             tableLayoutPanel_date.Name = "tableLayoutPanel_date";
             tableLayoutPanel_date.RowCount = 1;
             tableLayoutPanel_date.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_date.Size = new Size(450, 48);
+            tableLayoutPanel_date.Size = new Size(925, 48);
             tableLayoutPanel_date.TabIndex = 2;
             // 
-            // label_date
+            // label_date_from
             // 
-            label_date.Dock = DockStyle.Fill;
-            label_date.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label_date.Location = new Point(128, 0);
-            label_date.Name = "label_date";
-            label_date.Size = new Size(194, 48);
-            label_date.TabIndex = 0;
-            label_date.Text = "dd/MM/yyyy";
-            label_date.TextAlign = ContentAlignment.MiddleCenter;
-            label_date.Click += label_date_Click;
-            label_date.MouseEnter += label_date_MouseEnter;
-            label_date.MouseLeave += label_date_MouseLeave;
+            label_date_from.Dock = DockStyle.Fill;
+            label_date_from.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label_date_from.Location = new Point(180, 0);
+            label_date_from.Name = "label_date_from";
+            label_date_from.Size = new Size(194, 48);
+            label_date_from.TabIndex = 0;
+            label_date_from.Text = "dd/MM/yyyy";
+            label_date_from.TextAlign = ContentAlignment.MiddleCenter;
+            label_date_from.Click += label_date_Click;
+            label_date_from.MouseEnter += label_date_MouseEnter;
+            label_date_from.MouseLeave += label_date_MouseLeave;
             // 
-            // button_back_date
+            // button_back_date_from
             // 
-            button_back_date.BackgroundImage = Properties.Resources.back;
-            button_back_date.BackgroundImageLayout = ImageLayout.Zoom;
-            button_back_date.Dock = DockStyle.Fill;
-            button_back_date.FlatAppearance.BorderSize = 0;
-            button_back_date.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            button_back_date.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            button_back_date.FlatStyle = FlatStyle.Flat;
-            button_back_date.Location = new Point(78, 3);
-            button_back_date.Name = "button_back_date";
-            button_back_date.Size = new Size(44, 42);
-            button_back_date.TabIndex = 1;
-            button_back_date.UseVisualStyleBackColor = true;
-            button_back_date.Click += button_back_date_Click;
+            button_back_date_from.BackgroundImage = Properties.Resources.back;
+            button_back_date_from.BackgroundImageLayout = ImageLayout.Zoom;
+            button_back_date_from.Dock = DockStyle.Fill;
+            button_back_date_from.FlatAppearance.BorderSize = 0;
+            button_back_date_from.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button_back_date_from.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button_back_date_from.FlatStyle = FlatStyle.Flat;
+            button_back_date_from.Location = new Point(130, 3);
+            button_back_date_from.Name = "button_back_date_from";
+            button_back_date_from.Size = new Size(44, 42);
+            button_back_date_from.TabIndex = 1;
+            button_back_date_from.UseVisualStyleBackColor = true;
+            button_back_date_from.Click += button_back_date_Click;
             // 
-            // button_next_date
+            // button_next_date_from
             // 
-            button_next_date.BackgroundImage = Properties.Resources.next;
-            button_next_date.BackgroundImageLayout = ImageLayout.Zoom;
-            button_next_date.Dock = DockStyle.Fill;
-            button_next_date.FlatAppearance.BorderSize = 0;
-            button_next_date.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            button_next_date.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            button_next_date.FlatStyle = FlatStyle.Flat;
-            button_next_date.Location = new Point(328, 3);
-            button_next_date.Name = "button_next_date";
-            button_next_date.Size = new Size(44, 42);
-            button_next_date.TabIndex = 1;
-            button_next_date.UseVisualStyleBackColor = true;
-            button_next_date.Click += button_next_date_Click;
+            button_next_date_from.BackgroundImage = Properties.Resources.next;
+            button_next_date_from.BackgroundImageLayout = ImageLayout.Zoom;
+            button_next_date_from.Dock = DockStyle.Fill;
+            button_next_date_from.FlatAppearance.BorderSize = 0;
+            button_next_date_from.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button_next_date_from.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button_next_date_from.FlatStyle = FlatStyle.Flat;
+            button_next_date_from.Location = new Point(380, 3);
+            button_next_date_from.Name = "button_next_date_from";
+            button_next_date_from.Size = new Size(44, 42);
+            button_next_date_from.TabIndex = 1;
+            button_next_date_from.UseVisualStyleBackColor = true;
+            button_next_date_from.Click += button_next_date_Click;
+            // 
+            // button_next_date_to
+            // 
+            button_next_date_to.BackgroundImage = Properties.Resources.next;
+            button_next_date_to.BackgroundImageLayout = ImageLayout.Zoom;
+            button_next_date_to.Dock = DockStyle.Fill;
+            button_next_date_to.FlatAppearance.BorderSize = 0;
+            button_next_date_to.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button_next_date_to.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button_next_date_to.FlatStyle = FlatStyle.Flat;
+            button_next_date_to.Location = new Point(750, 3);
+            button_next_date_to.Name = "button_next_date_to";
+            button_next_date_to.Size = new Size(44, 42);
+            button_next_date_to.TabIndex = 1;
+            button_next_date_to.UseVisualStyleBackColor = true;
+            button_next_date_to.Click += button_next_date_Click;
+            // 
+            // button_back_date_to
+            // 
+            button_back_date_to.BackgroundImage = Properties.Resources.back;
+            button_back_date_to.BackgroundImageLayout = ImageLayout.Zoom;
+            button_back_date_to.Dock = DockStyle.Fill;
+            button_back_date_to.FlatAppearance.BorderSize = 0;
+            button_back_date_to.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button_back_date_to.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button_back_date_to.FlatStyle = FlatStyle.Flat;
+            button_back_date_to.Location = new Point(500, 3);
+            button_back_date_to.Name = "button_back_date_to";
+            button_back_date_to.Size = new Size(44, 42);
+            button_back_date_to.TabIndex = 1;
+            button_back_date_to.UseVisualStyleBackColor = true;
+            button_back_date_to.Click += button_back_date_Click;
+            // 
+            // label_date_to
+            // 
+            label_date_to.Dock = DockStyle.Fill;
+            label_date_to.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label_date_to.Location = new Point(550, 0);
+            label_date_to.Name = "label_date_to";
+            label_date_to.Size = new Size(194, 48);
+            label_date_to.TabIndex = 0;
+            label_date_to.Text = "dd/MM/yyyy";
+            label_date_to.TextAlign = ContentAlignment.MiddleCenter;
+            label_date_to.Click += label_date_Click;
+            label_date_to.MouseEnter += label_date_MouseEnter;
+            label_date_to.MouseLeave += label_date_MouseLeave;
+            // 
+            // label2
+            // 
+            label2.Dock = DockStyle.Fill;
+            label2.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Location = new Point(430, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(64, 48);
+            label2.TabIndex = 0;
+            label2.Text = "ถึง";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
+            label2.MouseEnter += label_date_MouseEnter;
+            label2.MouseLeave += label_date_MouseLeave;
             // 
             // label_item_name
             // 
             label_item_name.Dock = DockStyle.Fill;
             label_item_name.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label_item_name.Location = new Point(3, 48);
+            label_item_name.Location = new Point(0, 48);
+            label_item_name.Margin = new Padding(0);
             label_item_name.Name = "label_item_name";
-            label_item_name.Size = new Size(444, 49);
+            label_item_name.Size = new Size(925, 49);
             label_item_name.TabIndex = 3;
             label_item_name.TextAlign = ContentAlignment.MiddleCenter;
             label_item_name.MouseEnter += label_date_MouseEnter;
@@ -484,9 +556,9 @@
             button_excel.FlatStyle = FlatStyle.Flat;
             button_excel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             button_excel.ForeColor = Color.Black;
-            button_excel.Location = new Point(753, 3);
+            button_excel.Location = new Point(1078, 3);
             button_excel.Name = "button_excel";
-            button_excel.Size = new Size(94, 91);
+            button_excel.Size = new Size(144, 91);
             button_excel.TabIndex = 0;
             button_excel.Text = "โหลด";
             button_excel.TextAlign = ContentAlignment.BottomCenter;
@@ -510,7 +582,7 @@
             customGroupBox_right_bottom.Margin = new Padding(10, 10, 10, 3);
             customGroupBox_right_bottom.Name = "customGroupBox_right_bottom";
             customGroupBox_right_bottom.Padding = new Padding(10);
-            customGroupBox_right_bottom.Size = new Size(870, 441);
+            customGroupBox_right_bottom.Size = new Size(1245, 441);
             customGroupBox_right_bottom.TabIndex = 1;
             customGroupBox_right_bottom.TabStop = false;
             // 
@@ -556,7 +628,7 @@
             dataGridView_trans.RowTemplate.ReadOnly = true;
             dataGridView_trans.RowTemplate.Resizable = DataGridViewTriState.False;
             dataGridView_trans.ScrollBars = ScrollBars.None;
-            dataGridView_trans.Size = new Size(850, 418);
+            dataGridView_trans.Size = new Size(1225, 418);
             dataGridView_trans.TabIndex = 4;
             dataGridView_trans.CellMouseEnter += dataGridView_trans_CellMouseEnter;
             dataGridView_trans.CellMouseLeave += dataGridView_trans_CellMouseLeave;
@@ -759,6 +831,7 @@
             // 
             // backgroundWorker_report
             // 
+            backgroundWorker_report.WorkerSupportsCancellation = true;
             backgroundWorker_report.DoWork += backgroundWorker_report_DoWork;
             backgroundWorker_report.RunWorkerCompleted += backgroundWorker_report_RunWorkerCompleted;
             // 
@@ -766,16 +839,16 @@
             // 
             timer_date.Tick += timer_date_Tick;
             // 
-            // Form_Report_Trans
+            // Form_Report_Cost
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Cyan;
-            ClientSize = new Size(1186, 574);
+            ClientSize = new Size(1686, 574);
             Controls.Add(tableLayoutPanel_back);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.None;
-            Name = "Form_Report_Trans";
+            Name = "Form_Report_Cost";
             Text = "Form_Report_Trans";
             FormClosed += Form_Report_Trans_FormClosed;
             Load += Form_Report_Trans_Load;
@@ -835,9 +908,9 @@
         private System.ComponentModel.BackgroundWorker backgroundWorker_report;
         private TableLayoutPanel tableLayoutPanel_name;
         private TableLayoutPanel tableLayoutPanel_date;
-        private Label label_date;
-        private Button button_back_date;
-        private Button button_next_date;
+        private Label label_date_from;
+        private Button button_back_date_from;
+        private Button button_next_date_from;
         private Label label_item_name;
         private CustomGroupBox customGroupBox_left;
         private TableLayoutPanel tableLayoutPanel_left;
@@ -845,5 +918,9 @@
         private CustomGroupBox customGroupBox_right_top;
         private CustomGroupBox customGroupBox_right_bottom;
         private System.Windows.Forms.Timer timer_date;
+        private Button button_next_date_to;
+        private Button button_back_date_to;
+        private Label label_date_to;
+        private Label label2;
     }
 }

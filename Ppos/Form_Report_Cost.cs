@@ -18,8 +18,9 @@ using Excel = Microsoft.Office.Interop.Excel;
 
 namespace Ppos
 {
-    public partial class Form_Report_Trans : Form
+    public partial class Form_Report_Cost : Form
     {
+      
         string set_item_total, set_small_barcode = "";
         string path_load;
         int set_search = 5, count_set_search = 0;
@@ -27,9 +28,9 @@ namespace Ppos
         DataTable dt_trans, dt;
         string sort = "desc";
         int Limit = 20, Limit_trans = 0; // จำนวนแสดงผล
-        DateTime currentDate = DateTime.Now;
+        DateTime currentDate_from = DateTime.Now, currentDate_to = DateTime.Now;
         BackgroundWorker worker;
-        public Form_Report_Trans()
+        public Form_Report_Cost()
         {
             InitializeComponent();
             try
@@ -47,7 +48,7 @@ namespace Ppos
                 dataGridView_trans.Columns["small_cost_end"]!.DefaultCellStyle.BackColor = Color.FromArgb(160, 255, 160);
                 dataGridView_trans.Columns["small_cost_total"]!.DefaultCellStyle.BackColor = Color.FromArgb(128, 255, 128);
 
-                dataGridView_trans.Columns["fill"]!.DefaultCellStyle.BackColor = Color.FromArgb(128, 255, 128);
+               // dataGridView_trans.Columns["fill"]!.DefaultCellStyle.BackColor = Color.FromArgb(128, 255, 128);
 
                 dataGridView_trans.Columns["small_qty_begin"]!.HeaderCell.Style.ForeColor = Color.FromArgb(50, 50, 50);
                 dataGridView_trans.Columns["small_qty"]!.HeaderCell.Style.ForeColor = Color.FromArgb(50, 50, 50);
@@ -108,7 +109,8 @@ namespace Ppos
 
                 button_sort.Image = Class_Image.resizeImage(Ppos.Properties.Resources.adjustUp, new Size(30, 40));
 
-                label_date.Text = DateTime.Now.ToString("dd/MM/yyyy");
+                label_date_from.Text = DateTime.Now.ToString("dd/MM/yyyy");
+                label_date_to.Text = DateTime.Now.ToString("dd/MM/yyyy");
             }
             catch
             {
@@ -216,7 +218,6 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void timer_search_Tick(object sender, EventArgs e)
         {
             try
@@ -314,8 +315,6 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-
         private void dataGridView_item_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -358,17 +357,12 @@ namespace Ppos
                 dataGridView_item.Enabled = true;
             }
         }
-
-
         private void button_sort_Click(object sender, EventArgs e)
         {
             try
             {
                 if (set_small_barcode != string.Empty && dataGridView_trans.RowCount > 0)
-                {
-                   // tableLayoutPanel_top.Enabled = false;
-                    dataGridView_item.Enabled = false;
-                   // dataGridView_trans.Rows.Clear();
+                {              
                     if (sort == "desc")
                     {
                         sort = "asc";
@@ -379,8 +373,26 @@ namespace Ppos
                         sort = "desc";
                         button_sort.Image = Class_Image.resizeImage(Ppos.Properties.Resources.adjustUp, new Size(35, 45));
                     }
-                    search_trans();
-
+                   
+                    // search_trans();
+                    if (label_item_name.Text != string.Empty)
+                    {
+                        if (backgroundWorker_report.IsBusy)
+                        {
+                            backgroundWorker_report.CancelAsync();
+                            while (backgroundWorker_report.IsBusy)
+                            {
+                                // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                                System.Windows.Forms.Application.DoEvents();
+                            }
+                        }
+                        count_set_trans = 0;
+                        dataGridView_trans.Rows.Clear();
+                        if (!timer_date.Enabled)
+                        {
+                            timer_date.Start();
+                        }
+                    }
 
                 }
 
@@ -408,7 +420,6 @@ namespace Ppos
 
             }
         }
-
         private void button_sort_MouseLeave(object sender, EventArgs e)
         {
             try
@@ -426,69 +437,20 @@ namespace Ppos
             {
 
             }
-        }
-        private void backgroundWorker_report_DoWork(object sender, DoWorkEventArgs e)
-        {
-            try
-            {
-                worker = (BackgroundWorker)sender;
-                for (int i = 0; i < dt_trans.Rows.Count; i++)
-                {
-                    // ตรวจสอบว่าผู้ใช้กดปุ่ม Cancel หรือยังในทุกๆ รอบของลูป
-                    if (worker.CancellationPending)
-                    {
-                        e.Cancel = true; // บอกระบบว่างานนี้จบลงเพราะถูกยกเลิก
-                        break;           // ออกจาก For Loop ทันที
-                    }
-                    dataGridView_trans.Rows.Add(
-                       dt_trans.Rows[i]["date"].ToString()!,
-                       dt_trans.Rows[i]["time"].ToString()!,
-                       dt_trans.Rows[i]["trans_type"].ToString()!,
-                       dt_trans.Rows[i]["trans_desc"].ToString()!,
-                       dt_trans.Rows[i]["item_barcode"].ToString()!,
-                       Convert.ToDouble(dt_trans.Rows[i]["item_qty"]).ToString("#,##0.##"),
-                       dt_trans.Rows[i]["unit"].ToString()!,
-                       Convert.ToDouble(dt_trans.Rows[i]["item_cost"]).ToString("#,##0.##"),
-                       Convert.ToDouble(dt_trans.Rows[i]["small_qty_begin"]).ToString("#,##0.##"),
-                       Convert.ToDouble(dt_trans.Rows[i]["small_qty"]).ToString("#,##0.##"),
-                       Convert.ToDouble(dt_trans.Rows[i]["small_qty_end"]).ToString("#,##0.##"),
-                       dt_trans.Rows[i]["small_unit"].ToString()!,
-                       Convert.ToDouble(dt_trans.Rows[i]["small_cost_begin"]).ToString("#,##0.##"),
-                       Convert.ToDouble(dt_trans.Rows[i]["small_cost"]).ToString("#,##0.##"),
-                       Convert.ToDouble(dt_trans.Rows[i]["small_cost_end"]).ToString("#,##0.##"),
-                       Convert.ToDouble(dt_trans.Rows[i]["small_cost_total"]).ToString("#,##0.##")
-                        );
-                    dataGridView_trans.ClearSelection();
-                }
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void backgroundWorker_report_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-        {
-            try
-            {
-                Class_Parameter.runbackground = false;
-               // dataGridView_trans.ScrollBars = ScrollBars.Both;
-                dataGridView_item.Enabled = true;
-                tableLayoutPanel_top.Enabled = true;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        }  
         public void search_trans()
         {
             try
             {
+                if (backgroundWorker_report.IsBusy)
+                {
+                    return;
+                }
                 Class_Parameter.runbackground = true;
+                dataGridView_item.Enabled = false;
                 dataGridView_trans.Rows.Clear();
-                tableLayoutPanel_top.Enabled = false;
+               // button_excel.Enabled = false;
+              //  tableLayoutPanel_top.Enabled = false;
                 using (SQLiteConnection con_sqlite = new SQLiteConnection(Form_Login.sqlite_path))
                 {
                     con_sqlite.Open();
@@ -503,7 +465,7 @@ namespace Ppos
                                                    SELECT i.medium_barcode ,i.medium_unit from item i where i.medium_barcode <> '' union all
                                                    SELECT i.large_barcode ,i.large_unit from item i where i.large_barcode <> '') item_bar on item_bar.barcode = t.item_barcode 
                                                    join item i on i.small_barcode = t.small_barcode 
-                                                   where t.small_barcode = '" + set_small_barcode + "' and date(t.created_date) = '" + currentDate.ToString("yyyy-MM-dd") + "' " +
+                                                   where t.small_barcode = '" + set_small_barcode + "' and date(t.created_date) between '" + currentDate_from.ToString("yyyy-MM-dd") + "' and '" + currentDate_to.ToString("yyyy-MM-dd") + "' " +
                                                    "order by t.id " + sort + " ";
                         if (Limit_trans > 0)
                         {
@@ -512,6 +474,8 @@ namespace Ppos
                         var er = cmd_sqlite.ExecuteReader();
                         dt_trans = new DataTable();
                         dt_trans.Load(er);
+
+                       // tableLayoutPanel_top.Enabled = true;
 
                         if (dt_trans.Rows.Count > 0)
                         {
@@ -533,7 +497,8 @@ namespace Ppos
 
                             button_excel.Visible = true;
 
-                           // dataGridView_trans.ScrollBars = ScrollBars.None;
+                            dataGridView_trans.ScrollBars = ScrollBars.None;
+                           
                             backgroundWorker_report.RunWorkerAsync();
                         }
                         else
@@ -558,7 +523,7 @@ namespace Ppos
 
                             Class_Parameter.runbackground = false;
                             dataGridView_item.Enabled = true;
-                            tableLayoutPanel_top.Enabled = true;
+                           // button_excel.Enabled = true;
                         }
                     }
                 }
@@ -568,9 +533,61 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private void backgroundWorker_report_DoWork(object sender, DoWorkEventArgs e)
+        {
+            try
+            {
+                worker = (BackgroundWorker)sender;
+                for (int i = 0; i < dt_trans.Rows.Count; i++)
+                {
+                    // ตรวจสอบว่าผู้ใช้กดปุ่ม Cancel หรือยังในทุกๆ รอบของลูป
+                    if (worker.CancellationPending)
+                    {
+                        e.Cancel = true; // บอกระบบว่างานนี้จบลงเพราะถูกยกเลิก
+                        break;           // ออกจาก For Loop ทันที
+                    }
+                    dataGridView_trans.Rows.Add(
+                       dt_trans.Rows[i]["date"].ToString()!,
+                       dt_trans.Rows[i]["time"].ToString()!,
+                       dt_trans.Rows[i]["trans_type"].ToString()!,
+                       dt_trans.Rows[i]["trans_desc"].ToString()!,
+                       dt_trans.Rows[i]["item_barcode"].ToString()!,
+                       Convert.ToDouble(dt_trans.Rows[i]["item_qty"]).ToString("#,##0.###"),
+                       dt_trans.Rows[i]["unit"].ToString()!,
+                       Convert.ToDouble(dt_trans.Rows[i]["item_cost"]).ToString("#,##0.##"),
 
+                       Convert.ToDouble(dt_trans.Rows[i]["small_qty_begin"]).ToString("#,##0.###"),
+                       Convert.ToDouble(dt_trans.Rows[i]["small_qty"]).ToString("#,##0.###"),
+                       Convert.ToDouble(dt_trans.Rows[i]["small_qty_end"]).ToString("#,##0.###"),
+                       dt_trans.Rows[i]["small_unit"].ToString()!,
+                       Convert.ToDouble(dt_trans.Rows[i]["small_cost_begin"]).ToString("#,##0.##"),
+                       Convert.ToDouble(dt_trans.Rows[i]["small_cost"]).ToString("#,##0.##"),
+                       Convert.ToDouble(dt_trans.Rows[i]["small_cost_end"]).ToString("#,##0.##"),
+                       Convert.ToDouble(dt_trans.Rows[i]["small_cost_total"]).ToString("#,##0.##")
+                        );
+                    dataGridView_trans.ClearSelection();
+                }
 
-
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void backgroundWorker_report_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            try
+            {
+                Class_Parameter.runbackground = false;
+                dataGridView_trans.ScrollBars = ScrollBars.Both;
+                dataGridView_item.Enabled = true;
+               // button_excel.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void dataGridView_item_CellMouseEnter(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -588,7 +605,6 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void dataGridView_item_CellMouseLeave(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -605,7 +621,6 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void dataGridView_trans_CellMouseEnter(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -622,7 +637,6 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void dataGridView_trans_CellMouseLeave(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -638,17 +652,20 @@ namespace Ppos
                 MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void button_excel_Click(object sender, EventArgs e)
         {
             try
             {
+                if(backgroundWorker_excel.IsBusy)
+                {
+                    return;
+                }
                 dataGridView_trans.Focus();
                 if (dataGridView_trans.RowCount > 0)
                 {
                     using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                     {
-                        saveFileDialoge.FileName = "รายงานเคลือนไหวสินค้า_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                        saveFileDialoge.FileName = "รายงานต้นทุนสินค้า_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
                         saveFileDialoge.DefaultExt = ".Xlsx";
                         saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                         saveFileDialoge.Title = "บันทึกไฟล์สินค้า";
@@ -659,12 +676,12 @@ namespace Ppos
                             path_load = saveFileDialoge.FileName;
                             dataGridView_trans.Focus();
 
-                            tableLayoutPanel_top.Enabled = false;
+                           // button_excel.Enabled = false;
 
                             dataGridView_item.Enabled = false;
 
                             Class_Parameter.runbackground = true;
-
+                            button_excel.Text = "กำลังโหลด..";
                             backgroundWorker_excel.RunWorkerAsync();
                         }
                     }
@@ -695,7 +712,7 @@ namespace Ppos
                 try
                 {
 
-                    worksheet.Name = "เคลื่อนไหวสินค้า";
+                    worksheet.Name = "ต้นทุนสินค้า";
 
                     worksheet.Columns[1].ColumnWidth = 30;
 
@@ -791,7 +808,7 @@ namespace Ppos
                                                    SELECT i.medium_barcode ,i.medium_unit from item i where i.medium_barcode <> '' union all
                                                    SELECT i.large_barcode ,i.large_unit from item i where i.large_barcode <> '') item_bar on item_bar.barcode = t.item_barcode 
                                                    join item i on i.small_barcode = t.small_barcode 
-                                                   where t.small_barcode = '" + dataGridView_item.Rows[dataGridView_item.CurrentRow!.Index].Cells["small_barcode"].Value!.ToString() + "' and date(t.created_date) = '" + currentDate.ToString("yyyy-MM-dd") + "' " +
+                                                   where t.small_barcode = '" + dataGridView_item.Rows[dataGridView_item.CurrentRow!.Index].Cells["small_barcode"].Value!.ToString() + "' and date(t.created_date) between '" + currentDate_from.ToString("yyyy-MM-dd") + "' and '"+ currentDate_to.ToString("yyyy-MM-dd") + "' " +
                                                    "order by t.id " + sort;
 
                             var er = cmd_sqlite.ExecuteReader();
@@ -826,7 +843,7 @@ namespace Ppos
                                     worksheet.Cells[i + 2, 15] = dt.Rows[i]["small_cost_end"].ToString();
                                     worksheet.Cells[i + 2, 16] = dt.Rows[i]["small_cost_total"].ToString();
 
-                                    button_excel.Text = ((i + 1) * 100 / dt.Rows.Count).ToString("0") + " %";
+                                    button_excel.Text = (((double)i + 1) * 100 / (double)dt.Rows.Count).ToString("0.00") + " %";
                                 }
                             }
                         }
@@ -876,7 +893,7 @@ namespace Ppos
 
                 button_excel.Text = "โหลด";
 
-                tableLayoutPanel_top.Enabled = true;
+               // button_excel.Enabled = true;
 
                 textBox_search.Enabled = true;
 
@@ -918,16 +935,31 @@ namespace Ppos
         {
             try
             {
-
-                currentDate = currentDate.AddDays(-1); // บวกเพิ่ม 1 วัน
-                label_date.Text = currentDate.ToString("dd/MM/yyyy");
+                Button button = (Button)sender;
+                if (button.Name == "button_back_date_from")
+                {
+                    currentDate_from = currentDate_from.AddDays(-1); // บวกเพิ่ม 1 วัน
+                    label_date_from.Text = currentDate_from.ToString("dd/MM/yyyy");
+                }
+                else
+                {
+                    currentDate_to = currentDate_to.AddDays(-1); // บวกเพิ่ม 1 วัน
+                    label_date_to.Text = currentDate_to.ToString("dd/MM/yyyy");
+                }
+                  
                 if (label_item_name.Text != string.Empty)
                 {
                     if (backgroundWorker_report.IsBusy)
                     {
                         backgroundWorker_report.CancelAsync();
+                        while (backgroundWorker_report.IsBusy)
+                        {
+                            // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                            System.Windows.Forms.Application.DoEvents();
+                        }
                     }
                     count_set_trans = 0;
+                    dataGridView_trans.Rows.Clear();
                     if (!timer_date.Enabled)
                     {
                         timer_date.Start();
@@ -945,16 +977,32 @@ namespace Ppos
         {
             try
             {
-                currentDate = currentDate.AddDays(1); // บวกเพิ่ม 1 วัน
-                label_date.Text = currentDate.ToString("dd/MM/yyyy");
+                Button button = (Button)sender;
+                if(button.Name == "button_next_date_from")
+                {
+                    currentDate_from = currentDate_from.AddDays(1); // บวกเพิ่ม 1 วัน
+                    label_date_from.Text = currentDate_from.ToString("dd/MM/yyyy");
+                }
+                else
+                {
+                    currentDate_to = currentDate_to.AddDays(1); // บวกเพิ่ม 1 วัน
+                    label_date_to.Text = currentDate_to.ToString("dd/MM/yyyy");
+                }
+               
                 if (label_item_name.Text != string.Empty)
                 {
                     if (backgroundWorker_report.IsBusy)
                     {
                         backgroundWorker_report.CancelAsync();
+                        while (backgroundWorker_report.IsBusy)
+                        {
+                            // ป้องกัน UI ค้างระหว่างรอ Thread ปิดตัว
+                            System.Windows.Forms.Application.DoEvents();
+                        }
                     }
                     count_set_trans = 0;
-                    if(!timer_date.Enabled)
+                    dataGridView_trans.Rows.Clear();
+                    if (!timer_date.Enabled)
                     {
                         timer_date.Start();
                     }
@@ -989,44 +1037,72 @@ namespace Ppos
         {
             try
             {
+                Label label_date = (Label)sender;
 
-
-                Class_Parameter.calendar_title = "วันที่";
-
-                Class_Parameter.calendar_day = label_date.Text.Split("/")[0];
-                Class_Parameter.calendar_month = label_date.Text.Split("/")[1];
-                Class_Parameter.calendar_year = label_date.Text.Split("/")[2];
-
-
-                Form_Calendar form_Calendar = new Form_Calendar();
-                form_Calendar.ShowDialog(this);
-
-                if (!form_Calendar.cancel)
+                if(label_date.Name == "label_date_from")
                 {
-                    DateTime date;
-                    label_date.Text = form_Calendar.label_set_days.Text.Replace("-", "/");
-                    bool isValid = DateTime.TryParseExact(label_date.Text,
-                                          "dd/MM/yyyy",
-                                          CultureInfo.InvariantCulture,
-                                          DateTimeStyles.None,
-                                          out date);
-                    if (isValid)
+                    Class_Parameter.calendar_title = "เริ่มวันที่";
+                    Class_Parameter.calendar_day = label_date_from.Text.Split("/")[0];
+                    Class_Parameter.calendar_month = label_date_from.Text.Split("/")[1];
+                    Class_Parameter.calendar_year = label_date_from.Text.Split("/")[2];
+
+                    Form_Calendar form_Calendar = new Form_Calendar();
+                    form_Calendar.ShowDialog(this);
+
+                    if (!form_Calendar.cancel)
                     {
-                        currentDate = date;
-
-                        if (label_item_name.Text != string.Empty)
+                        DateTime date;
+                        label_date_from.Text = form_Calendar.label_set_days.Text.Replace("-", "/");
+                        bool isValid = DateTime.TryParseExact(label_date_from.Text,
+                                              "dd/MM/yyyy",
+                                              CultureInfo.InvariantCulture,
+                                              DateTimeStyles.None,
+                                              out date);
+                        if (isValid)
                         {
-                            //tableLayoutPanel_top.Enabled = false;
-                            // dataGridView_trans.Rows.Clear();
-                            search_trans();
+                            currentDate_from = date;
+
+                            if (label_item_name.Text != string.Empty)
+                            {
+                                search_trans();
+                            }
+
                         }
-
                     }
-
-
-
-
                 }
+                else
+                {
+                    Class_Parameter.calendar_title = "ถึงวันที่";
+                    Class_Parameter.calendar_day = label_date_to.Text.Split("/")[0];
+                    Class_Parameter.calendar_month = label_date_to.Text.Split("/")[1];
+                    Class_Parameter.calendar_year = label_date_to.Text.Split("/")[2];
+
+                    Form_Calendar form_Calendar = new Form_Calendar();
+                    form_Calendar.ShowDialog(this);
+
+                    if (!form_Calendar.cancel)
+                    {
+                        DateTime date;
+                        label_date_to.Text = form_Calendar.label_set_days.Text.Replace("-", "/");
+                        bool isValid = DateTime.TryParseExact(label_date_to.Text,
+                                              "dd/MM/yyyy",
+                                              CultureInfo.InvariantCulture,
+                                              DateTimeStyles.None,
+                                              out date);
+                        if (isValid)
+                        {
+                            currentDate_to = date;
+
+                            if (label_item_name.Text != string.Empty)
+                            {
+                                search_trans();
+                            }
+
+                        }
+                    }
+                }
+               
+               
             }
             catch (Exception ex)
             {

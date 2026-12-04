@@ -28,15 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form_Invoice_Detail));
             tableLayoutPanel_bill = new TableLayoutPanel();
             dataGridView_item = new DataGridView();
@@ -133,26 +133,26 @@
             dataGridView_item.BorderStyle = BorderStyle.None;
             dataGridView_item.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridView_item.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle10.BackColor = Color.White;
-            dataGridViewCellStyle10.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle10.ForeColor = Color.Black;
-            dataGridViewCellStyle10.SelectionBackColor = Color.White;
-            dataGridViewCellStyle10.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle10.WrapMode = DataGridViewTriState.False;
-            dataGridView_item.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = Color.White;
+            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dataGridView_item.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView_item.ColumnHeadersHeight = 40;
             dataGridView_item.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridView_item.Columns.AddRange(new DataGridViewColumn[] { seq, id_temp, item_code, small_barcode, barcode, item_name, item_qty, item_unit, item_price, item_price_total, pro, pro_id, pro_type, pro_desc, criterion_type, criterion_value, offer_type, offer_value, discount_type, repeat, premium, effective_member, sale_vat });
             dataGridView_item.Cursor = Cursors.Hand;
-            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = Color.White;
-            dataGridViewCellStyle17.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle17.ForeColor = Color.Black;
-            dataGridViewCellStyle17.SelectionBackColor = Color.FromArgb(192, 255, 255);
-            dataGridViewCellStyle17.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle17.WrapMode = DataGridViewTriState.False;
-            dataGridView_item.DefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.White;
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle8.ForeColor = Color.Black;
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(192, 255, 255);
+            dataGridViewCellStyle8.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dataGridView_item.DefaultCellStyle = dataGridViewCellStyle8;
             dataGridView_item.Dock = DockStyle.Fill;
             dataGridView_item.GridColor = Color.Cyan;
             dataGridView_item.Location = new Point(0, 0);
@@ -161,14 +161,14 @@
             dataGridView_item.Name = "dataGridView_item";
             dataGridView_item.ReadOnly = true;
             dataGridView_item.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle18.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle18.BackColor = Color.White;
-            dataGridViewCellStyle18.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle18.ForeColor = Color.Black;
-            dataGridViewCellStyle18.SelectionBackColor = Color.White;
-            dataGridViewCellStyle18.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle18.WrapMode = DataGridViewTriState.False;
-            dataGridView_item.RowHeadersDefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle9.ForeColor = Color.Black;
+            dataGridViewCellStyle9.SelectionBackColor = Color.White;
+            dataGridViewCellStyle9.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dataGridView_item.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             dataGridView_item.RowHeadersVisible = false;
             dataGridView_item.RowHeadersWidth = 10;
             dataGridView_item.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
@@ -184,9 +184,9 @@
             // 
             // seq
             // 
-            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
-            seq.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            seq.DefaultCellStyle = dataGridViewCellStyle2;
             seq.HeaderText = "0";
             seq.MinimumWidth = 6;
             seq.Name = "seq";
@@ -241,10 +241,10 @@
             // item_qty
             // 
             item_qty.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle12.Format = "N3";
-            dataGridViewCellStyle12.NullValue = null;
-            item_qty.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle3.Format = "N3";
+            dataGridViewCellStyle3.NullValue = null;
+            item_qty.DefaultCellStyle = dataGridViewCellStyle3;
             item_qty.HeaderText = "จำนวน";
             item_qty.MinimumWidth = 6;
             item_qty.Name = "item_qty";
@@ -254,8 +254,8 @@
             // item_unit
             // 
             item_unit.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            item_unit.DefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            item_unit.DefaultCellStyle = dataGridViewCellStyle4;
             item_unit.HeaderText = "";
             item_unit.MinimumWidth = 6;
             item_unit.Name = "item_unit";
@@ -265,10 +265,10 @@
             // item_price
             // 
             item_price.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle14.Format = "N2";
-            dataGridViewCellStyle14.NullValue = null;
-            item_price.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle5.Format = "N2";
+            dataGridViewCellStyle5.NullValue = null;
+            item_price.DefaultCellStyle = dataGridViewCellStyle5;
             item_price.HeaderText = "ราคา";
             item_price.MinimumWidth = 6;
             item_price.Name = "item_price";
@@ -278,10 +278,10 @@
             // item_price_total
             // 
             item_price_total.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle15.Format = "N2";
-            dataGridViewCellStyle15.NullValue = null;
-            item_price_total.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle6.Format = "N2";
+            dataGridViewCellStyle6.NullValue = null;
+            item_price_total.DefaultCellStyle = dataGridViewCellStyle6;
             item_price_total.HeaderText = "รวม";
             item_price_total.MinimumWidth = 6;
             item_price_total.Name = "item_price_total";
@@ -291,11 +291,11 @@
             // pro
             // 
             pro.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle16.ForeColor = Color.Red;
-            dataGridViewCellStyle16.NullValue = resources.GetObject("dataGridViewCellStyle16.NullValue");
-            dataGridViewCellStyle16.SelectionForeColor = Color.Red;
-            pro.DefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.ForeColor = Color.Red;
+            dataGridViewCellStyle7.NullValue = resources.GetObject("dataGridViewCellStyle7.NullValue");
+            dataGridViewCellStyle7.SelectionForeColor = Color.Red;
+            pro.DefaultCellStyle = dataGridViewCellStyle7;
             pro.HeaderText = "";
             pro.MinimumWidth = 6;
             pro.Name = "pro";
@@ -793,7 +793,6 @@
             // 
             tableLayoutPanel_invoice.ColumnCount = 1;
             tableLayoutPanel_invoice.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_invoice.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             tableLayoutPanel_invoice.Controls.Add(panel_invoice, 0, 1);
             tableLayoutPanel_invoice.Controls.Add(button_print, 0, 0);
             tableLayoutPanel_invoice.Dock = DockStyle.Fill;
@@ -801,7 +800,7 @@
             tableLayoutPanel_invoice.Margin = new Padding(0);
             tableLayoutPanel_invoice.Name = "tableLayoutPanel_invoice";
             tableLayoutPanel_invoice.RowCount = 2;
-            tableLayoutPanel_invoice.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            tableLayoutPanel_invoice.RowStyles.Add(new RowStyle(SizeType.Absolute, 45F));
             tableLayoutPanel_invoice.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel_invoice.Size = new Size(338, 851);
             tableLayoutPanel_invoice.TabIndex = 1;
@@ -812,10 +811,10 @@
             panel_invoice.Controls.Add(pictureBox_invoice);
             panel_invoice.Cursor = Cursors.Hand;
             panel_invoice.Dock = DockStyle.Fill;
-            panel_invoice.Location = new Point(5, 40);
+            panel_invoice.Location = new Point(5, 45);
             panel_invoice.Margin = new Padding(5, 0, 0, 0);
             panel_invoice.Name = "panel_invoice";
-            panel_invoice.Size = new Size(333, 811);
+            panel_invoice.Size = new Size(333, 806);
             panel_invoice.TabIndex = 1;
             panel_invoice.Resize += panel_bill_Resize;
             // 
@@ -831,6 +830,7 @@
             // 
             // button_print
             // 
+            button_print.BackgroundImageLayout = ImageLayout.Zoom;
             button_print.Dock = DockStyle.Fill;
             button_print.FlatAppearance.BorderSize = 0;
             button_print.FlatAppearance.MouseDownBackColor = Color.Transparent;
@@ -840,9 +840,11 @@
             button_print.Location = new Point(5, 0);
             button_print.Margin = new Padding(5, 0, 0, 0);
             button_print.Name = "button_print";
-            button_print.Size = new Size(333, 40);
+            button_print.Size = new Size(333, 45);
             button_print.TabIndex = 2;
-            button_print.Text = "ปริ้น";
+            button_print.Text = "พิมพ์";
+            button_print.TextAlign = ContentAlignment.MiddleRight;
+            button_print.TextImageRelation = TextImageRelation.ImageBeforeText;
             button_print.UseVisualStyleBackColor = true;
             button_print.Click += button_print_Click;
             button_print.MouseEnter += button_print_MouseEnter;

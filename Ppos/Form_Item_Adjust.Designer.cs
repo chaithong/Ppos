@@ -41,6 +41,19 @@
             label_search = new Label();
             textBox_search = new TextBox();
             dataGridView_item = new DataGridView();
+            small_barcode = new DataGridViewTextBoxColumn();
+            code = new DataGridViewTextBoxColumn();
+            group_main = new DataGridViewTextBoxColumn();
+            group_sub = new DataGridViewTextBoxColumn();
+            name = new DataGridViewTextBoxColumn();
+            barcode = new DataGridViewTextBoxColumn();
+            qty = new DataGridViewTextBoxColumn();
+            unit = new DataGridViewTextBoxColumn();
+            price = new DataGridViewTextBoxColumn();
+            cost_last = new DataGridViewTextBoxColumn();
+            cost_avg = new DataGridViewTextBoxColumn();
+            qty_small = new DataGridViewTextBoxColumn();
+            size = new DataGridViewTextBoxColumn();
             tableLayoutPanel_right = new TableLayoutPanel();
             customGroupBox_right_bottom = new CustomGroupBox();
             panel_detail = new Panel();
@@ -76,6 +89,7 @@
             label5 = new Label();
             textBox_group_main = new TextBox();
             textBox_group_sub = new TextBox();
+            pictureBox_item = new PictureBox();
             tableLayoutPanel_button_adjust = new TableLayoutPanel();
             button_cost_custom = new Button();
             button_cost_avg = new Button();
@@ -84,7 +98,6 @@
             button_cost_per_unit = new Button();
             button_cost_all = new Button();
             button_confirm = new Button();
-            pictureBox_item = new PictureBox();
             customGroupBox_right_top = new CustomGroupBox();
             tableLayoutPanel_button = new TableLayoutPanel();
             button_custom = new Button();
@@ -92,19 +105,6 @@
             button_decrease = new Button();
             timer_search = new System.Windows.Forms.Timer(components);
             timer_show = new System.Windows.Forms.Timer(components);
-            small_barcode = new DataGridViewTextBoxColumn();
-            code = new DataGridViewTextBoxColumn();
-            group_main = new DataGridViewTextBoxColumn();
-            group_sub = new DataGridViewTextBoxColumn();
-            name = new DataGridViewTextBoxColumn();
-            barcode = new DataGridViewTextBoxColumn();
-            qty = new DataGridViewTextBoxColumn();
-            unit = new DataGridViewTextBoxColumn();
-            price = new DataGridViewTextBoxColumn();
-            cost_last = new DataGridViewTextBoxColumn();
-            cost_avg = new DataGridViewTextBoxColumn();
-            qty_small = new DataGridViewTextBoxColumn();
-            size = new DataGridViewTextBoxColumn();
             tableLayoutPanel_back.SuspendLayout();
             customGroupBox_left.SuspendLayout();
             tableLayoutPanel_left.SuspendLayout();
@@ -122,9 +122,9 @@
             tableLayoutPanel_onhand.SuspendLayout();
             tableLayoutPanel_qty_unit.SuspendLayout();
             tableLayoutPanel_group.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox_item).BeginInit();
             tableLayoutPanel_button_adjust.SuspendLayout();
             tableLayoutPanel_per_unit.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox_item).BeginInit();
             customGroupBox_right_top.SuspendLayout();
             tableLayoutPanel_button.SuspendLayout();
             SuspendLayout();
@@ -266,6 +266,130 @@
             dataGridView_item.CellMouseEnter += dataGridView_item_CellMouseEnter;
             dataGridView_item.CellMouseLeave += dataGridView_item_CellMouseLeave;
             // 
+            // small_barcode
+            // 
+            small_barcode.HeaderText = "small_barcode";
+            small_barcode.MinimumWidth = 6;
+            small_barcode.Name = "small_barcode";
+            small_barcode.ReadOnly = true;
+            small_barcode.Visible = false;
+            small_barcode.Width = 125;
+            // 
+            // code
+            // 
+            code.HeaderText = "code";
+            code.MinimumWidth = 6;
+            code.Name = "code";
+            code.ReadOnly = true;
+            code.Visible = false;
+            code.Width = 50;
+            // 
+            // group_main
+            // 
+            group_main.HeaderText = "group_main";
+            group_main.MinimumWidth = 6;
+            group_main.Name = "group_main";
+            group_main.ReadOnly = true;
+            group_main.Visible = false;
+            group_main.Width = 125;
+            // 
+            // group_sub
+            // 
+            group_sub.HeaderText = "group_sub";
+            group_sub.MinimumWidth = 6;
+            group_sub.Name = "group_sub";
+            group_sub.ReadOnly = true;
+            group_sub.Visible = false;
+            group_sub.Width = 125;
+            // 
+            // name
+            // 
+            name.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            name.DefaultCellStyle = dataGridViewCellStyle2;
+            name.HeaderText = "สินค้า (0)";
+            name.MinimumWidth = 6;
+            name.Name = "name";
+            name.ReadOnly = true;
+            // 
+            // barcode
+            // 
+            barcode.HeaderText = "barcode";
+            barcode.MinimumWidth = 6;
+            barcode.Name = "barcode";
+            barcode.ReadOnly = true;
+            barcode.Visible = false;
+            barcode.Width = 125;
+            // 
+            // qty
+            // 
+            qty.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
+            qty.DefaultCellStyle = dataGridViewCellStyle3;
+            qty.HeaderText = "";
+            qty.MinimumWidth = 6;
+            qty.Name = "qty";
+            qty.ReadOnly = true;
+            qty.Width = 6;
+            // 
+            // unit
+            // 
+            unit.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            unit.DefaultCellStyle = dataGridViewCellStyle4;
+            unit.HeaderText = "";
+            unit.MinimumWidth = 6;
+            unit.Name = "unit";
+            unit.ReadOnly = true;
+            unit.Width = 6;
+            // 
+            // price
+            // 
+            price.HeaderText = "price";
+            price.MinimumWidth = 6;
+            price.Name = "price";
+            price.ReadOnly = true;
+            price.Visible = false;
+            price.Width = 125;
+            // 
+            // cost_last
+            // 
+            cost_last.HeaderText = "cost_last";
+            cost_last.MinimumWidth = 6;
+            cost_last.Name = "cost_last";
+            cost_last.ReadOnly = true;
+            cost_last.Visible = false;
+            cost_last.Width = 125;
+            // 
+            // cost_avg
+            // 
+            cost_avg.HeaderText = "cost_avg";
+            cost_avg.MinimumWidth = 6;
+            cost_avg.Name = "cost_avg";
+            cost_avg.ReadOnly = true;
+            cost_avg.Visible = false;
+            cost_avg.Width = 125;
+            // 
+            // qty_small
+            // 
+            qty_small.HeaderText = "qty_small";
+            qty_small.MinimumWidth = 6;
+            qty_small.Name = "qty_small";
+            qty_small.ReadOnly = true;
+            qty_small.Visible = false;
+            qty_small.Width = 125;
+            // 
+            // size
+            // 
+            size.HeaderText = "size";
+            size.MinimumWidth = 6;
+            size.Name = "size";
+            size.ReadOnly = true;
+            size.Visible = false;
+            size.Width = 125;
+            // 
             // tableLayoutPanel_right
             // 
             tableLayoutPanel_right.BackColor = Color.Transparent;
@@ -321,10 +445,10 @@
             customGroupBox.Controls.Add(tableLayoutPanel_back_cost);
             customGroupBox.Controls.Add(tableLayoutPanel_item_detail);
             customGroupBox.Controls.Add(tableLayoutPanel_group);
+            customGroupBox.Controls.Add(pictureBox_item);
             customGroupBox.Controls.Add(tableLayoutPanel_button_adjust);
             customGroupBox.Controls.Add(tableLayoutPanel_per_unit);
             customGroupBox.Controls.Add(button_confirm);
-            customGroupBox.Controls.Add(pictureBox_item);
             customGroupBox.Location = new Point(158, 9);
             customGroupBox.Margin = new Padding(15);
             customGroupBox.Name = "customGroupBox";
@@ -335,7 +459,6 @@
             // 
             // tableLayoutPanel_back_cost
             // 
-            tableLayoutPanel_back_cost.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             tableLayoutPanel_back_cost.AutoSize = true;
             tableLayoutPanel_back_cost.BackColor = Color.Transparent;
             tableLayoutPanel_back_cost.ColumnCount = 2;
@@ -347,16 +470,16 @@
             tableLayoutPanel_back_cost.Controls.Add(tableLayoutPanel_cost_last, 1, 0);
             tableLayoutPanel_back_cost.Controls.Add(tableLayoutPanel_cost_avg, 1, 1);
             tableLayoutPanel_back_cost.Controls.Add(label3, 0, 1);
-            tableLayoutPanel_back_cost.Location = new Point(10, 470);
+            tableLayoutPanel_back_cost.Dock = DockStyle.Top;
+            tableLayoutPanel_back_cost.Location = new Point(10, 453);
             tableLayoutPanel_back_cost.Name = "tableLayoutPanel_back_cost";
-            tableLayoutPanel_back_cost.RowCount = 4;
+            tableLayoutPanel_back_cost.RowCount = 3;
             tableLayoutPanel_back_cost.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
             tableLayoutPanel_back_cost.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
             tableLayoutPanel_back_cost.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
-            tableLayoutPanel_back_cost.RowStyles.Add(new RowStyle(SizeType.Absolute, 10F));
-            tableLayoutPanel_back_cost.Size = new Size(580, 170);
+            tableLayoutPanel_back_cost.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel_back_cost.Size = new Size(580, 160);
             tableLayoutPanel_back_cost.TabIndex = 18;
-            tableLayoutPanel_back_cost.Visible = false;
             // 
             // tableLayoutPanel_cost
             // 
@@ -525,7 +648,6 @@
             // 
             // tableLayoutPanel_item_detail
             // 
-            tableLayoutPanel_item_detail.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             tableLayoutPanel_item_detail.AutoSize = true;
             tableLayoutPanel_item_detail.BackColor = Color.Transparent;
             tableLayoutPanel_item_detail.ColumnCount = 2;
@@ -539,7 +661,8 @@
             tableLayoutPanel_item_detail.Controls.Add(label1, 0, 2);
             tableLayoutPanel_item_detail.Controls.Add(tableLayoutPanel_qty_unit, 1, 3);
             tableLayoutPanel_item_detail.Controls.Add(label_type_adjust, 0, 3);
-            tableLayoutPanel_item_detail.Location = new Point(10, 275);
+            tableLayoutPanel_item_detail.Dock = DockStyle.Top;
+            tableLayoutPanel_item_detail.Location = new Point(10, 258);
             tableLayoutPanel_item_detail.Name = "tableLayoutPanel_item_detail";
             tableLayoutPanel_item_detail.RowCount = 4;
             tableLayoutPanel_item_detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 45F));
@@ -548,7 +671,6 @@
             tableLayoutPanel_item_detail.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
             tableLayoutPanel_item_detail.Size = new Size(580, 195);
             tableLayoutPanel_item_detail.TabIndex = 15;
-            tableLayoutPanel_item_detail.Visible = false;
             // 
             // label_item_name
             // 
@@ -707,7 +829,6 @@
             // 
             // tableLayoutPanel_group
             // 
-            tableLayoutPanel_group.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             tableLayoutPanel_group.AutoSize = true;
             tableLayoutPanel_group.BackColor = Color.Transparent;
             tableLayoutPanel_group.ColumnCount = 2;
@@ -717,14 +838,14 @@
             tableLayoutPanel_group.Controls.Add(label5, 0, 0);
             tableLayoutPanel_group.Controls.Add(textBox_group_main, 1, 0);
             tableLayoutPanel_group.Controls.Add(textBox_group_sub, 1, 1);
-            tableLayoutPanel_group.Location = new Point(10, 175);
+            tableLayoutPanel_group.Dock = DockStyle.Top;
+            tableLayoutPanel_group.Location = new Point(10, 158);
             tableLayoutPanel_group.Name = "tableLayoutPanel_group";
             tableLayoutPanel_group.RowCount = 2;
             tableLayoutPanel_group.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
             tableLayoutPanel_group.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
             tableLayoutPanel_group.Size = new Size(580, 100);
             tableLayoutPanel_group.TabIndex = 17;
-            tableLayoutPanel_group.Visible = false;
             // 
             // label4
             // 
@@ -773,6 +894,17 @@
             textBox_group_sub.Size = new Size(387, 38);
             textBox_group_sub.TabIndex = 7;
             textBox_group_sub.TabStop = false;
+            // 
+            // pictureBox_item
+            // 
+            pictureBox_item.BackColor = Color.Transparent;
+            pictureBox_item.Dock = DockStyle.Top;
+            pictureBox_item.Location = new Point(10, 13);
+            pictureBox_item.Name = "pictureBox_item";
+            pictureBox_item.Size = new Size(580, 145);
+            pictureBox_item.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox_item.TabIndex = 0;
+            pictureBox_item.TabStop = false;
             // 
             // tableLayoutPanel_button_adjust
             // 
@@ -945,17 +1077,6 @@
             button_confirm.MouseEnter += button_MouseEnter;
             button_confirm.MouseLeave += button_MouseLeave;
             // 
-            // pictureBox_item
-            // 
-            pictureBox_item.BackColor = Color.Transparent;
-            pictureBox_item.Dock = DockStyle.Top;
-            pictureBox_item.Location = new Point(10, 13);
-            pictureBox_item.Name = "pictureBox_item";
-            pictureBox_item.Size = new Size(580, 145);
-            pictureBox_item.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox_item.TabIndex = 0;
-            pictureBox_item.TabStop = false;
-            // 
             // customGroupBox_right_top
             // 
             customGroupBox_right_top.BackColor = Color.Transparent;
@@ -1072,130 +1193,6 @@
             timer_show.Interval = 20;
             timer_show.Tick += timer_show_Tick;
             // 
-            // small_barcode
-            // 
-            small_barcode.HeaderText = "small_barcode";
-            small_barcode.MinimumWidth = 6;
-            small_barcode.Name = "small_barcode";
-            small_barcode.ReadOnly = true;
-            small_barcode.Visible = false;
-            small_barcode.Width = 125;
-            // 
-            // code
-            // 
-            code.HeaderText = "code";
-            code.MinimumWidth = 6;
-            code.Name = "code";
-            code.ReadOnly = true;
-            code.Visible = false;
-            code.Width = 50;
-            // 
-            // group_main
-            // 
-            group_main.HeaderText = "group_main";
-            group_main.MinimumWidth = 6;
-            group_main.Name = "group_main";
-            group_main.ReadOnly = true;
-            group_main.Visible = false;
-            group_main.Width = 125;
-            // 
-            // group_sub
-            // 
-            group_sub.HeaderText = "group_sub";
-            group_sub.MinimumWidth = 6;
-            group_sub.Name = "group_sub";
-            group_sub.ReadOnly = true;
-            group_sub.Visible = false;
-            group_sub.Width = 125;
-            // 
-            // name
-            // 
-            name.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            name.DefaultCellStyle = dataGridViewCellStyle2;
-            name.HeaderText = "สินค้า (0)";
-            name.MinimumWidth = 6;
-            name.Name = "name";
-            name.ReadOnly = true;
-            // 
-            // barcode
-            // 
-            barcode.HeaderText = "barcode";
-            barcode.MinimumWidth = 6;
-            barcode.Name = "barcode";
-            barcode.ReadOnly = true;
-            barcode.Visible = false;
-            barcode.Width = 125;
-            // 
-            // qty
-            // 
-            qty.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            qty.DefaultCellStyle = dataGridViewCellStyle3;
-            qty.HeaderText = "";
-            qty.MinimumWidth = 6;
-            qty.Name = "qty";
-            qty.ReadOnly = true;
-            qty.Width = 6;
-            // 
-            // unit
-            // 
-            unit.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            unit.DefaultCellStyle = dataGridViewCellStyle4;
-            unit.HeaderText = "";
-            unit.MinimumWidth = 6;
-            unit.Name = "unit";
-            unit.ReadOnly = true;
-            unit.Width = 6;
-            // 
-            // price
-            // 
-            price.HeaderText = "price";
-            price.MinimumWidth = 6;
-            price.Name = "price";
-            price.ReadOnly = true;
-            price.Visible = false;
-            price.Width = 125;
-            // 
-            // cost_last
-            // 
-            cost_last.HeaderText = "cost_last";
-            cost_last.MinimumWidth = 6;
-            cost_last.Name = "cost_last";
-            cost_last.ReadOnly = true;
-            cost_last.Visible = false;
-            cost_last.Width = 125;
-            // 
-            // cost_avg
-            // 
-            cost_avg.HeaderText = "cost_avg";
-            cost_avg.MinimumWidth = 6;
-            cost_avg.Name = "cost_avg";
-            cost_avg.ReadOnly = true;
-            cost_avg.Visible = false;
-            cost_avg.Width = 125;
-            // 
-            // qty_small
-            // 
-            qty_small.HeaderText = "qty_small";
-            qty_small.MinimumWidth = 6;
-            qty_small.Name = "qty_small";
-            qty_small.ReadOnly = true;
-            qty_small.Visible = false;
-            qty_small.Width = 125;
-            // 
-            // size
-            // 
-            size.HeaderText = "size";
-            size.MinimumWidth = 6;
-            size.Name = "size";
-            size.ReadOnly = true;
-            size.Visible = false;
-            size.Width = 125;
-            // 
             // Form_Item_Adjust
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1234,9 +1231,9 @@
             tableLayoutPanel_qty_unit.PerformLayout();
             tableLayoutPanel_group.ResumeLayout(false);
             tableLayoutPanel_group.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox_item).EndInit();
             tableLayoutPanel_button_adjust.ResumeLayout(false);
             tableLayoutPanel_per_unit.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox_item).EndInit();
             customGroupBox_right_top.ResumeLayout(false);
             tableLayoutPanel_button.ResumeLayout(false);
             ResumeLayout(false);

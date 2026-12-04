@@ -39,6 +39,8 @@ namespace Ppos
                 if (File.Exists(fontRegularPath)) FontManager.RegisterFontFromFile(fontRegularPath);
                 if (File.Exists(fontBoldPath)) FontManager.RegisterFontFromFile(fontBoldPath);
 
+                button_print.Image = Class_Image.resizeImage(Ppos.Properties.Resources.print, new System.Drawing.Size(30, 30));
+
                 comboBox_print_name.MouseWheel += ComboBox_MouseWheel;
 
                 comboBox_width.Text = Class_Parameter.inv_width.ToString();
@@ -296,7 +298,7 @@ namespace Ppos
                 // ดึงชื่อ Default Printer ปัจจุบันของ Windows
                 string defaultPrinterName = printServer.DefaultPrintQueue?.Name!;
 
-                comboBox_print_name.Items.Add("ไม่ปริ้น");
+                comboBox_print_name.Items.Add(Class_Parameter.inv_not_print);
                 foreach (PrintQueue queue in printServer.GetPrintQueues(flags))
                 {
                     comboBox_print_name.Items.Add(queue.Name);
@@ -322,12 +324,11 @@ namespace Ppos
         {
             try
             {
-                LoadPrintersToComboBox();
                 // แสดง master
-
-                // textBox_trx_no_TextChanged(sender, e);
                 Class_Invoice.gen_trx_no(true, "", "", 0, 0, 0, 0, 0, Class_Parameter.inv_bar).GeneratePdf(Path.Combine(Form_Login.invoice_path, "Master.pdf"));
                 _pdfViewer.LoadPdf(Path.Combine(Form_Login.invoice_path, "Master.pdf"), pageIndex: 0, dpi: 200, fitToWindow: true);
+
+               
 
             }
             catch (Exception ex)
@@ -337,7 +338,15 @@ namespace Ppos
         }
         private void Form_Setting_Invoice_Shown(object sender, EventArgs e)
         {
-           
+            try
+            {
+               
+                timer_show.Start();
+            }
+            catch
+            {
+
+            }
         }
         // ฟังก์ชันแปลง System.Drawing.Image เป็น byte[]
         private void pictureBox_invoice_DoubleClick(object sender, EventArgs e)
@@ -605,7 +614,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_name_bold.Text == "ตัวหนา")
+                        if (comboBox_name_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_name_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -706,7 +715,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_address_bold.Text == "ตัวหนา")
+                        if (comboBox_address_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_address_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -809,7 +818,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_tax_id_bold.Text == "ตัวหนา")
+                        if (comboBox_tax_id_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_tax_id_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -910,7 +919,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_phone_bold.Text == "ตัวหนา")
+                        if (comboBox_phone_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_phone_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -975,7 +984,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_type_bold.Text == "ตัวหนา")
+                        if (comboBox_type_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_type_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1076,7 +1085,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_trx_no_bold.Text == "ตัวหนา")
+                        if (comboBox_trx_no_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_trx_no_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1141,7 +1150,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_head_bold.Text == "ตัวหนา")
+                        if (comboBox_head_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_head_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1262,7 +1271,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_item_bold.Text == "ตัวหนา")
+                        if (comboBox_item_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_item_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1327,7 +1336,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_sum_bold.Text == "ตัวหนา")
+                        if (comboBox_sum_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_sum_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1392,7 +1401,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_net_bold.Text == "ตัวหนา")
+                        if (comboBox_net_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_net_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1493,7 +1502,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_sum_vat_bold.Text == "ตัวหนา")
+                        if (comboBox_sum_vat_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_sum_vat_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1594,7 +1603,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_pro_head_bold.Text == "ตัวหนา")
+                        if (comboBox_pro_head_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_pro_head_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1659,7 +1668,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_pro_bold.Text == "ตัวหนา")
+                        if (comboBox_pro_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_pro_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1760,7 +1769,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_member_head_bold.Text == "ตัวหนา")
+                        if (comboBox_member_head_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_member_head_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1825,7 +1834,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_member_bold.Text == "ตัวหนา")
+                        if (comboBox_member_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_member_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1918,7 +1927,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_bar_bold.Text == "ตัวหนา")
+                        if (comboBox_bar_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_bar_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -1983,7 +1992,7 @@ namespace Ppos
                     con_sqlite.Open();
                     using (SQLiteCommand cmd_sqlite = new SQLiteCommand(con_sqlite))
                     {
-                        if (comboBox_thank_bold.Text == "ตัวหนา")
+                        if (comboBox_thank_bold.Text == text_bold)
                         {
                             Class_Parameter.inv_thank_bold = true;
                             cmd_sqlite.CommandText = "UPDATE Invoice_Set SET desc = 'True', ";
@@ -2072,7 +2081,7 @@ namespace Ppos
         {
             try
             {
-                if (Class_Parameter.inv_print_name != string.Empty && Class_Parameter.inv_print_name != "ไม่ปริ้น" && pictureBox_invoice.Image != null)
+                if (Class_Parameter.inv_print_name != string.Empty && Class_Parameter.inv_print_name != Class_Parameter.inv_not_print && pictureBox_invoice.Image != null)
                 {
                     button_print.Enabled = false;
                     backgroundWorker_print.RunWorkerAsync();
@@ -2110,6 +2119,167 @@ namespace Ppos
             }
         }
 
-       
+        private void timer_show_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                if(!comboBox_print_name.Visible)
+                {
+                    comboBox_print_name.Visible = true;
+                    button_print.Visible = true;
+                }
+                else if(!comboBox_width.Visible)
+                {
+                    comboBox_width.Visible = true;
+                }
+                else if(!comboBox_margin.Visible)
+                {
+                    comboBox_margin.Visible = true;
+                }
+                else if (!comboBox_logo_width.Visible)
+                {
+                    comboBox_logo_width.Visible = true;
+                }
+                else if (!comboBox_name_fontsize.Visible)
+                {
+                    comboBox_name_fontsize.Visible = true;
+                    comboBox_name_bold.Visible = true;
+                }
+                else if (!comboBox_address.Visible)
+                {
+                    comboBox_address.Visible = true;
+                    comboBox_address_fontsize.Visible = true;
+                    comboBox_address_bold.Visible = true;
+                }
+                else if (!comboBox_tax_id.Visible)
+                {
+                    comboBox_tax_id.Visible = true;
+                    comboBox_tax_id_fontsize.Visible = true;
+                    comboBox_tax_id_bold.Visible = true;
+                }
+                else if (!comboBox_phone.Visible)
+                {
+                    comboBox_phone.Visible = true;
+                    comboBox_phone_fontsize.Visible = true;
+                    comboBox_phone_bold.Visible = true;
+                }
+                else if (!comboBox_type_fontsize.Visible)
+                {
+                    comboBox_type_fontsize.Visible= true;
+                    comboBox_type_bold.Visible = true;
+                }
+                else if (!comboBox_line.Visible)
+                {
+                    comboBox_line.Visible = true;
+                }
+                else if(!comboBox_trx_no_fontsize.Visible)
+                {
+                    comboBox_trx_no_fontsize.Visible = true;
+                    comboBox_trx_no_bold.Visible =true;
+                }
+                else if (!comboBox_column_size.Visible)
+                {
+                    comboBox_column_size.Visible= true;
+                }
+                else if (!comboBox_point_0.Visible)
+                {
+                    comboBox_point_0.Visible = true;
+                }
+                else if (!comboBox_head_fontsize.Visible)
+                {
+                    comboBox_head_fontsize.Visible = true;
+                    comboBox_head_bold.Visible = true;
+                }
+                else if (!comboBox_item_fontsize.Visible)
+                {
+                    comboBox_item_fontsize.Visible = true;
+                    comboBox_item_bold.Visible = true;
+                }
+                else if (!comboBox_sum_fontsize.Visible)
+                {
+                    comboBox_sum_fontsize.Visible = true;
+                    comboBox_sum_bold.Visible =true;
+                }
+                else if (!comboBox_net_fontsize.Visible)
+                {
+                    comboBox_net_fontsize.Visible = true;
+                    comboBox_net_bold.Visible =true;
+                }
+                else if (!comboBox_sum_vat.Visible)
+                {
+                    comboBox_sum_vat.Visible = true;
+                    comboBox_sum_fontsize.Visible =true;
+                    comboBox_sum_bold.Visible =true;
+                }
+                else if (!comboBox_pro.Visible)
+                {
+                    comboBox_pro.Visible = true;
+                    comboBox_pro_head_fontsize.Visible = true;
+                    comboBox_pro_head_bold.Visible =true;
+                }
+                else if (!comboBox_pro_fontsize.Visible)
+                {
+                    comboBox_pro_fontsize.Visible = true;
+                    comboBox_pro_bold.Visible =true;
+                }
+                else if(!comboBox_member.Visible)
+                {
+                    comboBox_member.Visible = true;
+                    comboBox_member_head_fontsize.Visible = true;
+                    comboBox_member_head_bold.Visible =true;
+                }
+                else if (!comboBox_member_fontsize.Visible)
+                {
+                    comboBox_member_fontsize.Visible =true;
+                    comboBox_member_bold.Visible = true;
+                }
+                else if (!comboBox_bar.Visible)
+                {
+                    comboBox_bar.Visible = true;
+                    comboBox_bar_fontsize.Visible =true;
+                    comboBox_bar_bold.Visible =true;
+                }
+                else if (!comboBox_thank_fontsize.Visible)
+                {
+                    comboBox_thank_fontsize.Visible = true;
+                    comboBox_thank_bold.Visible = true;
+                    textBox_thank_desc.Visible = true;
+                    LoadPrintersToComboBox();
+                    timer_show.Stop();
+                }
+
+            }
+            catch
+            {
+                timer_show.Stop();
+            }
+        }
+        private void label_enter(object sender, EventArgs e)
+        {
+            try
+            {
+                System.Windows.Forms.Label label = (System.Windows.Forms.Label)sender;
+
+                label.Font = new System.Drawing.Font(label.Font.FontFamily, label.Font.Size + 2, label.Font.Style);
+            }
+            catch
+            {
+
+            }
+        }
+
+        private void label_leave(object sender, EventArgs e)
+        {
+            try
+            {
+                System.Windows.Forms.Label label = (System.Windows.Forms.Label)sender;
+
+                label.Font = new System.Drawing.Font(label.Font.FontFamily, label.Font.Size - 2, label.Font.Style);
+            }
+            catch
+            {
+
+            }
+        }
     }
 }

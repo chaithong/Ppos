@@ -34,7 +34,8 @@ namespace Ppos.Class
                                 dt.Rows[0]["phone"].ToString()!.StartsWith("0") &&
                                 long.TryParse(dt.Rows[0]["phone"].ToString()!, out _))
                             {
-                                targetId = Regex.Replace(dt.Rows[0]["phone"].ToString()!,"^0","0066");
+                                //  targetId = Regex.Replace(dt.Rows[0]["phone"].ToString()!,"^0","0066");
+                                targetId = dt.Rows[0]["phone"].ToString()!;
                             }
                             else
                             {                              

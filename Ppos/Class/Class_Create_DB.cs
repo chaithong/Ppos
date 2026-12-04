@@ -463,14 +463,10 @@ namespace Ppos.Class
                         cmd_sqlite.ExecuteNonQuery();
 
                        
-                        // print
-                        cmd_sqlite.CommandText = @"INSERT INTO Invoice_Set(updated_by, updated_date, title,desc) 
-                                                   SELECT '',datetime('now', 'localtime'),'print', 'True' 
-                                                   WHERE NOT EXISTS(SELECT 1 from Invoice_Set where title = 'print') ";
-                        cmd_sqlite.ExecuteNonQuery();
+                    
                         // print_name
                         cmd_sqlite.CommandText = @"INSERT INTO Invoice_Set(updated_by, updated_date, title,desc) 
-                                                   SELECT '',datetime('now', 'localtime'),'print_name', 'ไม่ปริ้น' 
+                                                   SELECT '',datetime('now', 'localtime'),'print_name', '"+Class_Parameter.inv_not_print+@"' 
                                                    WHERE NOT EXISTS(SELECT 1 from Invoice_Set where title = 'print_name') ";
                         cmd_sqlite.ExecuteNonQuery();
                         // width
@@ -723,7 +719,7 @@ namespace Ppos.Class
                         cmd_sqlite.ExecuteNonQuery();
                         // thank_desc
                         cmd_sqlite.CommandText = @"INSERT INTO Invoice_Set(updated_by, updated_date, title,desc) 
-                                                   SELECT '',datetime('now', 'localtime'),'thank_desc', '..ขอบคุณที่่ใช้บริการ..' 
+                                                   SELECT '',datetime('now', 'localtime'),'thank_desc', '..ขอบคุณที่ใช้บริการ..' 
                                                    WHERE NOT EXISTS(SELECT 1 from Invoice_Set where title = 'thank_desc') ";
                         cmd_sqlite.ExecuteNonQuery();
                         ////////////////////////////////////////////////////////////////////////////////////
