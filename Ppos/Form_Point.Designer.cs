@@ -31,6 +31,11 @@
             components = new System.ComponentModel.Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
@@ -38,11 +43,6 @@
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
             tableLayoutPanel_back = new TableLayoutPanel();
             tableLayoutPanel_right = new TableLayoutPanel();
             customGroupBox_right_top = new CustomGroupBox();
@@ -58,16 +58,6 @@
             button_excel = new Button();
             customGroupBox_right_bottom = new CustomGroupBox();
             dataGridView_trans = new DataGridView();
-            Column2 = new DataGridViewTextBoxColumn();
-            date = new DataGridViewTextBoxColumn();
-            time = new DataGridViewTextBoxColumn();
-            trans_type = new DataGridViewTextBoxColumn();
-            trans_desc = new DataGridViewTextBoxColumn();
-            per_point = new DataGridViewTextBoxColumn();
-            point_begin = new DataGridViewTextBoxColumn();
-            point_inc_dec = new DataGridViewTextBoxColumn();
-            point_end = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
             customGroupBox_left = new CustomGroupBox();
             tableLayoutPanel_left = new TableLayoutPanel();
             dataGridView_member = new DataGridView();
@@ -96,6 +86,16 @@
             timer_search_member = new System.Windows.Forms.Timer(components);
             backgroundWorker_point = new System.ComponentModel.BackgroundWorker();
             backgroundWorker_excel = new System.ComponentModel.BackgroundWorker();
+            Column2 = new DataGridViewTextBoxColumn();
+            date = new DataGridViewTextBoxColumn();
+            time = new DataGridViewTextBoxColumn();
+            trans_type = new DataGridViewTextBoxColumn();
+            trans_desc = new DataGridViewTextBoxColumn();
+            per_point = new DataGridViewTextBoxColumn();
+            point_begin = new DataGridViewTextBoxColumn();
+            point_inc_dec = new DataGridViewTextBoxColumn();
+            point_end = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
             tableLayoutPanel_back.SuspendLayout();
             tableLayoutPanel_right.SuspendLayout();
             customGroupBox_right_top.SuspendLayout();
@@ -371,7 +371,7 @@
             dataGridView_trans.Columns.AddRange(new DataGridViewColumn[] { Column2, date, time, trans_type, trans_desc, per_point, point_begin, point_inc_dec, point_end, Column1 });
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle9.BackColor = SystemColors.Window;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle9.ForeColor = Color.DimGray;
             dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(192, 255, 192);
             dataGridViewCellStyle9.SelectionForeColor = Color.Black;
@@ -394,116 +394,6 @@
             dataGridView_trans.TabIndex = 4;
             dataGridView_trans.CellMouseEnter += dataGridView_trans_CellMouseEnter;
             dataGridView_trans.CellMouseLeave += dataGridView_trans_CellMouseLeave;
-            // 
-            // Column2
-            // 
-            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column2.HeaderText = "";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            // 
-            // date
-            // 
-            date.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            date.DefaultCellStyle = dataGridViewCellStyle2;
-            date.HeaderText = "วันที่";
-            date.MinimumWidth = 6;
-            date.Name = "date";
-            date.ReadOnly = true;
-            date.Width = 81;
-            // 
-            // time
-            // 
-            time.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            time.DefaultCellStyle = dataGridViewCellStyle3;
-            time.HeaderText = "เวลา";
-            time.MinimumWidth = 6;
-            time.Name = "time";
-            time.ReadOnly = true;
-            time.Width = 81;
-            // 
-            // trans_type
-            // 
-            trans_type.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            trans_type.DefaultCellStyle = dataGridViewCellStyle4;
-            trans_type.HeaderText = "";
-            trans_type.MinimumWidth = 6;
-            trans_type.Name = "trans_type";
-            trans_type.ReadOnly = true;
-            trans_type.Width = 23;
-            // 
-            // trans_desc
-            // 
-            trans_desc.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            trans_desc.DefaultCellStyle = dataGridViewCellStyle5;
-            trans_desc.HeaderText = "";
-            trans_desc.MinimumWidth = 6;
-            trans_desc.Name = "trans_desc";
-            trans_desc.ReadOnly = true;
-            trans_desc.Width = 23;
-            // 
-            // per_point
-            // 
-            per_point.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            per_point.HeaderText = "";
-            per_point.MinimumWidth = 6;
-            per_point.Name = "per_point";
-            per_point.ReadOnly = true;
-            per_point.Visible = false;
-            per_point.Width = 125;
-            // 
-            // point_begin
-            // 
-            point_begin.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            point_begin.DefaultCellStyle = dataGridViewCellStyle6;
-            point_begin.HeaderText = "เริ่มต้น";
-            point_begin.MinimumWidth = 6;
-            point_begin.Name = "point_begin";
-            point_begin.ReadOnly = true;
-            point_begin.Width = 99;
-            // 
-            // point_inc_dec
-            // 
-            point_inc_dec.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            point_inc_dec.DefaultCellStyle = dataGridViewCellStyle7;
-            point_inc_dec.HeaderText = "ปรับแต้ม";
-            point_inc_dec.MinimumWidth = 6;
-            point_inc_dec.Name = "point_inc_dec";
-            point_inc_dec.ReadOnly = true;
-            point_inc_dec.Width = 116;
-            // 
-            // point_end
-            // 
-            point_end.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
-            point_end.DefaultCellStyle = dataGridViewCellStyle8;
-            point_end.HeaderText = "คงเหลือ";
-            point_end.MinimumWidth = 6;
-            point_end.Name = "point_end";
-            point_end.ReadOnly = true;
-            point_end.Width = 109;
-            // 
-            // Column1
-            // 
-            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Column1.HeaderText = "";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
             // 
             // customGroupBox_left
             // 
@@ -792,10 +682,12 @@
             // 
             // textBox_search
             // 
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
             textBox_search.BorderStyle = BorderStyle.None;
             textBox_search.Dock = DockStyle.Bottom;
             textBox_search.Font = new Font("Segoe UI", 16.2F);
             textBox_search.Location = new Point(0, 84);
+            textBox_search.Margin = new Padding(0);
             textBox_search.Name = "textBox_search";
             textBox_search.Size = new Size(269, 36);
             textBox_search.TabIndex = 0;
@@ -817,7 +709,117 @@
             backgroundWorker_excel.DoWork += backgroundWorker_excel_DoWork;
             backgroundWorker_excel.RunWorkerCompleted += backgroundWorker_excel_RunWorkerCompleted;
             // 
-            // Form_Point_Trans
+            // Column2
+            // 
+            Column2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column2.HeaderText = "";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // date
+            // 
+            date.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            date.DefaultCellStyle = dataGridViewCellStyle2;
+            date.HeaderText = "";
+            date.MinimumWidth = 6;
+            date.Name = "date";
+            date.ReadOnly = true;
+            date.Width = 23;
+            // 
+            // time
+            // 
+            time.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            time.DefaultCellStyle = dataGridViewCellStyle3;
+            time.HeaderText = "";
+            time.MinimumWidth = 6;
+            time.Name = "time";
+            time.ReadOnly = true;
+            time.Width = 23;
+            // 
+            // trans_type
+            // 
+            trans_type.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            trans_type.DefaultCellStyle = dataGridViewCellStyle4;
+            trans_type.HeaderText = "";
+            trans_type.MinimumWidth = 6;
+            trans_type.Name = "trans_type";
+            trans_type.ReadOnly = true;
+            trans_type.Width = 23;
+            // 
+            // trans_desc
+            // 
+            trans_desc.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            trans_desc.DefaultCellStyle = dataGridViewCellStyle5;
+            trans_desc.HeaderText = "";
+            trans_desc.MinimumWidth = 6;
+            trans_desc.Name = "trans_desc";
+            trans_desc.ReadOnly = true;
+            trans_desc.Width = 23;
+            // 
+            // per_point
+            // 
+            per_point.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            per_point.HeaderText = "";
+            per_point.MinimumWidth = 6;
+            per_point.Name = "per_point";
+            per_point.ReadOnly = true;
+            per_point.Visible = false;
+            per_point.Width = 23;
+            // 
+            // point_begin
+            // 
+            point_begin.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            point_begin.DefaultCellStyle = dataGridViewCellStyle6;
+            point_begin.HeaderText = "";
+            point_begin.MinimumWidth = 6;
+            point_begin.Name = "point_begin";
+            point_begin.ReadOnly = true;
+            point_begin.Width = 23;
+            // 
+            // point_inc_dec
+            // 
+            point_inc_dec.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            point_inc_dec.DefaultCellStyle = dataGridViewCellStyle7;
+            point_inc_dec.HeaderText = "";
+            point_inc_dec.MinimumWidth = 6;
+            point_inc_dec.Name = "point_inc_dec";
+            point_inc_dec.ReadOnly = true;
+            point_inc_dec.Width = 23;
+            // 
+            // point_end
+            // 
+            point_end.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            point_end.DefaultCellStyle = dataGridViewCellStyle8;
+            point_end.HeaderText = "";
+            point_end.MinimumWidth = 6;
+            point_end.Name = "point_end";
+            point_end.ReadOnly = true;
+            point_end.Width = 23;
+            // 
+            // Column1
+            // 
+            Column1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Column1.HeaderText = "";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Form_Point
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -826,7 +828,7 @@
             Controls.Add(tableLayoutPanel_back);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.None;
-            Name = "Form_Point_Trans";
+            Name = "Form_Point";
             FormClosed += Form_Point_Trans_FormClosed;
             Load += Form_Point_Trans_Load;
             tableLayoutPanel_back.ResumeLayout(false);
@@ -885,6 +887,12 @@
         private DataGridViewTextBoxColumn point_decrease;
         private DataGridViewTextBoxColumn point_balance;
         private System.ComponentModel.BackgroundWorker backgroundWorker_point;
+        private System.ComponentModel.BackgroundWorker backgroundWorker_excel;
+        private CustomGroupBox customGroupBox_left;
+        private TableLayoutPanel tableLayoutPanel_left;
+        private TableLayoutPanel tableLayoutPanel_right;
+        private CustomGroupBox customGroupBox_right_top;
+        private CustomGroupBox customGroupBox_right_bottom;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn date;
         private DataGridViewTextBoxColumn time;
@@ -895,11 +903,5 @@
         private DataGridViewTextBoxColumn point_inc_dec;
         private DataGridViewTextBoxColumn point_end;
         private DataGridViewTextBoxColumn Column1;
-        private System.ComponentModel.BackgroundWorker backgroundWorker_excel;
-        private CustomGroupBox customGroupBox_left;
-        private TableLayoutPanel tableLayoutPanel_left;
-        private TableLayoutPanel tableLayoutPanel_right;
-        private CustomGroupBox customGroupBox_right_top;
-        private CustomGroupBox customGroupBox_right_bottom;
     }
 }

@@ -157,7 +157,7 @@ namespace Ppos
                 comboBox_thank_bold.MouseWheel += ComboBox_MouseWheel;
                 textBox_thank_desc.Text = Class_Parameter.inv_thank_desc;
 
-
+                LoadPrintersToComboBox();
 
             }
             catch
@@ -324,12 +324,21 @@ namespace Ppos
         {
             try
             {
+                timer_show.Start();
+                backgroundWorker_load.RunWorkerAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void backgroundWorker_load_DoWork(object sender, DoWorkEventArgs e)
+        {
+            try
+            {
                 // แสดง master
-                Class_Invoice.gen_trx_no(true, "", "", 0, 0, 0, 0, 0, Class_Parameter.inv_bar).GeneratePdf(Path.Combine(Form_Login.invoice_path, "Master.pdf"));
-                _pdfViewer.LoadPdf(Path.Combine(Form_Login.invoice_path, "Master.pdf"), pageIndex: 0, dpi: 200, fitToWindow: true);
-
-               
-
+                 Class_Invoice.gen_trx_no(true, "", "", 0, 0, 0, 0, 0, Class_Parameter.inv_bar).GeneratePdf(Path.Combine(Form_Login.invoice_path, "Master.pdf"));
+                 _pdfViewer.LoadPdf(Path.Combine(Form_Login.invoice_path, "Master.pdf"), pageIndex: 0, dpi: 200, fitToWindow: true);
             }
             catch (Exception ex)
             {
@@ -340,8 +349,8 @@ namespace Ppos
         {
             try
             {
+
                
-                timer_show.Start();
             }
             catch
             {
@@ -2123,16 +2132,16 @@ namespace Ppos
         {
             try
             {
-                if(!comboBox_print_name.Visible)
+                if (!comboBox_print_name.Visible)
                 {
                     comboBox_print_name.Visible = true;
                     button_print.Visible = true;
                 }
-                else if(!comboBox_width.Visible)
+                else if (!comboBox_width.Visible)
                 {
                     comboBox_width.Visible = true;
                 }
-                else if(!comboBox_margin.Visible)
+                else if (!comboBox_margin.Visible)
                 {
                     comboBox_margin.Visible = true;
                 }
@@ -2165,21 +2174,21 @@ namespace Ppos
                 }
                 else if (!comboBox_type_fontsize.Visible)
                 {
-                    comboBox_type_fontsize.Visible= true;
+                    comboBox_type_fontsize.Visible = true;
                     comboBox_type_bold.Visible = true;
                 }
                 else if (!comboBox_line.Visible)
                 {
                     comboBox_line.Visible = true;
                 }
-                else if(!comboBox_trx_no_fontsize.Visible)
+                else if (!comboBox_trx_no_fontsize.Visible)
                 {
                     comboBox_trx_no_fontsize.Visible = true;
-                    comboBox_trx_no_bold.Visible =true;
+                    comboBox_trx_no_bold.Visible = true;
                 }
                 else if (!comboBox_column_size.Visible)
                 {
-                    comboBox_column_size.Visible= true;
+                    comboBox_column_size.Visible = true;
                 }
                 else if (!comboBox_point_0.Visible)
                 {
@@ -2198,53 +2207,53 @@ namespace Ppos
                 else if (!comboBox_sum_fontsize.Visible)
                 {
                     comboBox_sum_fontsize.Visible = true;
-                    comboBox_sum_bold.Visible =true;
+                    comboBox_sum_bold.Visible = true;
                 }
                 else if (!comboBox_net_fontsize.Visible)
                 {
                     comboBox_net_fontsize.Visible = true;
-                    comboBox_net_bold.Visible =true;
+                    comboBox_net_bold.Visible = true;
                 }
                 else if (!comboBox_sum_vat.Visible)
                 {
                     comboBox_sum_vat.Visible = true;
-                    comboBox_sum_fontsize.Visible =true;
-                    comboBox_sum_bold.Visible =true;
+                    comboBox_sum_fontsize.Visible = true;
+                    comboBox_sum_bold.Visible = true;
                 }
                 else if (!comboBox_pro.Visible)
                 {
                     comboBox_pro.Visible = true;
                     comboBox_pro_head_fontsize.Visible = true;
-                    comboBox_pro_head_bold.Visible =true;
+                    comboBox_pro_head_bold.Visible = true;
                 }
                 else if (!comboBox_pro_fontsize.Visible)
                 {
                     comboBox_pro_fontsize.Visible = true;
-                    comboBox_pro_bold.Visible =true;
+                    comboBox_pro_bold.Visible = true;
                 }
-                else if(!comboBox_member.Visible)
+                else if (!comboBox_member.Visible)
                 {
                     comboBox_member.Visible = true;
                     comboBox_member_head_fontsize.Visible = true;
-                    comboBox_member_head_bold.Visible =true;
+                    comboBox_member_head_bold.Visible = true;
                 }
                 else if (!comboBox_member_fontsize.Visible)
                 {
-                    comboBox_member_fontsize.Visible =true;
+                    comboBox_member_fontsize.Visible = true;
                     comboBox_member_bold.Visible = true;
                 }
                 else if (!comboBox_bar.Visible)
                 {
                     comboBox_bar.Visible = true;
-                    comboBox_bar_fontsize.Visible =true;
-                    comboBox_bar_bold.Visible =true;
+                    comboBox_bar_fontsize.Visible = true;
+                    comboBox_bar_bold.Visible = true;
                 }
                 else if (!comboBox_thank_fontsize.Visible)
                 {
                     comboBox_thank_fontsize.Visible = true;
                     comboBox_thank_bold.Visible = true;
                     textBox_thank_desc.Visible = true;
-                    LoadPrintersToComboBox();
+                    panel_set.Enabled = true;
                     timer_show.Stop();
                 }
 
@@ -2281,5 +2290,7 @@ namespace Ppos
 
             }
         }
+
+     
     }
 }

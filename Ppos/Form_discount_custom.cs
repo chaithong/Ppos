@@ -39,7 +39,9 @@ namespace Ppos
         {
             try
             {
+
                 textBox_discount_price.Focus();
+                textBox_discount_price.SelectAll();
             }
             catch
             {

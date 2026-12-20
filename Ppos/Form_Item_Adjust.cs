@@ -1012,77 +1012,81 @@ namespace Ppos
                     }
                     // เริ่มปรับ
                     string respond = null;
-                    // การเพิ่ม
-                    if (Class_Parameter.inc_dec_custom == 1)
+                    // ปรับกำหนดครั้ง
+                  //  for (int i = 0; i < 10; i++)
                     {
-                        if (Class_Parameter.last_avg_custom == 1)
+                        // การเพิ่ม
+                        if (Class_Parameter.inc_dec_custom == 1)
                         {
-                            // ใช้ last
-                            respond = Class_Item_Adjust.Increase(
-                                 textBox_barcode.Text,
-                                 set_qty_small,
-                                 textBox_qty.Text,
-                                 set_cost_last,
-                                 Class_Parameter.Adjust_Increase,
-                                 "");
-                        }
-                        else if (Class_Parameter.last_avg_custom == 2)
-                        {
-                            // ใช้ avg
-                            respond = Class_Item_Adjust.Increase(
-                                textBox_barcode.Text,
-                                set_qty_small,
-                                textBox_qty.Text,
-                                set_cost_avg,
-                                Class_Parameter.Adjust_Increase,
-                                 "");
-                        }
-                        else
-                        {
-                            // ใช้ กำหนด
-                            if (Class_Parameter.cost_per_unit)
+                            if (Class_Parameter.last_avg_custom == 1)
                             {
-                                respond = Class_Item_Adjust.Increase(
-                                    textBox_barcode.Text,
-                                    set_qty_small,
-                                    textBox_qty.Text,
-                                    textBox_cost.Text,
-                                     Class_Parameter.Adjust_Increase,
-                                    "");
-                            }
-                            else // cost_all
-                            {
+                                // ใช้ last
                                 respond = Class_Item_Adjust.Increase(
                                      textBox_barcode.Text,
                                      set_qty_small,
                                      textBox_qty.Text,
-                                     (Convert.ToDouble(textBox_cost.Text) / Convert.ToDouble(textBox_qty.Text)).ToString(),
-                                      Class_Parameter.Adjust_Increase,
+                                     set_cost_last,
+                                     Class_Parameter.Adjust_Increase,
                                      "");
+                            }
+                            else if (Class_Parameter.last_avg_custom == 2)
+                            {
+                                // ใช้ avg
+                                respond = Class_Item_Adjust.Increase(
+                                    textBox_barcode.Text,
+                                    set_qty_small,
+                                    textBox_qty.Text,
+                                    set_cost_avg,
+                                    Class_Parameter.Adjust_Increase,
+                                     "");
+                            }
+                            else
+                            {
+                                // ใช้ กำหนด
+                                if (Class_Parameter.cost_per_unit)
+                                {
+                                    respond = Class_Item_Adjust.Increase(
+                                        textBox_barcode.Text,
+                                        set_qty_small,
+                                        textBox_qty.Text,
+                                        textBox_cost.Text,
+                                         Class_Parameter.Adjust_Increase,
+                                        "");
+                                }
+                                else // cost_all
+                                {
+                                    respond = Class_Item_Adjust.Increase(
+                                         textBox_barcode.Text,
+                                         set_qty_small,
+                                         textBox_qty.Text,
+                                         (Convert.ToDouble(textBox_cost.Text) / Convert.ToDouble(textBox_qty.Text)).ToString(),
+                                          Class_Parameter.Adjust_Increase,
+                                         "");
+                                }
+
                             }
 
                         }
-
-                    }
-                    else if (Class_Parameter.inc_dec_custom == 2)  // ลด
-                    {
-                        // ใช้ avg
-                        respond = Class_Item_Adjust.Decrease(
-                            textBox_barcode.Text,
-                            set_qty_small,
-                            textBox_qty.Text,
-                            set_cost_avg,
-                            Class_Parameter.Adjust_Decrease,
-                            "");
-                    }
-                    else // กำหนด
-                    {
-                        // ใช้ avg
-                        respond = Class_Item_Adjust.Custom(
-                          textBox_barcode.Text,
-                          set_qty_small,
-                          textBox_qty.Text,
-                          set_cost_avg);
+                        else if (Class_Parameter.inc_dec_custom == 2)  // ลด
+                        {
+                            // ใช้ avg
+                            respond = Class_Item_Adjust.Decrease(
+                                textBox_barcode.Text,
+                                set_qty_small,
+                                textBox_qty.Text,
+                                set_cost_avg,
+                                Class_Parameter.Adjust_Decrease,
+                                "");
+                        }
+                        else // กำหนด
+                        {
+                            // ใช้ avg
+                            respond = Class_Item_Adjust.Custom(
+                              textBox_barcode.Text,
+                              set_qty_small,
+                              textBox_qty.Text,
+                              set_cost_avg);
+                        }
                     }
                     // จบการปรับ
                     if (respond is not null)

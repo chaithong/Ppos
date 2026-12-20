@@ -88,6 +88,7 @@
             textBox_discount_price.Name = "textBox_discount_price";
             textBox_discount_price.Size = new Size(459, 80);
             textBox_discount_price.TabIndex = 1;
+            textBox_discount_price.Text = "0";
             textBox_discount_price.TextAlign = HorizontalAlignment.Center;
             textBox_discount_price.TextChanged += textBox_discount_price_TextChanged;
             textBox_discount_price.KeyDown += textBox_discount_price_KeyDown;

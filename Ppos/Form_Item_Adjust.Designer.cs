@@ -205,6 +205,7 @@
             // 
             // textBox_search
             // 
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
             textBox_search.BorderStyle = BorderStyle.None;
             textBox_search.Dock = DockStyle.Bottom;
             textBox_search.Font = new Font("Segoe UI", 16.2F);

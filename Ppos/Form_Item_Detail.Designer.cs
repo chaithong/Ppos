@@ -33,37 +33,6 @@
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             dataGridView_item = new DataGridView();
-            code = new DataGridViewTextBoxColumn();
-            group_main = new DataGridViewTextBoxColumn();
-            group_sub = new DataGridViewTextBoxColumn();
-            name = new DataGridViewTextBoxColumn();
-            small_barcode = new DataGridViewTextBoxColumn();
-            small_unit = new DataGridViewTextBoxColumn();
-            small_price = new DataGridViewTextBoxColumn();
-            small_cost_last = new DataGridViewTextBoxColumn();
-            small_cost_avg = new DataGridViewTextBoxColumn();
-            small_qty = new DataGridViewTextBoxColumn();
-            medium_barcode = new DataGridViewTextBoxColumn();
-            medium_unit = new DataGridViewTextBoxColumn();
-            medium_price = new DataGridViewTextBoxColumn();
-            medium_cost_last = new DataGridViewTextBoxColumn();
-            medium_cost_avg = new DataGridViewTextBoxColumn();
-            medium_qty = new DataGridViewTextBoxColumn();
-            medium_qty_small = new DataGridViewTextBoxColumn();
-            large_barcode = new DataGridViewTextBoxColumn();
-            large_unit = new DataGridViewTextBoxColumn();
-            large_price = new DataGridViewTextBoxColumn();
-            large_cost_last = new DataGridViewTextBoxColumn();
-            large_cost_avg = new DataGridViewTextBoxColumn();
-            large_qty = new DataGridViewTextBoxColumn();
-            large_qty_small = new DataGridViewTextBoxColumn();
-            sale_vat = new DataGridViewTextBoxColumn();
-            sale_negative = new DataGridViewTextBoxColumn();
-            item_weight = new DataGridViewTextBoxColumn();
-            effective_promotion = new DataGridViewTextBoxColumn();
-            effective_member = new DataGridViewTextBoxColumn();
-            effective_hotkey = new DataGridViewTextBoxColumn();
-            delete = new DataGridViewImageColumn();
             panel_search = new Panel();
             label_search = new Label();
             textBox_search = new TextBox();
@@ -145,6 +114,37 @@
             customGroupBox_back_right_top = new CustomGroupBox();
             timer_search = new System.Windows.Forms.Timer(components);
             timer_show = new System.Windows.Forms.Timer(components);
+            code = new DataGridViewTextBoxColumn();
+            group_main = new DataGridViewTextBoxColumn();
+            group_sub = new DataGridViewTextBoxColumn();
+            name = new DataGridViewTextBoxColumn();
+            small_barcode = new DataGridViewTextBoxColumn();
+            small_unit = new DataGridViewTextBoxColumn();
+            small_price = new DataGridViewTextBoxColumn();
+            small_cost_last = new DataGridViewTextBoxColumn();
+            small_cost_avg = new DataGridViewTextBoxColumn();
+            small_qty = new DataGridViewTextBoxColumn();
+            medium_barcode = new DataGridViewTextBoxColumn();
+            medium_unit = new DataGridViewTextBoxColumn();
+            medium_price = new DataGridViewTextBoxColumn();
+            medium_cost_last = new DataGridViewTextBoxColumn();
+            medium_cost_avg = new DataGridViewTextBoxColumn();
+            medium_qty = new DataGridViewTextBoxColumn();
+            medium_qty_small = new DataGridViewTextBoxColumn();
+            large_barcode = new DataGridViewTextBoxColumn();
+            large_unit = new DataGridViewTextBoxColumn();
+            large_price = new DataGridViewTextBoxColumn();
+            large_cost_last = new DataGridViewTextBoxColumn();
+            large_cost_avg = new DataGridViewTextBoxColumn();
+            large_qty = new DataGridViewTextBoxColumn();
+            large_qty_small = new DataGridViewTextBoxColumn();
+            sale_vat = new DataGridViewTextBoxColumn();
+            sale_negative = new DataGridViewTextBoxColumn();
+            item_weight = new DataGridViewTextBoxColumn();
+            effective_promotion = new DataGridViewTextBoxColumn();
+            effective_member = new DataGridViewTextBoxColumn();
+            effective_hotkey = new DataGridViewTextBoxColumn();
+            delete = new DataGridViewImageColumn();
             ((System.ComponentModel.ISupportInitialize)dataGridView_item).BeginInit();
             panel_search.SuspendLayout();
             tableLayoutPanel_button.SuspendLayout();
@@ -217,288 +217,6 @@
             dataGridView_item.CellMouseEnter += dataGridView_item_CellMouseEnter;
             dataGridView_item.CellMouseLeave += dataGridView_item_CellMouseLeave;
             // 
-            // code
-            // 
-            code.HeaderText = "code";
-            code.MinimumWidth = 6;
-            code.Name = "code";
-            code.ReadOnly = true;
-            code.Visible = false;
-            code.Width = 50;
-            // 
-            // group_main
-            // 
-            group_main.HeaderText = "group_main";
-            group_main.MinimumWidth = 6;
-            group_main.Name = "group_main";
-            group_main.ReadOnly = true;
-            group_main.Visible = false;
-            group_main.Width = 125;
-            // 
-            // group_sub
-            // 
-            group_sub.HeaderText = "group_sub";
-            group_sub.MinimumWidth = 6;
-            group_sub.Name = "group_sub";
-            group_sub.ReadOnly = true;
-            group_sub.Visible = false;
-            group_sub.Width = 125;
-            // 
-            // name
-            // 
-            name.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            name.DefaultCellStyle = dataGridViewCellStyle2;
-            name.HeaderText = "สินค้า (0)";
-            name.MinimumWidth = 6;
-            name.Name = "name";
-            name.ReadOnly = true;
-            // 
-            // small_barcode
-            // 
-            small_barcode.HeaderText = "small_barcode";
-            small_barcode.MinimumWidth = 6;
-            small_barcode.Name = "small_barcode";
-            small_barcode.ReadOnly = true;
-            small_barcode.Visible = false;
-            small_barcode.Width = 125;
-            // 
-            // small_unit
-            // 
-            small_unit.HeaderText = "small_unit";
-            small_unit.MinimumWidth = 6;
-            small_unit.Name = "small_unit";
-            small_unit.ReadOnly = true;
-            small_unit.Visible = false;
-            small_unit.Width = 125;
-            // 
-            // small_price
-            // 
-            small_price.HeaderText = "small_price";
-            small_price.MinimumWidth = 6;
-            small_price.Name = "small_price";
-            small_price.ReadOnly = true;
-            small_price.Visible = false;
-            small_price.Width = 125;
-            // 
-            // small_cost_last
-            // 
-            small_cost_last.HeaderText = "small_cost_last";
-            small_cost_last.MinimumWidth = 6;
-            small_cost_last.Name = "small_cost_last";
-            small_cost_last.ReadOnly = true;
-            small_cost_last.Visible = false;
-            small_cost_last.Width = 125;
-            // 
-            // small_cost_avg
-            // 
-            small_cost_avg.HeaderText = "small_cost_avg";
-            small_cost_avg.MinimumWidth = 6;
-            small_cost_avg.Name = "small_cost_avg";
-            small_cost_avg.ReadOnly = true;
-            small_cost_avg.Visible = false;
-            small_cost_avg.Width = 125;
-            // 
-            // small_qty
-            // 
-            small_qty.HeaderText = "small_qty";
-            small_qty.MinimumWidth = 6;
-            small_qty.Name = "small_qty";
-            small_qty.ReadOnly = true;
-            small_qty.Visible = false;
-            small_qty.Width = 125;
-            // 
-            // medium_barcode
-            // 
-            medium_barcode.HeaderText = "medium_barcode";
-            medium_barcode.MinimumWidth = 6;
-            medium_barcode.Name = "medium_barcode";
-            medium_barcode.ReadOnly = true;
-            medium_barcode.Visible = false;
-            medium_barcode.Width = 125;
-            // 
-            // medium_unit
-            // 
-            medium_unit.HeaderText = "medium_unit";
-            medium_unit.MinimumWidth = 6;
-            medium_unit.Name = "medium_unit";
-            medium_unit.ReadOnly = true;
-            medium_unit.Visible = false;
-            medium_unit.Width = 125;
-            // 
-            // medium_price
-            // 
-            medium_price.HeaderText = "medium_price";
-            medium_price.MinimumWidth = 6;
-            medium_price.Name = "medium_price";
-            medium_price.ReadOnly = true;
-            medium_price.Visible = false;
-            medium_price.Width = 125;
-            // 
-            // medium_cost_last
-            // 
-            medium_cost_last.HeaderText = "medium_cost_last";
-            medium_cost_last.MinimumWidth = 6;
-            medium_cost_last.Name = "medium_cost_last";
-            medium_cost_last.ReadOnly = true;
-            medium_cost_last.Visible = false;
-            medium_cost_last.Width = 125;
-            // 
-            // medium_cost_avg
-            // 
-            medium_cost_avg.HeaderText = "medium_cost_avg";
-            medium_cost_avg.MinimumWidth = 6;
-            medium_cost_avg.Name = "medium_cost_avg";
-            medium_cost_avg.ReadOnly = true;
-            medium_cost_avg.Visible = false;
-            medium_cost_avg.Width = 125;
-            // 
-            // medium_qty
-            // 
-            medium_qty.HeaderText = "medium_qty";
-            medium_qty.MinimumWidth = 6;
-            medium_qty.Name = "medium_qty";
-            medium_qty.ReadOnly = true;
-            medium_qty.Visible = false;
-            medium_qty.Width = 125;
-            // 
-            // medium_qty_small
-            // 
-            medium_qty_small.HeaderText = "medium_qty_small";
-            medium_qty_small.MinimumWidth = 6;
-            medium_qty_small.Name = "medium_qty_small";
-            medium_qty_small.ReadOnly = true;
-            medium_qty_small.Visible = false;
-            medium_qty_small.Width = 125;
-            // 
-            // large_barcode
-            // 
-            large_barcode.HeaderText = "large_barcode";
-            large_barcode.MinimumWidth = 6;
-            large_barcode.Name = "large_barcode";
-            large_barcode.ReadOnly = true;
-            large_barcode.Visible = false;
-            large_barcode.Width = 125;
-            // 
-            // large_unit
-            // 
-            large_unit.HeaderText = "large_unit";
-            large_unit.MinimumWidth = 6;
-            large_unit.Name = "large_unit";
-            large_unit.ReadOnly = true;
-            large_unit.Visible = false;
-            large_unit.Width = 125;
-            // 
-            // large_price
-            // 
-            large_price.HeaderText = "large_price";
-            large_price.MinimumWidth = 6;
-            large_price.Name = "large_price";
-            large_price.ReadOnly = true;
-            large_price.Visible = false;
-            large_price.Width = 125;
-            // 
-            // large_cost_last
-            // 
-            large_cost_last.HeaderText = "large_cost_last";
-            large_cost_last.MinimumWidth = 6;
-            large_cost_last.Name = "large_cost_last";
-            large_cost_last.ReadOnly = true;
-            large_cost_last.Visible = false;
-            large_cost_last.Width = 125;
-            // 
-            // large_cost_avg
-            // 
-            large_cost_avg.HeaderText = "large_cost_avg";
-            large_cost_avg.MinimumWidth = 6;
-            large_cost_avg.Name = "large_cost_avg";
-            large_cost_avg.ReadOnly = true;
-            large_cost_avg.Visible = false;
-            large_cost_avg.Width = 125;
-            // 
-            // large_qty
-            // 
-            large_qty.HeaderText = "large_qty";
-            large_qty.MinimumWidth = 6;
-            large_qty.Name = "large_qty";
-            large_qty.ReadOnly = true;
-            large_qty.Visible = false;
-            large_qty.Width = 125;
-            // 
-            // large_qty_small
-            // 
-            large_qty_small.HeaderText = "large_qty_small";
-            large_qty_small.MinimumWidth = 6;
-            large_qty_small.Name = "large_qty_small";
-            large_qty_small.ReadOnly = true;
-            large_qty_small.Visible = false;
-            large_qty_small.Width = 125;
-            // 
-            // sale_vat
-            // 
-            sale_vat.HeaderText = "sale_vat";
-            sale_vat.MinimumWidth = 6;
-            sale_vat.Name = "sale_vat";
-            sale_vat.ReadOnly = true;
-            sale_vat.Visible = false;
-            sale_vat.Width = 125;
-            // 
-            // sale_negative
-            // 
-            sale_negative.HeaderText = "sale_negative";
-            sale_negative.MinimumWidth = 6;
-            sale_negative.Name = "sale_negative";
-            sale_negative.ReadOnly = true;
-            sale_negative.Visible = false;
-            sale_negative.Width = 125;
-            // 
-            // item_weight
-            // 
-            item_weight.HeaderText = "item_weight";
-            item_weight.MinimumWidth = 6;
-            item_weight.Name = "item_weight";
-            item_weight.ReadOnly = true;
-            item_weight.Visible = false;
-            item_weight.Width = 125;
-            // 
-            // effective_promotion
-            // 
-            effective_promotion.HeaderText = "effective_promotion";
-            effective_promotion.MinimumWidth = 6;
-            effective_promotion.Name = "effective_promotion";
-            effective_promotion.ReadOnly = true;
-            effective_promotion.Visible = false;
-            effective_promotion.Width = 125;
-            // 
-            // effective_member
-            // 
-            effective_member.HeaderText = "effective_member";
-            effective_member.MinimumWidth = 6;
-            effective_member.Name = "effective_member";
-            effective_member.ReadOnly = true;
-            effective_member.Visible = false;
-            effective_member.Width = 125;
-            // 
-            // effective_hotkey
-            // 
-            effective_hotkey.HeaderText = "effective_hotkey";
-            effective_hotkey.MinimumWidth = 6;
-            effective_hotkey.Name = "effective_hotkey";
-            effective_hotkey.ReadOnly = true;
-            effective_hotkey.Visible = false;
-            effective_hotkey.Width = 125;
-            // 
-            // delete
-            // 
-            delete.HeaderText = "";
-            delete.MinimumWidth = 6;
-            delete.Name = "delete";
-            delete.ReadOnly = true;
-            delete.Resizable = DataGridViewTriState.True;
-            delete.SortMode = DataGridViewColumnSortMode.Automatic;
-            delete.Width = 70;
-            // 
             // panel_search
             // 
             panel_search.Controls.Add(label_search);
@@ -525,7 +243,7 @@
             // 
             // textBox_search
             // 
-            textBox_search.BackColor = Color.White;
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
             textBox_search.BorderStyle = BorderStyle.None;
             textBox_search.Dock = DockStyle.Bottom;
             textBox_search.Font = new Font("Segoe UI", 16.2F);
@@ -1746,6 +1464,288 @@
             timer_show.Interval = 15;
             timer_show.Tick += timer_show_Tick;
             // 
+            // code
+            // 
+            code.HeaderText = "code";
+            code.MinimumWidth = 6;
+            code.Name = "code";
+            code.ReadOnly = true;
+            code.Visible = false;
+            code.Width = 50;
+            // 
+            // group_main
+            // 
+            group_main.HeaderText = "group_main";
+            group_main.MinimumWidth = 6;
+            group_main.Name = "group_main";
+            group_main.ReadOnly = true;
+            group_main.Visible = false;
+            group_main.Width = 125;
+            // 
+            // group_sub
+            // 
+            group_sub.HeaderText = "group_sub";
+            group_sub.MinimumWidth = 6;
+            group_sub.Name = "group_sub";
+            group_sub.ReadOnly = true;
+            group_sub.Visible = false;
+            group_sub.Width = 125;
+            // 
+            // name
+            // 
+            name.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            name.DefaultCellStyle = dataGridViewCellStyle2;
+            name.HeaderText = "";
+            name.MinimumWidth = 6;
+            name.Name = "name";
+            name.ReadOnly = true;
+            // 
+            // small_barcode
+            // 
+            small_barcode.HeaderText = "small_barcode";
+            small_barcode.MinimumWidth = 6;
+            small_barcode.Name = "small_barcode";
+            small_barcode.ReadOnly = true;
+            small_barcode.Visible = false;
+            small_barcode.Width = 125;
+            // 
+            // small_unit
+            // 
+            small_unit.HeaderText = "small_unit";
+            small_unit.MinimumWidth = 6;
+            small_unit.Name = "small_unit";
+            small_unit.ReadOnly = true;
+            small_unit.Visible = false;
+            small_unit.Width = 125;
+            // 
+            // small_price
+            // 
+            small_price.HeaderText = "small_price";
+            small_price.MinimumWidth = 6;
+            small_price.Name = "small_price";
+            small_price.ReadOnly = true;
+            small_price.Visible = false;
+            small_price.Width = 125;
+            // 
+            // small_cost_last
+            // 
+            small_cost_last.HeaderText = "small_cost_last";
+            small_cost_last.MinimumWidth = 6;
+            small_cost_last.Name = "small_cost_last";
+            small_cost_last.ReadOnly = true;
+            small_cost_last.Visible = false;
+            small_cost_last.Width = 125;
+            // 
+            // small_cost_avg
+            // 
+            small_cost_avg.HeaderText = "small_cost_avg";
+            small_cost_avg.MinimumWidth = 6;
+            small_cost_avg.Name = "small_cost_avg";
+            small_cost_avg.ReadOnly = true;
+            small_cost_avg.Visible = false;
+            small_cost_avg.Width = 125;
+            // 
+            // small_qty
+            // 
+            small_qty.HeaderText = "small_qty";
+            small_qty.MinimumWidth = 6;
+            small_qty.Name = "small_qty";
+            small_qty.ReadOnly = true;
+            small_qty.Visible = false;
+            small_qty.Width = 125;
+            // 
+            // medium_barcode
+            // 
+            medium_barcode.HeaderText = "medium_barcode";
+            medium_barcode.MinimumWidth = 6;
+            medium_barcode.Name = "medium_barcode";
+            medium_barcode.ReadOnly = true;
+            medium_barcode.Visible = false;
+            medium_barcode.Width = 125;
+            // 
+            // medium_unit
+            // 
+            medium_unit.HeaderText = "medium_unit";
+            medium_unit.MinimumWidth = 6;
+            medium_unit.Name = "medium_unit";
+            medium_unit.ReadOnly = true;
+            medium_unit.Visible = false;
+            medium_unit.Width = 125;
+            // 
+            // medium_price
+            // 
+            medium_price.HeaderText = "medium_price";
+            medium_price.MinimumWidth = 6;
+            medium_price.Name = "medium_price";
+            medium_price.ReadOnly = true;
+            medium_price.Visible = false;
+            medium_price.Width = 125;
+            // 
+            // medium_cost_last
+            // 
+            medium_cost_last.HeaderText = "medium_cost_last";
+            medium_cost_last.MinimumWidth = 6;
+            medium_cost_last.Name = "medium_cost_last";
+            medium_cost_last.ReadOnly = true;
+            medium_cost_last.Visible = false;
+            medium_cost_last.Width = 125;
+            // 
+            // medium_cost_avg
+            // 
+            medium_cost_avg.HeaderText = "medium_cost_avg";
+            medium_cost_avg.MinimumWidth = 6;
+            medium_cost_avg.Name = "medium_cost_avg";
+            medium_cost_avg.ReadOnly = true;
+            medium_cost_avg.Visible = false;
+            medium_cost_avg.Width = 125;
+            // 
+            // medium_qty
+            // 
+            medium_qty.HeaderText = "medium_qty";
+            medium_qty.MinimumWidth = 6;
+            medium_qty.Name = "medium_qty";
+            medium_qty.ReadOnly = true;
+            medium_qty.Visible = false;
+            medium_qty.Width = 125;
+            // 
+            // medium_qty_small
+            // 
+            medium_qty_small.HeaderText = "medium_qty_small";
+            medium_qty_small.MinimumWidth = 6;
+            medium_qty_small.Name = "medium_qty_small";
+            medium_qty_small.ReadOnly = true;
+            medium_qty_small.Visible = false;
+            medium_qty_small.Width = 125;
+            // 
+            // large_barcode
+            // 
+            large_barcode.HeaderText = "large_barcode";
+            large_barcode.MinimumWidth = 6;
+            large_barcode.Name = "large_barcode";
+            large_barcode.ReadOnly = true;
+            large_barcode.Visible = false;
+            large_barcode.Width = 125;
+            // 
+            // large_unit
+            // 
+            large_unit.HeaderText = "large_unit";
+            large_unit.MinimumWidth = 6;
+            large_unit.Name = "large_unit";
+            large_unit.ReadOnly = true;
+            large_unit.Visible = false;
+            large_unit.Width = 125;
+            // 
+            // large_price
+            // 
+            large_price.HeaderText = "large_price";
+            large_price.MinimumWidth = 6;
+            large_price.Name = "large_price";
+            large_price.ReadOnly = true;
+            large_price.Visible = false;
+            large_price.Width = 125;
+            // 
+            // large_cost_last
+            // 
+            large_cost_last.HeaderText = "large_cost_last";
+            large_cost_last.MinimumWidth = 6;
+            large_cost_last.Name = "large_cost_last";
+            large_cost_last.ReadOnly = true;
+            large_cost_last.Visible = false;
+            large_cost_last.Width = 125;
+            // 
+            // large_cost_avg
+            // 
+            large_cost_avg.HeaderText = "large_cost_avg";
+            large_cost_avg.MinimumWidth = 6;
+            large_cost_avg.Name = "large_cost_avg";
+            large_cost_avg.ReadOnly = true;
+            large_cost_avg.Visible = false;
+            large_cost_avg.Width = 125;
+            // 
+            // large_qty
+            // 
+            large_qty.HeaderText = "large_qty";
+            large_qty.MinimumWidth = 6;
+            large_qty.Name = "large_qty";
+            large_qty.ReadOnly = true;
+            large_qty.Visible = false;
+            large_qty.Width = 125;
+            // 
+            // large_qty_small
+            // 
+            large_qty_small.HeaderText = "large_qty_small";
+            large_qty_small.MinimumWidth = 6;
+            large_qty_small.Name = "large_qty_small";
+            large_qty_small.ReadOnly = true;
+            large_qty_small.Visible = false;
+            large_qty_small.Width = 125;
+            // 
+            // sale_vat
+            // 
+            sale_vat.HeaderText = "sale_vat";
+            sale_vat.MinimumWidth = 6;
+            sale_vat.Name = "sale_vat";
+            sale_vat.ReadOnly = true;
+            sale_vat.Visible = false;
+            sale_vat.Width = 125;
+            // 
+            // sale_negative
+            // 
+            sale_negative.HeaderText = "sale_negative";
+            sale_negative.MinimumWidth = 6;
+            sale_negative.Name = "sale_negative";
+            sale_negative.ReadOnly = true;
+            sale_negative.Visible = false;
+            sale_negative.Width = 125;
+            // 
+            // item_weight
+            // 
+            item_weight.HeaderText = "item_weight";
+            item_weight.MinimumWidth = 6;
+            item_weight.Name = "item_weight";
+            item_weight.ReadOnly = true;
+            item_weight.Visible = false;
+            item_weight.Width = 125;
+            // 
+            // effective_promotion
+            // 
+            effective_promotion.HeaderText = "effective_promotion";
+            effective_promotion.MinimumWidth = 6;
+            effective_promotion.Name = "effective_promotion";
+            effective_promotion.ReadOnly = true;
+            effective_promotion.Visible = false;
+            effective_promotion.Width = 125;
+            // 
+            // effective_member
+            // 
+            effective_member.HeaderText = "effective_member";
+            effective_member.MinimumWidth = 6;
+            effective_member.Name = "effective_member";
+            effective_member.ReadOnly = true;
+            effective_member.Visible = false;
+            effective_member.Width = 125;
+            // 
+            // effective_hotkey
+            // 
+            effective_hotkey.HeaderText = "effective_hotkey";
+            effective_hotkey.MinimumWidth = 6;
+            effective_hotkey.Name = "effective_hotkey";
+            effective_hotkey.ReadOnly = true;
+            effective_hotkey.Visible = false;
+            effective_hotkey.Width = 125;
+            // 
+            // delete
+            // 
+            delete.HeaderText = "";
+            delete.MinimumWidth = 6;
+            delete.Name = "delete";
+            delete.ReadOnly = true;
+            delete.Resizable = DataGridViewTriState.True;
+            delete.SortMode = DataGridViewColumnSortMode.Automatic;
+            delete.Width = 70;
+            // 
             // Form_Item_Detail
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1870,6 +1870,9 @@
         private TableLayoutPanel tableLayoutPanel_button;
         private TableLayoutPanel tableLayoutPanel_left;
         private TableLayoutPanel tableLayoutPanel_right;
+        private CustomGroupBox customGroupBox_back_left;
+        private CustomGroupBox customGroupBox_back_right_top;
+        private CustomGroupBox customGroupBox_back_right_bottom;
         private DataGridViewTextBoxColumn code;
         private DataGridViewTextBoxColumn group_main;
         private DataGridViewTextBoxColumn group_sub;
@@ -1901,8 +1904,5 @@
         private DataGridViewTextBoxColumn effective_member;
         private DataGridViewTextBoxColumn effective_hotkey;
         private DataGridViewImageColumn delete;
-        private CustomGroupBox customGroupBox_back_left;
-        private CustomGroupBox customGroupBox_back_right_top;
-        private CustomGroupBox customGroupBox_back_right_bottom;
     }
 }

@@ -309,12 +309,12 @@
             // label_sun
             // 
             label_sun.BackColor = Color.FromArgb(255, 192, 192);
+            label_sun.BorderStyle = BorderStyle.Fixed3D;
             label_sun.Dock = DockStyle.Fill;
-            label_sun.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_sun.Location = new Point(0, 0);
-            label_sun.Margin = new Padding(0);
+            label_sun.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_sun.Location = new Point(3, 0);
             label_sun.Name = "label_sun";
-            label_sun.Size = new Size(97, 63);
+            label_sun.Size = new Size(91, 63);
             label_sun.TabIndex = 0;
             label_sun.Text = "อาทิตย์";
             label_sun.TextAlign = ContentAlignment.MiddleCenter;
@@ -322,12 +322,12 @@
             // label_mon
             // 
             label_mon.BackColor = Color.FromArgb(192, 255, 192);
+            label_mon.BorderStyle = BorderStyle.Fixed3D;
             label_mon.Dock = DockStyle.Fill;
-            label_mon.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_mon.Location = new Point(97, 0);
-            label_mon.Margin = new Padding(0);
+            label_mon.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_mon.Location = new Point(100, 0);
             label_mon.Name = "label_mon";
-            label_mon.Size = new Size(97, 63);
+            label_mon.Size = new Size(91, 63);
             label_mon.TabIndex = 0;
             label_mon.Text = "จันทร์";
             label_mon.TextAlign = ContentAlignment.MiddleCenter;
@@ -335,12 +335,12 @@
             // label_tue
             // 
             label_tue.BackColor = Color.FromArgb(192, 255, 192);
+            label_tue.BorderStyle = BorderStyle.Fixed3D;
             label_tue.Dock = DockStyle.Fill;
-            label_tue.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_tue.Location = new Point(194, 0);
-            label_tue.Margin = new Padding(0);
+            label_tue.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_tue.Location = new Point(197, 0);
             label_tue.Name = "label_tue";
-            label_tue.Size = new Size(97, 63);
+            label_tue.Size = new Size(91, 63);
             label_tue.TabIndex = 0;
             label_tue.Text = "อังคาร";
             label_tue.TextAlign = ContentAlignment.MiddleCenter;
@@ -348,12 +348,12 @@
             // label_wed
             // 
             label_wed.BackColor = Color.FromArgb(192, 255, 192);
+            label_wed.BorderStyle = BorderStyle.Fixed3D;
             label_wed.Dock = DockStyle.Fill;
-            label_wed.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_wed.Location = new Point(291, 0);
-            label_wed.Margin = new Padding(0);
+            label_wed.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_wed.Location = new Point(294, 0);
             label_wed.Name = "label_wed";
-            label_wed.Size = new Size(97, 63);
+            label_wed.Size = new Size(91, 63);
             label_wed.TabIndex = 0;
             label_wed.Text = "พุธ";
             label_wed.TextAlign = ContentAlignment.MiddleCenter;
@@ -361,12 +361,12 @@
             // label_thu
             // 
             label_thu.BackColor = Color.FromArgb(192, 255, 192);
+            label_thu.BorderStyle = BorderStyle.Fixed3D;
             label_thu.Dock = DockStyle.Fill;
-            label_thu.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_thu.Location = new Point(388, 0);
-            label_thu.Margin = new Padding(0);
+            label_thu.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_thu.Location = new Point(391, 0);
             label_thu.Name = "label_thu";
-            label_thu.Size = new Size(97, 63);
+            label_thu.Size = new Size(91, 63);
             label_thu.TabIndex = 0;
             label_thu.Text = "พฤหัส";
             label_thu.TextAlign = ContentAlignment.MiddleCenter;
@@ -374,12 +374,12 @@
             // label_fri
             // 
             label_fri.BackColor = Color.FromArgb(192, 255, 192);
+            label_fri.BorderStyle = BorderStyle.Fixed3D;
             label_fri.Dock = DockStyle.Fill;
-            label_fri.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_fri.Location = new Point(485, 0);
-            label_fri.Margin = new Padding(0);
+            label_fri.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_fri.Location = new Point(488, 0);
             label_fri.Name = "label_fri";
-            label_fri.Size = new Size(97, 63);
+            label_fri.Size = new Size(91, 63);
             label_fri.TabIndex = 0;
             label_fri.Text = "ศุกร์";
             label_fri.TextAlign = ContentAlignment.MiddleCenter;
@@ -387,18 +387,19 @@
             // label_sat
             // 
             label_sat.BackColor = Color.FromArgb(255, 192, 192);
+            label_sat.BorderStyle = BorderStyle.Fixed3D;
             label_sat.Dock = DockStyle.Fill;
-            label_sat.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
-            label_sat.Location = new Point(582, 0);
-            label_sat.Margin = new Padding(0);
+            label_sat.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label_sat.Location = new Point(585, 0);
             label_sat.Name = "label_sat";
-            label_sat.Size = new Size(100, 63);
+            label_sat.Size = new Size(94, 63);
             label_sat.TabIndex = 0;
             label_sat.Text = "เสาร์";
             label_sat.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label_1
             // 
+            label_1.BorderStyle = BorderStyle.Fixed3D;
             label_1.Dock = DockStyle.Fill;
             label_1.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_1.ForeColor = Color.Red;
@@ -415,6 +416,7 @@
             // 
             // label_2
             // 
+            label_2.BorderStyle = BorderStyle.Fixed3D;
             label_2.Dock = DockStyle.Fill;
             label_2.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_2.Location = new Point(100, 66);
@@ -430,6 +432,7 @@
             // 
             // label_3
             // 
+            label_3.BorderStyle = BorderStyle.Fixed3D;
             label_3.Dock = DockStyle.Fill;
             label_3.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_3.Location = new Point(197, 66);
@@ -445,6 +448,7 @@
             // 
             // label_4
             // 
+            label_4.BorderStyle = BorderStyle.Fixed3D;
             label_4.Dock = DockStyle.Fill;
             label_4.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_4.Location = new Point(294, 66);
@@ -460,6 +464,7 @@
             // 
             // label_5
             // 
+            label_5.BorderStyle = BorderStyle.Fixed3D;
             label_5.Dock = DockStyle.Fill;
             label_5.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_5.Location = new Point(391, 66);
@@ -475,6 +480,7 @@
             // 
             // label_6
             // 
+            label_6.BorderStyle = BorderStyle.Fixed3D;
             label_6.Dock = DockStyle.Fill;
             label_6.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_6.Location = new Point(488, 66);
@@ -490,6 +496,7 @@
             // 
             // label_7
             // 
+            label_7.BorderStyle = BorderStyle.Fixed3D;
             label_7.Dock = DockStyle.Fill;
             label_7.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_7.ForeColor = Color.Red;
@@ -506,6 +513,7 @@
             // 
             // label_14
             // 
+            label_14.BorderStyle = BorderStyle.Fixed3D;
             label_14.Dock = DockStyle.Fill;
             label_14.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_14.ForeColor = Color.Red;
@@ -522,6 +530,7 @@
             // 
             // label_13
             // 
+            label_13.BorderStyle = BorderStyle.Fixed3D;
             label_13.Dock = DockStyle.Fill;
             label_13.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_13.Location = new Point(488, 129);
@@ -537,6 +546,7 @@
             // 
             // label_12
             // 
+            label_12.BorderStyle = BorderStyle.Fixed3D;
             label_12.Dock = DockStyle.Fill;
             label_12.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_12.Location = new Point(391, 129);
@@ -552,6 +562,7 @@
             // 
             // label_11
             // 
+            label_11.BorderStyle = BorderStyle.Fixed3D;
             label_11.Dock = DockStyle.Fill;
             label_11.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_11.Location = new Point(294, 129);
@@ -567,6 +578,7 @@
             // 
             // label_10
             // 
+            label_10.BorderStyle = BorderStyle.Fixed3D;
             label_10.Dock = DockStyle.Fill;
             label_10.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_10.Location = new Point(197, 129);
@@ -582,6 +594,7 @@
             // 
             // label_9
             // 
+            label_9.BorderStyle = BorderStyle.Fixed3D;
             label_9.Dock = DockStyle.Fill;
             label_9.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_9.Location = new Point(100, 129);
@@ -597,6 +610,7 @@
             // 
             // label_8
             // 
+            label_8.BorderStyle = BorderStyle.Fixed3D;
             label_8.Dock = DockStyle.Fill;
             label_8.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_8.ForeColor = Color.Red;
@@ -613,6 +627,7 @@
             // 
             // label_15
             // 
+            label_15.BorderStyle = BorderStyle.Fixed3D;
             label_15.Dock = DockStyle.Fill;
             label_15.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_15.ForeColor = Color.Red;
@@ -629,6 +644,7 @@
             // 
             // label_16
             // 
+            label_16.BorderStyle = BorderStyle.Fixed3D;
             label_16.Dock = DockStyle.Fill;
             label_16.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_16.Location = new Point(100, 192);
@@ -644,6 +660,7 @@
             // 
             // label_17
             // 
+            label_17.BorderStyle = BorderStyle.Fixed3D;
             label_17.Dock = DockStyle.Fill;
             label_17.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_17.Location = new Point(197, 192);
@@ -659,6 +676,7 @@
             // 
             // label_18
             // 
+            label_18.BorderStyle = BorderStyle.Fixed3D;
             label_18.Dock = DockStyle.Fill;
             label_18.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_18.Location = new Point(294, 192);
@@ -674,6 +692,7 @@
             // 
             // label_19
             // 
+            label_19.BorderStyle = BorderStyle.Fixed3D;
             label_19.Dock = DockStyle.Fill;
             label_19.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_19.Location = new Point(391, 192);
@@ -689,6 +708,7 @@
             // 
             // label_20
             // 
+            label_20.BorderStyle = BorderStyle.Fixed3D;
             label_20.Dock = DockStyle.Fill;
             label_20.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_20.Location = new Point(488, 192);
@@ -704,6 +724,7 @@
             // 
             // label_21
             // 
+            label_21.BorderStyle = BorderStyle.Fixed3D;
             label_21.Dock = DockStyle.Fill;
             label_21.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_21.ForeColor = Color.Red;
@@ -720,6 +741,7 @@
             // 
             // label_28
             // 
+            label_28.BorderStyle = BorderStyle.Fixed3D;
             label_28.Dock = DockStyle.Fill;
             label_28.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_28.ForeColor = Color.Red;
@@ -736,6 +758,7 @@
             // 
             // label_27
             // 
+            label_27.BorderStyle = BorderStyle.Fixed3D;
             label_27.Dock = DockStyle.Fill;
             label_27.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_27.Location = new Point(488, 255);
@@ -751,6 +774,7 @@
             // 
             // label_26
             // 
+            label_26.BorderStyle = BorderStyle.Fixed3D;
             label_26.Dock = DockStyle.Fill;
             label_26.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_26.Location = new Point(391, 255);
@@ -766,6 +790,7 @@
             // 
             // label_25
             // 
+            label_25.BorderStyle = BorderStyle.Fixed3D;
             label_25.Dock = DockStyle.Fill;
             label_25.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_25.Location = new Point(294, 255);
@@ -781,6 +806,7 @@
             // 
             // label_24
             // 
+            label_24.BorderStyle = BorderStyle.Fixed3D;
             label_24.Dock = DockStyle.Fill;
             label_24.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_24.Location = new Point(197, 255);
@@ -796,6 +822,7 @@
             // 
             // label_23
             // 
+            label_23.BorderStyle = BorderStyle.Fixed3D;
             label_23.Dock = DockStyle.Fill;
             label_23.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_23.Location = new Point(100, 255);
@@ -811,6 +838,7 @@
             // 
             // label_22
             // 
+            label_22.BorderStyle = BorderStyle.Fixed3D;
             label_22.Dock = DockStyle.Fill;
             label_22.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_22.ForeColor = Color.Red;
@@ -827,6 +855,7 @@
             // 
             // label_29
             // 
+            label_29.BorderStyle = BorderStyle.Fixed3D;
             label_29.Dock = DockStyle.Fill;
             label_29.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_29.ForeColor = Color.Red;
@@ -843,6 +872,7 @@
             // 
             // label_30
             // 
+            label_30.BorderStyle = BorderStyle.Fixed3D;
             label_30.Dock = DockStyle.Fill;
             label_30.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_30.Location = new Point(100, 318);
@@ -858,6 +888,7 @@
             // 
             // label_31
             // 
+            label_31.BorderStyle = BorderStyle.Fixed3D;
             label_31.Dock = DockStyle.Fill;
             label_31.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_31.Location = new Point(197, 318);
@@ -873,6 +904,7 @@
             // 
             // label_32
             // 
+            label_32.BorderStyle = BorderStyle.Fixed3D;
             label_32.Dock = DockStyle.Fill;
             label_32.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_32.Location = new Point(294, 318);
@@ -888,6 +920,7 @@
             // 
             // label_33
             // 
+            label_33.BorderStyle = BorderStyle.Fixed3D;
             label_33.Dock = DockStyle.Fill;
             label_33.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_33.Location = new Point(391, 318);
@@ -903,6 +936,7 @@
             // 
             // label_34
             // 
+            label_34.BorderStyle = BorderStyle.Fixed3D;
             label_34.Dock = DockStyle.Fill;
             label_34.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_34.Location = new Point(488, 318);
@@ -918,6 +952,7 @@
             // 
             // label_35
             // 
+            label_35.BorderStyle = BorderStyle.Fixed3D;
             label_35.Dock = DockStyle.Fill;
             label_35.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_35.ForeColor = Color.Red;
@@ -934,6 +969,7 @@
             // 
             // label_42
             // 
+            label_42.BorderStyle = BorderStyle.Fixed3D;
             label_42.Dock = DockStyle.Fill;
             label_42.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_42.ForeColor = Color.Red;
@@ -950,6 +986,7 @@
             // 
             // label_41
             // 
+            label_41.BorderStyle = BorderStyle.Fixed3D;
             label_41.Dock = DockStyle.Fill;
             label_41.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_41.Location = new Point(488, 381);
@@ -965,6 +1002,7 @@
             // 
             // label_40
             // 
+            label_40.BorderStyle = BorderStyle.Fixed3D;
             label_40.Dock = DockStyle.Fill;
             label_40.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_40.Location = new Point(391, 381);
@@ -980,6 +1018,7 @@
             // 
             // label_39
             // 
+            label_39.BorderStyle = BorderStyle.Fixed3D;
             label_39.Dock = DockStyle.Fill;
             label_39.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_39.Location = new Point(294, 381);
@@ -995,6 +1034,7 @@
             // 
             // label_38
             // 
+            label_38.BorderStyle = BorderStyle.Fixed3D;
             label_38.Dock = DockStyle.Fill;
             label_38.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_38.Location = new Point(197, 381);
@@ -1010,6 +1050,7 @@
             // 
             // label_37
             // 
+            label_37.BorderStyle = BorderStyle.Fixed3D;
             label_37.Dock = DockStyle.Fill;
             label_37.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_37.Location = new Point(100, 381);
@@ -1025,6 +1066,7 @@
             // 
             // label_36
             // 
+            label_36.BorderStyle = BorderStyle.Fixed3D;
             label_36.Dock = DockStyle.Fill;
             label_36.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             label_36.ForeColor = Color.Red;

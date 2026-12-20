@@ -90,17 +90,17 @@ namespace Ppos
                 dataGridView_trans.Columns["point_begin"]!.DefaultCellStyle.BackColor = Color.FromArgb(200, 255, 200);
                 dataGridView_trans.Columns["point_begin"]!.HeaderCell.Style.ForeColor = Color.Black;
                 dataGridView_trans.Columns["point_begin"]!.HeaderCell.Style.Font = new System.Drawing.Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
-                dataGridView_trans.Columns["point_begin"]!.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
+                dataGridView_trans.Columns["point_begin"]!.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
 
                 dataGridView_trans.Columns["point_inc_dec"]!.DefaultCellStyle.BackColor = Color.FromArgb(160, 255, 160);
                 dataGridView_trans.Columns["point_inc_dec"]!.HeaderCell.Style.ForeColor = Color.Black;
                 dataGridView_trans.Columns["point_inc_dec"]!.HeaderCell.Style.Font = new System.Drawing.Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
-                dataGridView_trans.Columns["point_inc_dec"]!.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
+                dataGridView_trans.Columns["point_inc_dec"]!.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
 
                 dataGridView_trans.Columns["point_end"]!.DefaultCellStyle.BackColor = Color.FromArgb(128, 255, 128);
                 dataGridView_trans.Columns["point_end"]!.HeaderCell.Style.ForeColor = Color.Black;
                 dataGridView_trans.Columns["point_end"]!.HeaderCell.Style.Font = new System.Drawing.Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
-                dataGridView_trans.Columns["point_end"]!.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point);
+                dataGridView_trans.Columns["point_end"]!.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
 
                
             }
@@ -379,7 +379,7 @@ namespace Ppos
         {
             try
             {
-                Class_Parameter.runbackground = true;
+              //  Class_Parameter.runbackground = true;
                 using (SQLiteConnection con_sqlite = new SQLiteConnection(Form_Login.sqlite_path))
                 {
                     con_sqlite.Open();
@@ -408,17 +408,31 @@ namespace Ppos
 
                         if (dt_trans.Rows.Count > 0)
                         {
+                            dataGridView_trans.Columns["date"]!.HeaderText = "วันที่";
+                            dataGridView_trans.Columns["time"]!.HeaderText = "เวลา";
+                            dataGridView_trans.Columns["point_begin"]!.HeaderText = "เริ่มต้น";
+                            dataGridView_trans.Columns["point_inc_dec"]!.HeaderText = "ปรับแต้ม";
+                            dataGridView_trans.Columns["point_end"]!.HeaderText = "คงเหลือ";
+       
+
                             button_excel.Visible = true;
-                          //  dataGridView_trans.ScrollBars = System.Windows.Forms.ScrollBars.None;
+                            dataGridView_trans.ScrollBars = System.Windows.Forms.ScrollBars.None;
                             backgroundWorker_point.RunWorkerAsync();
 
                         }
                         else
                         {
+                            dataGridView_trans.Columns["date"]!.HeaderText = "";
+                            dataGridView_trans.Columns["time"]!.HeaderText = "";
+                            dataGridView_trans.Columns["point_begin"]!.HeaderText = "";
+                            dataGridView_trans.Columns["point_inc_dec"]!.HeaderText = "";
+                            dataGridView_trans.Columns["point_end"]!.HeaderText = "";
+
+
                             button_excel.Visible = false;
                             tableLayoutPanel_top.Enabled = true;
                             dataGridView_member.Enabled = true;
-                            Class_Parameter.runbackground = false;
+                           // Class_Parameter.runbackground = false;
                         }
 
                     }
@@ -553,8 +567,8 @@ namespace Ppos
             {
                 tableLayoutPanel_top.Enabled = true;
                 dataGridView_member.Enabled = true;
-               // dataGridView_trans.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-                Class_Parameter.runbackground = false;
+                dataGridView_trans.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+               // Class_Parameter.runbackground = false;
             }
             catch
             {

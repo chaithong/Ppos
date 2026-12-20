@@ -19,7 +19,7 @@ namespace Ppos
     public partial class Form_Pay : Form
     {
 
-        public static string amount_promptpay = "", point_max = "",discount_price = "",cash_change = "0";
+        public static string amount_promptpay = "", point_max = "",discount_price = "0", cash_change = "0";
         public bool exit = true;
 
         bool complete = false;
@@ -208,6 +208,7 @@ namespace Ppos
                 textBox_cash.Focus();
 
                // button_cash_Click(sender, e);
+               button_transfer_Click(sender, e);
 
             }
             catch (Exception ex)
@@ -551,12 +552,16 @@ namespace Ppos
             {
                 if (complete)
                 {
-
+                   
                     this.Enabled = false;
                     // ส่งค่า discount_price
                     if (Convert.ToDouble(Form_Sale.price_net.Replace(",", "")) > Convert.ToDouble(label_price_net.Text.Replace(",","")))
                     {
                         discount_price = (Convert.ToDouble(Form_Sale.price_net.Replace(",", "")) - Convert.ToDouble(label_price_net.Text.Replace(",", ""))).ToString();
+                    }
+                    else
+                    {
+                        discount_price = "";
                     }
                     backgroundWorker_confirm.RunWorkerAsync();
 
@@ -576,6 +581,7 @@ namespace Ppos
         {
             try
             {
+                
                 double cash = 0;
                 if (textBox_cash.Text != string.Empty)
                 {

@@ -114,6 +114,7 @@
             timer_search = new System.Windows.Forms.Timer(components);
             backgroundWorker_print = new System.ComponentModel.BackgroundWorker();
             timer_show = new System.Windows.Forms.Timer(components);
+            backgroundWorker_load = new System.ComponentModel.BackgroundWorker();
             panel_invoice.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox_invoice).BeginInit();
             customGroupBox_invoice.SuspendLayout();
@@ -299,6 +300,7 @@
             panel_set.Controls.Add(comboBox_width);
             panel_set.Controls.Add(comboBox_margin);
             panel_set.Dock = DockStyle.Fill;
+            panel_set.Enabled = false;
             panel_set.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             panel_set.Location = new Point(10, 13);
             panel_set.Name = "panel_set";
@@ -1257,6 +1259,10 @@
             timer_show.Interval = 10;
             timer_show.Tick += timer_show_Tick;
             // 
+            // backgroundWorker_load
+            // 
+            backgroundWorker_load.DoWork += backgroundWorker_load_DoWork;
+            // 
             // Form_Setting_Invoice
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1371,5 +1377,6 @@
         private Label label24;
         private System.ComponentModel.BackgroundWorker backgroundWorker_print;
         private System.Windows.Forms.Timer timer_show;
+        private System.ComponentModel.BackgroundWorker backgroundWorker_load;
     }
 }

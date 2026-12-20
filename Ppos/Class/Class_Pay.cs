@@ -31,7 +31,7 @@ namespace Ppos.Class
                             cmd_sqlite.ExecuteNonQuery();
                         }
                         double p_net = price_net();
-                        // ส่วนลดท้ายบิล
+                        // ส่วนลดกำหนด
                         if (Form_Pay.discount_price != string.Empty)
                         {
                             if (Convert.ToDouble(Form_Pay.discount_price) > 0)

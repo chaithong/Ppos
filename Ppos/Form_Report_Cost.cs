@@ -446,11 +446,11 @@ namespace Ppos
                 {
                     return;
                 }
-                Class_Parameter.runbackground = true;
+               // Class_Parameter.runbackground = true;
                 dataGridView_item.Enabled = false;
                 dataGridView_trans.Rows.Clear();
                // button_excel.Enabled = false;
-              //  tableLayoutPanel_top.Enabled = false;
+                tableLayoutPanel_top.Enabled = false;
                 using (SQLiteConnection con_sqlite = new SQLiteConnection(Form_Login.sqlite_path))
                 {
                     con_sqlite.Open();
@@ -475,7 +475,7 @@ namespace Ppos
                         dt_trans = new DataTable();
                         dt_trans.Load(er);
 
-                       // tableLayoutPanel_top.Enabled = true;
+                        tableLayoutPanel_top.Enabled = true;
 
                         if (dt_trans.Rows.Count > 0)
                         {
@@ -521,12 +521,13 @@ namespace Ppos
 
                             button_excel.Visible = false;
 
-                            Class_Parameter.runbackground = false;
+                           // Class_Parameter.runbackground = false;
                             dataGridView_item.Enabled = true;
                            // button_excel.Enabled = true;
                         }
                     }
                 }
+                textBox_search.Focus();
             }
             catch (Exception ex)
             {
@@ -571,14 +572,14 @@ namespace Ppos
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+              //  MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void backgroundWorker_report_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
             {
-                Class_Parameter.runbackground = false;
+               // Class_Parameter.runbackground = false;
                 dataGridView_trans.ScrollBars = ScrollBars.Both;
                 dataGridView_item.Enabled = true;
                // button_excel.Enabled = true;

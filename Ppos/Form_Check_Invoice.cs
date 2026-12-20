@@ -369,6 +369,13 @@ namespace Ppos
         {
             try
             {
+                dataGridView_invoice.Columns["price_sum"]!.Visible = false;
+                dataGridView_invoice.Columns["phone"]!.Visible = false;
+                dataGridView_invoice.Columns["discount_promotion"]!.Visible = false;
+                dataGridView_invoice.Columns["discount_member"]!.Visible = false;
+                dataGridView_invoice.Columns["discount_custom"]!.Visible = false;
+                dataGridView_invoice.Columns["discount_point"]!.Visible = false;
+                dataGridView_invoice.Columns["discount_round"]!.Visible = false;
                 worker = (BackgroundWorker)sender;
                 using (SQLiteConnection con_sqlite = new SQLiteConnection(Form_Login.sqlite_path))
                 {
@@ -441,20 +448,19 @@ namespace Ppos
                                 dt.Rows[i]["trx_no"],
                                 dt.Rows[i]["id_member"],
                                 dt.Rows[i]["phone"],
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["item_qty"]), 3).ToString("#,##0.###"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["price_sum"]), 2).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["item_qty"]).ToString("#,##0.###"),
+                                Convert.ToDouble(dt.Rows[i]["price_sum"]).ToString("#,##0.##"),
                                 dt.Rows[i]["percent_discount_member"],
                                 dt.Rows[i]["point_increase"],
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["discount_promotion"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["discount_member"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["discount_custom"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["discount_point"]), 2).ToString("#,##0.##"),
-                              //  Math.Round(Convert.ToDouble(dt.Rows[i]["discount_round"]),2).ToString("#,##0.##"),
-                              ( Math.Round(Convert.ToDouble(dt.Rows[i]["price_sum"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_promotion"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_member"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_custom"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_point"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["price_net"]))).ToString("0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["price_net"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["pay_cash"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["pay_transfer"]), 2).ToString("#,##0.##"),
-                                Math.Round(Convert.ToDouble(dt.Rows[i]["change"]), 2).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["discount_promotion"]).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["discount_member"]).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["discount_custom"]).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["discount_point"]).ToString("#,##0.##"),
+                                (Math.Round(Convert.ToDouble(dt.Rows[i]["price_sum"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_promotion"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_member"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_custom"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_point"]),2) - Math.Round(Convert.ToDouble(dt.Rows[i]["price_net"]))).ToString("0.##"),
+                                Convert.ToDouble(dt.Rows[i]["price_net"]).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["pay_transfer"]).ToString("#,##0.##"),
+                                Convert.ToDouble(dt.Rows[i]["pay_cash"]).ToString("#,##0.##"),                              
+                                Convert.ToDouble(dt.Rows[i]["change"]).ToString("#,##0.##"),
                                 dt.Rows[i]["price_non_vat"],
                                 dt.Rows[i]["price_vat"],
                                 dt.Rows[i]["vat"],
@@ -464,6 +470,36 @@ namespace Ppos
                                 void_bill,
                                 ""
                                 );
+
+
+                                if (!dataGridView_invoice.Columns["price_sum"]!.Visible && Convert.ToDouble(dt.Rows[i]["price_sum"]).ToString("#,##0.##") != Convert.ToDouble(dt.Rows[i]["price_net"]).ToString("#,##0.##"))
+                                {
+                                    dataGridView_invoice.Columns["price_sum"]!.Visible = true;
+                                }
+                                if (!dataGridView_invoice.Columns["phone"]!.Visible && dt.Rows[i]["phone"].ToString() != "")
+                                {
+                                    dataGridView_invoice.Columns["phone"]!.Visible = true;
+                                }
+                                if (!dataGridView_invoice.Columns["discount_promotion"]!.Visible && Convert.ToDouble(dt.Rows[i]["discount_promotion"]) > 0)
+                                {
+                                    dataGridView_invoice.Columns["discount_promotion"]!.Visible = true;
+                                }
+                                if (!dataGridView_invoice.Columns["discount_member"]!.Visible && Convert.ToDouble(dt.Rows[i]["discount_member"]) > 0)
+                                {
+                                    dataGridView_invoice.Columns["discount_member"]!.Visible = true;
+                                }
+                                if (!dataGridView_invoice.Columns["discount_custom"]!.Visible && Convert.ToDouble(dt.Rows[i]["discount_custom"]) > 0)
+                                {
+                                    dataGridView_invoice.Columns["discount_custom"]!.Visible = true;
+                                }
+                                if (!dataGridView_invoice.Columns["discount_point"]!.Visible && Convert.ToDouble(dt.Rows[i]["discount_point"]) > 0)
+                                {
+                                    dataGridView_invoice.Columns["discount_point"]!.Visible = true;
+                                }
+                                if (!dataGridView_invoice.Columns["discount_round"]!.Visible && Math.Round(Convert.ToDouble(dt.Rows[i]["price_sum"]), 2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_promotion"]), 2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_member"]), 2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_custom"]), 2) - Math.Round(Convert.ToDouble(dt.Rows[i]["discount_point"]), 2) - Math.Round(Convert.ToDouble(dt.Rows[i]["price_net"])) > 0)
+                                {
+                                    dataGridView_invoice.Columns["discount_round"]!.Visible = true;
+                                }
 
                                 // เปลี่ยนสี
                                 if (status == "ยกเลิก")

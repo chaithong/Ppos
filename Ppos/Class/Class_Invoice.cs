@@ -962,13 +962,11 @@ namespace Ppos.Class
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
-
+                MessageBox.Show(ex.Message, "Error !!", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-           
         }
-
         private static PaperSize CalculateReceiptPaperSize(SizeF pdfPageSizeInPoints, double targetWidthMm)
         {
             // แปลงความกว้างเป้าหมายจาก mm เป็น 1/100 นิ้ว
@@ -982,8 +980,7 @@ namespace Ppos.Class
             int height = (int)Math.Round(targetWidthHundredthsInch * aspectRatio) + 5;
 
             return new PaperSize("AutoReceipt", width, height);
-        }
-      
+        }    
         public static byte[] GenerateQrCodeBytes(string content)
         {
             try

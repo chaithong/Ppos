@@ -29,26 +29,26 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle20 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle19 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle37 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle26 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle27 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle28 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle29 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle30 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle31 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle32 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle33 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle34 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle35 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle36 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle38 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle40 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle39 = new DataGridViewCellStyle();
             button_excel = new Button();
             label_date_from = new Label();
             button_back_date_from = new Button();
@@ -57,6 +57,25 @@
             button_back_date_to = new Button();
             customGroupBox_right_bottom = new CustomGroupBox();
             dataGridView_trans = new DataGridView();
+            fill1 = new DataGridViewTextBoxColumn();
+            NO = new DataGridViewTextBoxColumn();
+            trx_no = new DataGridViewTextBoxColumn();
+            item_time = new DataGridViewTextBoxColumn();
+            item_barcode = new DataGridViewTextBoxColumn();
+            item_name = new DataGridViewTextBoxColumn();
+            item_qty = new DataGridViewTextBoxColumn();
+            item_unit = new DataGridViewTextBoxColumn();
+            item_price_sum = new DataGridViewTextBoxColumn();
+            dis_pro = new DataGridViewTextBoxColumn();
+            dis_member = new DataGridViewTextBoxColumn();
+            dis_custom = new DataGridViewTextBoxColumn();
+            dis_point = new DataGridViewTextBoxColumn();
+            dis_round = new DataGridViewTextBoxColumn();
+            price_net = new DataGridViewTextBoxColumn();
+            price_non_vat = new DataGridViewTextBoxColumn();
+            price_vat = new DataGridViewTextBoxColumn();
+            vat = new DataGridViewTextBoxColumn();
+            fill2 = new DataGridViewTextBoxColumn();
             timer_search = new System.Windows.Forms.Timer(components);
             backgroundWorker_excel = new System.ComponentModel.BackgroundWorker();
             timer_date = new System.Windows.Forms.Timer(components);
@@ -83,23 +102,6 @@
             label2 = new Label();
             label_item_name = new Label();
             backgroundWorker_report = new System.ComponentModel.BackgroundWorker();
-            fill1 = new DataGridViewTextBoxColumn();
-            item_barcode = new DataGridViewTextBoxColumn();
-            item_name = new DataGridViewTextBoxColumn();
-            item_qty = new DataGridViewTextBoxColumn();
-            item_unit = new DataGridViewTextBoxColumn();
-            item_price = new DataGridViewTextBoxColumn();
-            item_price_sum = new DataGridViewTextBoxColumn();
-            dis_pro = new DataGridViewTextBoxColumn();
-            dis_member = new DataGridViewTextBoxColumn();
-            dis_custom = new DataGridViewTextBoxColumn();
-            dis_point = new DataGridViewTextBoxColumn();
-            dis_round = new DataGridViewTextBoxColumn();
-            price_net = new DataGridViewTextBoxColumn();
-            price_non_vat = new DataGridViewTextBoxColumn();
-            price_vat = new DataGridViewTextBoxColumn();
-            vat = new DataGridViewTextBoxColumn();
-            fill2 = new DataGridViewTextBoxColumn();
             customGroupBox_right_bottom.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView_trans).BeginInit();
             tableLayoutPanel_back.SuspendLayout();
@@ -244,24 +246,24 @@
             dataGridView_trans.BorderStyle = BorderStyle.None;
             dataGridView_trans.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridView_trans.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.TopCenter;
-            dataGridViewCellStyle1.BackColor = Color.White;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.Black;
-            dataGridViewCellStyle1.SelectionBackColor = Color.White;
-            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
-            dataGridView_trans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView_trans.ColumnHeadersHeight = 80;
+            dataGridViewCellStyle21.Alignment = DataGridViewContentAlignment.TopCenter;
+            dataGridViewCellStyle21.BackColor = Color.White;
+            dataGridViewCellStyle21.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle21.ForeColor = Color.Black;
+            dataGridViewCellStyle21.SelectionBackColor = Color.White;
+            dataGridViewCellStyle21.SelectionForeColor = Color.Black;
+            dataGridView_trans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle21;
+            dataGridView_trans.ColumnHeadersHeight = 70;
             dataGridView_trans.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView_trans.Columns.AddRange(new DataGridViewColumn[] { fill1, item_barcode, item_name, item_qty, item_unit, item_price, item_price_sum, dis_pro, dis_member, dis_custom, dis_point, dis_round, price_net, price_non_vat, price_vat, vat, fill2 });
-            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = SystemColors.Window;
-            dataGridViewCellStyle17.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle17.ForeColor = Color.DimGray;
-            dataGridViewCellStyle17.SelectionBackColor = Color.FromArgb(128, 255, 128);
-            dataGridViewCellStyle17.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle17.WrapMode = DataGridViewTriState.False;
-            dataGridView_trans.DefaultCellStyle = dataGridViewCellStyle17;
+            dataGridView_trans.Columns.AddRange(new DataGridViewColumn[] { fill1, NO, trx_no, item_time, item_barcode, item_name, item_qty, item_unit, item_price_sum, dis_pro, dis_member, dis_custom, dis_point, dis_round, price_net, price_non_vat, price_vat, vat, fill2 });
+            dataGridViewCellStyle37.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle37.BackColor = SystemColors.Window;
+            dataGridViewCellStyle37.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle37.ForeColor = Color.DimGray;
+            dataGridViewCellStyle37.SelectionBackColor = Color.FromArgb(128, 255, 128);
+            dataGridViewCellStyle37.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle37.WrapMode = DataGridViewTriState.False;
+            dataGridView_trans.DefaultCellStyle = dataGridViewCellStyle37;
             dataGridView_trans.Dock = DockStyle.Fill;
             dataGridView_trans.GridColor = Color.Lime;
             dataGridView_trans.Location = new Point(10, 13);
@@ -280,12 +282,214 @@
             dataGridView_trans.CellMouseEnter += dataGridView_trans_CellMouseEnter;
             dataGridView_trans.CellMouseLeave += dataGridView_trans_CellMouseLeave;
             // 
+            // fill1
+            // 
+            fill1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            fill1.HeaderText = "";
+            fill1.MinimumWidth = 6;
+            fill1.Name = "fill1";
+            fill1.ReadOnly = true;
+            // 
+            // NO
+            // 
+            NO.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle22.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            NO.DefaultCellStyle = dataGridViewCellStyle22;
+            NO.HeaderText = "";
+            NO.MinimumWidth = 6;
+            NO.Name = "NO";
+            NO.ReadOnly = true;
+            NO.Width = 23;
+            // 
+            // trx_no
+            // 
+            trx_no.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            trx_no.HeaderText = "";
+            trx_no.MinimumWidth = 6;
+            trx_no.Name = "trx_no";
+            trx_no.ReadOnly = true;
+            trx_no.Width = 23;
+            // 
+            // item_time
+            // 
+            item_time.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            item_time.HeaderText = "";
+            item_time.MinimumWidth = 6;
+            item_time.Name = "item_time";
+            item_time.ReadOnly = true;
+            item_time.Width = 23;
+            // 
+            // item_barcode
+            // 
+            item_barcode.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle23.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            item_barcode.DefaultCellStyle = dataGridViewCellStyle23;
+            item_barcode.HeaderText = "";
+            item_barcode.MinimumWidth = 6;
+            item_barcode.Name = "item_barcode";
+            item_barcode.ReadOnly = true;
+            item_barcode.Width = 23;
+            // 
+            // item_name
+            // 
+            item_name.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle24.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            item_name.DefaultCellStyle = dataGridViewCellStyle24;
+            item_name.HeaderText = "";
+            item_name.MinimumWidth = 6;
+            item_name.Name = "item_name";
+            item_name.ReadOnly = true;
+            item_name.Width = 23;
+            // 
+            // item_qty
+            // 
+            item_qty.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle25.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle25.WrapMode = DataGridViewTriState.False;
+            item_qty.DefaultCellStyle = dataGridViewCellStyle25;
+            item_qty.HeaderText = "";
+            item_qty.MinimumWidth = 6;
+            item_qty.Name = "item_qty";
+            item_qty.ReadOnly = true;
+            item_qty.Width = 23;
+            // 
+            // item_unit
+            // 
+            item_unit.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle26.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle26.WrapMode = DataGridViewTriState.False;
+            item_unit.DefaultCellStyle = dataGridViewCellStyle26;
+            item_unit.HeaderText = "";
+            item_unit.MinimumWidth = 6;
+            item_unit.Name = "item_unit";
+            item_unit.ReadOnly = true;
+            item_unit.Width = 23;
+            // 
+            // item_price_sum
+            // 
+            item_price_sum.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle27.Alignment = DataGridViewContentAlignment.MiddleRight;
+            item_price_sum.DefaultCellStyle = dataGridViewCellStyle27;
+            item_price_sum.HeaderText = "";
+            item_price_sum.MinimumWidth = 6;
+            item_price_sum.Name = "item_price_sum";
+            item_price_sum.ReadOnly = true;
+            item_price_sum.Width = 23;
+            // 
+            // dis_pro
+            // 
+            dis_pro.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle28.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dis_pro.DefaultCellStyle = dataGridViewCellStyle28;
+            dis_pro.HeaderText = "";
+            dis_pro.MinimumWidth = 6;
+            dis_pro.Name = "dis_pro";
+            dis_pro.ReadOnly = true;
+            dis_pro.Width = 23;
+            // 
+            // dis_member
+            // 
+            dis_member.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle29.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dis_member.DefaultCellStyle = dataGridViewCellStyle29;
+            dis_member.HeaderText = "";
+            dis_member.MinimumWidth = 6;
+            dis_member.Name = "dis_member";
+            dis_member.ReadOnly = true;
+            dis_member.Width = 23;
+            // 
+            // dis_custom
+            // 
+            dis_custom.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle30.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dis_custom.DefaultCellStyle = dataGridViewCellStyle30;
+            dis_custom.HeaderText = "";
+            dis_custom.MinimumWidth = 6;
+            dis_custom.Name = "dis_custom";
+            dis_custom.ReadOnly = true;
+            dis_custom.Width = 23;
+            // 
+            // dis_point
+            // 
+            dis_point.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle31.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dis_point.DefaultCellStyle = dataGridViewCellStyle31;
+            dis_point.HeaderText = "";
+            dis_point.MinimumWidth = 6;
+            dis_point.Name = "dis_point";
+            dis_point.ReadOnly = true;
+            dis_point.Width = 23;
+            // 
+            // dis_round
+            // 
+            dis_round.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle32.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dis_round.DefaultCellStyle = dataGridViewCellStyle32;
+            dis_round.HeaderText = "";
+            dis_round.MinimumWidth = 6;
+            dis_round.Name = "dis_round";
+            dis_round.ReadOnly = true;
+            dis_round.Width = 23;
+            // 
+            // price_net
+            // 
+            price_net.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle33.Alignment = DataGridViewContentAlignment.MiddleRight;
+            price_net.DefaultCellStyle = dataGridViewCellStyle33;
+            price_net.HeaderText = "";
+            price_net.MinimumWidth = 6;
+            price_net.Name = "price_net";
+            price_net.ReadOnly = true;
+            price_net.Width = 23;
+            // 
+            // price_non_vat
+            // 
+            price_non_vat.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle34.Alignment = DataGridViewContentAlignment.MiddleRight;
+            price_non_vat.DefaultCellStyle = dataGridViewCellStyle34;
+            price_non_vat.HeaderText = "";
+            price_non_vat.MinimumWidth = 6;
+            price_non_vat.Name = "price_non_vat";
+            price_non_vat.ReadOnly = true;
+            price_non_vat.Width = 23;
+            // 
+            // price_vat
+            // 
+            price_vat.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle35.Alignment = DataGridViewContentAlignment.MiddleRight;
+            price_vat.DefaultCellStyle = dataGridViewCellStyle35;
+            price_vat.HeaderText = "";
+            price_vat.MinimumWidth = 6;
+            price_vat.Name = "price_vat";
+            price_vat.ReadOnly = true;
+            price_vat.Width = 23;
+            // 
+            // vat
+            // 
+            vat.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle36.Alignment = DataGridViewContentAlignment.MiddleRight;
+            vat.DefaultCellStyle = dataGridViewCellStyle36;
+            vat.HeaderText = "";
+            vat.MinimumWidth = 6;
+            vat.Name = "vat";
+            vat.ReadOnly = true;
+            vat.Width = 23;
+            // 
+            // fill2
+            // 
+            fill2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            fill2.HeaderText = "";
+            fill2.MinimumWidth = 6;
+            fill2.Name = "fill2";
+            fill2.ReadOnly = true;
+            // 
             // timer_search
             // 
             timer_search.Tick += timer_search_Tick;
             // 
             // backgroundWorker_excel
             // 
+            backgroundWorker_excel.WorkerSupportsCancellation = true;
             backgroundWorker_excel.DoWork += backgroundWorker_excel_DoWork;
             backgroundWorker_excel.RunWorkerCompleted += backgroundWorker_excel_RunWorkerCompleted;
             // 
@@ -335,10 +539,10 @@
             customGroupBox_left.Dock = DockStyle.Fill;
             customGroupBox_left.Font = new Font("Segoe UI", 1F);
             customGroupBox_left.Location = new Point(0, 0);
-            customGroupBox_left.Margin = new Padding(0);
+            customGroupBox_left.Margin = new Padding(0, 0, 0, 3);
             customGroupBox_left.Name = "customGroupBox_left";
             customGroupBox_left.Padding = new Padding(10);
-            customGroupBox_left.Size = new Size(256, 759);
+            customGroupBox_left.Size = new Size(256, 756);
             customGroupBox_left.TabIndex = 1;
             customGroupBox_left.TabStop = false;
             // 
@@ -355,7 +559,7 @@
             tableLayoutPanel_left.RowCount = 2;
             tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
             tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_left.Size = new Size(236, 736);
+            tableLayoutPanel_left.Size = new Size(236, 733);
             tableLayoutPanel_left.TabIndex = 0;
             // 
             // dataGridView_item
@@ -368,25 +572,25 @@
             dataGridView_item.BorderStyle = BorderStyle.None;
             dataGridView_item.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridView_item.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle18.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle18.BackColor = Color.Gray;
-            dataGridViewCellStyle18.Font = new Font("Segoe UI", 1F);
-            dataGridViewCellStyle18.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle18.SelectionBackColor = Color.Lime;
-            dataGridViewCellStyle18.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle18.WrapMode = DataGridViewTriState.True;
-            dataGridView_item.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle38.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle38.BackColor = Color.Gray;
+            dataGridViewCellStyle38.Font = new Font("Segoe UI", 1F);
+            dataGridViewCellStyle38.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle38.SelectionBackColor = Color.Lime;
+            dataGridViewCellStyle38.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle38.WrapMode = DataGridViewTriState.True;
+            dataGridView_item.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle38;
             dataGridView_item.ColumnHeadersHeight = 10;
             dataGridView_item.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridView_item.Columns.AddRange(new DataGridViewColumn[] { small_barcode, code, group_main, group_sub, name });
-            dataGridViewCellStyle20.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle20.BackColor = Color.White;
-            dataGridViewCellStyle20.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle20.ForeColor = Color.Black;
-            dataGridViewCellStyle20.SelectionBackColor = Color.FromArgb(192, 255, 192);
-            dataGridViewCellStyle20.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle20.WrapMode = DataGridViewTriState.False;
-            dataGridView_item.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle40.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle40.BackColor = Color.White;
+            dataGridViewCellStyle40.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle40.ForeColor = Color.Black;
+            dataGridViewCellStyle40.SelectionBackColor = Color.FromArgb(192, 255, 192);
+            dataGridViewCellStyle40.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle40.WrapMode = DataGridViewTriState.False;
+            dataGridView_item.DefaultCellStyle = dataGridViewCellStyle40;
             dataGridView_item.Dock = DockStyle.Fill;
             dataGridView_item.GridColor = Color.Lime;
             dataGridView_item.Location = new Point(0, 120);
@@ -400,7 +604,7 @@
             dataGridView_item.ScrollBars = ScrollBars.None;
             dataGridView_item.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView_item.ShowCellToolTips = false;
-            dataGridView_item.Size = new Size(236, 616);
+            dataGridView_item.Size = new Size(236, 613);
             dataGridView_item.TabIndex = 2;
             dataGridView_item.TabStop = false;
             dataGridView_item.CellClick += dataGridView_item_CellClick;
@@ -446,9 +650,9 @@
             // name
             // 
             name.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewCellStyle19.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle19.WrapMode = DataGridViewTriState.False;
-            name.DefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle39.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle39.WrapMode = DataGridViewTriState.False;
+            name.DefaultCellStyle = dataGridViewCellStyle39;
             name.HeaderText = "";
             name.MinimumWidth = 6;
             name.Name = "name";
@@ -479,10 +683,12 @@
             // 
             // textBox_search
             // 
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
             textBox_search.BorderStyle = BorderStyle.None;
             textBox_search.Dock = DockStyle.Bottom;
             textBox_search.Font = new Font("Segoe UI", 16.2F);
             textBox_search.Location = new Point(0, 84);
+            textBox_search.Margin = new Padding(0);
             textBox_search.Name = "textBox_search";
             textBox_search.Size = new Size(236, 36);
             textBox_search.TabIndex = 0;
@@ -650,190 +856,6 @@
             backgroundWorker_report.DoWork += backgroundWorker_report_DoWork;
             backgroundWorker_report.RunWorkerCompleted += backgroundWorker_report_RunWorkerCompleted;
             // 
-            // fill1
-            // 
-            fill1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            fill1.HeaderText = "";
-            fill1.MinimumWidth = 6;
-            fill1.Name = "fill1";
-            fill1.ReadOnly = true;
-            // 
-            // item_barcode
-            // 
-            item_barcode.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
-            item_barcode.DefaultCellStyle = dataGridViewCellStyle2;
-            item_barcode.HeaderText = "";
-            item_barcode.MinimumWidth = 6;
-            item_barcode.Name = "item_barcode";
-            item_barcode.ReadOnly = true;
-            item_barcode.Width = 23;
-            // 
-            // item_name
-            // 
-            item_name.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            item_name.DefaultCellStyle = dataGridViewCellStyle3;
-            item_name.HeaderText = "";
-            item_name.MinimumWidth = 6;
-            item_name.Name = "item_name";
-            item_name.ReadOnly = true;
-            item_name.Width = 23;
-            // 
-            // item_qty
-            // 
-            item_qty.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            item_qty.DefaultCellStyle = dataGridViewCellStyle4;
-            item_qty.HeaderText = "";
-            item_qty.MinimumWidth = 6;
-            item_qty.Name = "item_qty";
-            item_qty.ReadOnly = true;
-            item_qty.Width = 23;
-            // 
-            // item_unit
-            // 
-            item_unit.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            item_unit.DefaultCellStyle = dataGridViewCellStyle5;
-            item_unit.HeaderText = "";
-            item_unit.MinimumWidth = 6;
-            item_unit.Name = "item_unit";
-            item_unit.ReadOnly = true;
-            item_unit.Width = 23;
-            // 
-            // item_price
-            // 
-            item_price.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
-            item_price.DefaultCellStyle = dataGridViewCellStyle6;
-            item_price.HeaderText = "";
-            item_price.MinimumWidth = 6;
-            item_price.Name = "item_price";
-            item_price.ReadOnly = true;
-            item_price.Visible = false;
-            item_price.Width = 23;
-            // 
-            // item_price_sum
-            // 
-            item_price_sum.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
-            item_price_sum.DefaultCellStyle = dataGridViewCellStyle7;
-            item_price_sum.HeaderText = "";
-            item_price_sum.MinimumWidth = 6;
-            item_price_sum.Name = "item_price_sum";
-            item_price_sum.ReadOnly = true;
-            item_price_sum.Width = 23;
-            // 
-            // dis_pro
-            // 
-            dis_pro.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dis_pro.DefaultCellStyle = dataGridViewCellStyle8;
-            dis_pro.HeaderText = "";
-            dis_pro.MinimumWidth = 6;
-            dis_pro.Name = "dis_pro";
-            dis_pro.ReadOnly = true;
-            dis_pro.Width = 23;
-            // 
-            // dis_member
-            // 
-            dis_member.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dis_member.DefaultCellStyle = dataGridViewCellStyle9;
-            dis_member.HeaderText = "";
-            dis_member.MinimumWidth = 6;
-            dis_member.Name = "dis_member";
-            dis_member.ReadOnly = true;
-            dis_member.Width = 23;
-            // 
-            // dis_custom
-            // 
-            dis_custom.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dis_custom.DefaultCellStyle = dataGridViewCellStyle10;
-            dis_custom.HeaderText = "";
-            dis_custom.MinimumWidth = 6;
-            dis_custom.Name = "dis_custom";
-            dis_custom.ReadOnly = true;
-            dis_custom.Width = 23;
-            // 
-            // dis_point
-            // 
-            dis_point.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dis_point.DefaultCellStyle = dataGridViewCellStyle11;
-            dis_point.HeaderText = "";
-            dis_point.MinimumWidth = 6;
-            dis_point.Name = "dis_point";
-            dis_point.ReadOnly = true;
-            dis_point.Width = 23;
-            // 
-            // dis_round
-            // 
-            dis_round.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dis_round.DefaultCellStyle = dataGridViewCellStyle12;
-            dis_round.HeaderText = "";
-            dis_round.MinimumWidth = 6;
-            dis_round.Name = "dis_round";
-            dis_round.ReadOnly = true;
-            dis_round.Width = 23;
-            // 
-            // price_net
-            // 
-            price_net.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleRight;
-            price_net.DefaultCellStyle = dataGridViewCellStyle13;
-            price_net.HeaderText = "";
-            price_net.MinimumWidth = 6;
-            price_net.Name = "price_net";
-            price_net.ReadOnly = true;
-            price_net.Width = 23;
-            // 
-            // price_non_vat
-            // 
-            price_non_vat.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleRight;
-            price_non_vat.DefaultCellStyle = dataGridViewCellStyle14;
-            price_non_vat.HeaderText = "";
-            price_non_vat.MinimumWidth = 6;
-            price_non_vat.Name = "price_non_vat";
-            price_non_vat.ReadOnly = true;
-            price_non_vat.Width = 23;
-            // 
-            // price_vat
-            // 
-            price_vat.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleRight;
-            price_vat.DefaultCellStyle = dataGridViewCellStyle15;
-            price_vat.HeaderText = "";
-            price_vat.MinimumWidth = 6;
-            price_vat.Name = "price_vat";
-            price_vat.ReadOnly = true;
-            price_vat.Width = 23;
-            // 
-            // vat
-            // 
-            vat.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleRight;
-            vat.DefaultCellStyle = dataGridViewCellStyle16;
-            vat.HeaderText = "";
-            vat.MinimumWidth = 6;
-            vat.Name = "vat";
-            vat.ReadOnly = true;
-            vat.Width = 23;
-            // 
-            // fill2
-            // 
-            fill2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            fill2.HeaderText = "";
-            fill2.MinimumWidth = 6;
-            fill2.Name = "fill2";
-            fill2.ReadOnly = true;
-            // 
             // Form_Report_Sale
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -844,6 +866,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "Form_Report_Sale";
             Text = "Form_Report_Sale";
+            FormClosed += Form_Report_Sale_FormClosed;
             Load += Form_Report_Sale_Load;
             customGroupBox_right_bottom.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView_trans).EndInit();
@@ -899,11 +922,13 @@
         private Label label_item_name;
         private System.ComponentModel.BackgroundWorker backgroundWorker_report;
         private DataGridViewTextBoxColumn fill1;
+        private DataGridViewTextBoxColumn NO;
+        private DataGridViewTextBoxColumn trx_no;
+        private DataGridViewTextBoxColumn item_time;
         private DataGridViewTextBoxColumn item_barcode;
         private DataGridViewTextBoxColumn item_name;
         private DataGridViewTextBoxColumn item_qty;
         private DataGridViewTextBoxColumn item_unit;
-        private DataGridViewTextBoxColumn item_price;
         private DataGridViewTextBoxColumn item_price_sum;
         private DataGridViewTextBoxColumn dis_pro;
         private DataGridViewTextBoxColumn dis_member;

@@ -68,8 +68,8 @@
             discount_point = new DataGridViewTextBoxColumn();
             discount_round = new DataGridViewTextBoxColumn();
             price_net = new DataGridViewTextBoxColumn();
-            pay_cash = new DataGridViewTextBoxColumn();
             pay_transfer = new DataGridViewTextBoxColumn();
+            pay_cash = new DataGridViewTextBoxColumn();
             change = new DataGridViewTextBoxColumn();
             price_non_vat = new DataGridViewTextBoxColumn();
             price_vat = new DataGridViewTextBoxColumn();
@@ -120,7 +120,7 @@
             dataGridView_invoice.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView_invoice.ColumnHeadersHeight = 50;
             dataGridView_invoice.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView_invoice.Columns.AddRange(new DataGridViewColumn[] { Column1, seq, detail, id, created_by, created_date, created_time, status, trx_no, id_member, phone, item_qty, price_sum, percent_discount_member, point_increase, discount_promotion, discount_member, discount_custom, discount_point, discount_round, price_net, pay_cash, pay_transfer, change, price_non_vat, price_vat, vat, void_date, return_date, trx_no_reference, void_bill, Column2 });
+            dataGridView_invoice.Columns.AddRange(new DataGridViewColumn[] { Column1, seq, detail, id, created_by, created_date, created_time, status, trx_no, id_member, phone, item_qty, price_sum, percent_discount_member, point_increase, discount_promotion, discount_member, discount_custom, discount_point, discount_round, price_net, pay_transfer, pay_cash, change, price_non_vat, price_vat, vat, void_date, return_date, trx_no_reference, void_bill, Column2 });
             dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle17.BackColor = Color.White;
             dataGridViewCellStyle17.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -363,27 +363,27 @@
             price_net.ReadOnly = true;
             price_net.Width = 142;
             // 
-            // pay_cash
-            // 
-            pay_cash.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleRight;
-            pay_cash.DefaultCellStyle = dataGridViewCellStyle14;
-            pay_cash.HeaderText = "เงินสด";
-            pay_cash.MinimumWidth = 6;
-            pay_cash.Name = "pay_cash";
-            pay_cash.ReadOnly = true;
-            pay_cash.Width = 106;
-            // 
             // pay_transfer
             // 
             pay_transfer.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleRight;
-            pay_transfer.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleRight;
+            pay_transfer.DefaultCellStyle = dataGridViewCellStyle14;
             pay_transfer.HeaderText = "เงินโอน";
             pay_transfer.MinimumWidth = 6;
             pay_transfer.Name = "pay_transfer";
             pay_transfer.ReadOnly = true;
             pay_transfer.Width = 117;
+            // 
+            // pay_cash
+            // 
+            pay_cash.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleRight;
+            pay_cash.DefaultCellStyle = dataGridViewCellStyle15;
+            pay_cash.HeaderText = "เงินสด";
+            pay_cash.MinimumWidth = 6;
+            pay_cash.Name = "pay_cash";
+            pay_cash.ReadOnly = true;
+            pay_cash.Width = 106;
             // 
             // change
             // 
@@ -522,7 +522,6 @@
             customGroupBox_search.Size = new Size(494, 64);
             customGroupBox_search.TabIndex = 0;
             customGroupBox_search.TabStop = false;
-            customGroupBox_search.Text = " ";
             // 
             // textBox_search
             // 
@@ -714,8 +713,8 @@
         private DataGridViewTextBoxColumn discount_point;
         private DataGridViewTextBoxColumn discount_round;
         private DataGridViewTextBoxColumn price_net;
-        private DataGridViewTextBoxColumn pay_cash;
         private DataGridViewTextBoxColumn pay_transfer;
+        private DataGridViewTextBoxColumn pay_cash;
         private DataGridViewTextBoxColumn change;
         private DataGridViewTextBoxColumn price_non_vat;
         private DataGridViewTextBoxColumn price_vat;

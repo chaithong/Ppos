@@ -62,6 +62,7 @@
             label6 = new Label();
             comboBox_hot_back_date = new ComboBox();
             comboBox_hot_limit = new ComboBox();
+            label9 = new Label();
             tableLayoutPanel_sethotkey = new TableLayoutPanel();
             comboBox_button_color = new ComboBox();
             comboBox_font_color = new ComboBox();
@@ -82,6 +83,7 @@
             label3 = new Label();
             label4 = new Label();
             comboBox_last_limit = new ComboBox();
+            label7 = new Label();
             customGroupBox_right_detail_bottom = new CustomGroupBox();
             customGroupBox_right_top = new CustomGroupBox();
             tableLayoutPanel_set = new TableLayoutPanel();
@@ -95,8 +97,6 @@
             backgroundWorker_sort = new System.ComponentModel.BackgroundWorker();
             backgroundWorker_row_height = new System.ComponentModel.BackgroundWorker();
             timer_title = new System.Windows.Forms.Timer(components);
-            label7 = new Label();
-            label9 = new Label();
             panel_search.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView_item).BeginInit();
             tableLayoutPanel_back.SuspendLayout();
@@ -155,10 +155,12 @@
             // 
             // textBox_search
             // 
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
             textBox_search.BorderStyle = BorderStyle.None;
             textBox_search.Dock = DockStyle.Bottom;
             textBox_search.Font = new Font("Segoe UI", 16.2F);
             textBox_search.Location = new Point(0, 64);
+            textBox_search.Margin = new Padding(0);
             textBox_search.Name = "textBox_search";
             textBox_search.Size = new Size(296, 36);
             textBox_search.TabIndex = 0;
@@ -543,6 +545,21 @@
             comboBox_hot_limit.TabStop = false;
             comboBox_hot_limit.SelectedIndexChanged += comboBox_hot_limit_SelectedIndexChanged;
             // 
+            // label9
+            // 
+            label9.Dock = DockStyle.Fill;
+            label9.Font = new Font("Segoe UI", 12F);
+            label9.ForeColor = Color.Black;
+            label9.Location = new Point(248, 0);
+            label9.Margin = new Padding(0);
+            label9.Name = "label9";
+            label9.Size = new Size(64, 40);
+            label9.TabIndex = 0;
+            label9.Text = "วัน";
+            label9.TextAlign = ContentAlignment.MiddleLeft;
+            label9.MouseEnter += label_enter;
+            label9.MouseLeave += label_leave;
+            // 
             // tableLayoutPanel_sethotkey
             // 
             tableLayoutPanel_sethotkey.AutoSize = true;
@@ -865,6 +882,21 @@
             comboBox_last_limit.TabStop = false;
             comboBox_last_limit.SelectedIndexChanged += comboBox_last_limit_SelectedIndexChanged;
             // 
+            // label7
+            // 
+            label7.Dock = DockStyle.Fill;
+            label7.Font = new Font("Segoe UI", 12F);
+            label7.ForeColor = Color.Black;
+            label7.Location = new Point(248, 0);
+            label7.Margin = new Padding(0);
+            label7.Name = "label7";
+            label7.Size = new Size(64, 40);
+            label7.TabIndex = 0;
+            label7.Text = "วัน";
+            label7.TextAlign = ContentAlignment.MiddleLeft;
+            label7.MouseEnter += label_enter;
+            label7.MouseLeave += label_leave;
+            // 
             // customGroupBox_right_detail_bottom
             // 
             customGroupBox_right_detail_bottom.BackColor = Color.Transparent;
@@ -1063,36 +1095,6 @@
             // timer_title
             // 
             timer_title.Tick += timer_title_Tick;
-            // 
-            // label7
-            // 
-            label7.Dock = DockStyle.Fill;
-            label7.Font = new Font("Segoe UI", 12F);
-            label7.ForeColor = Color.Black;
-            label7.Location = new Point(248, 0);
-            label7.Margin = new Padding(0);
-            label7.Name = "label7";
-            label7.Size = new Size(64, 40);
-            label7.TabIndex = 0;
-            label7.Text = "วัน";
-            label7.TextAlign = ContentAlignment.MiddleLeft;
-            label7.MouseEnter += label_enter;
-            label7.MouseLeave += label_leave;
-            // 
-            // label9
-            // 
-            label9.Dock = DockStyle.Fill;
-            label9.Font = new Font("Segoe UI", 12F);
-            label9.ForeColor = Color.Black;
-            label9.Location = new Point(248, 0);
-            label9.Margin = new Padding(0);
-            label9.Name = "label9";
-            label9.Size = new Size(64, 40);
-            label9.TabIndex = 0;
-            label9.Text = "วัน";
-            label9.TextAlign = ContentAlignment.MiddleLeft;
-            label9.MouseEnter += label_enter;
-            label9.MouseLeave += label_leave;
             // 
             // Form_Item_Hotkey
             // 

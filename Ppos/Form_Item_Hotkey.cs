@@ -1004,6 +1004,7 @@ namespace Ppos
                 }
                 mouseDown = false;
                 mouseMove = false;
+                textBox_search.Focus();
 
             }
             catch

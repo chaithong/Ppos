@@ -69,6 +69,22 @@
             button_camera = new Button();
             customGroupBox_picture = new CustomGroupBox();
             dataGridView_item = new DataGridView();
+            tableLayoutPanel_back_detail_item = new TableLayoutPanel();
+            panel_detail = new Panel();
+            tableLayoutPanel_back = new TableLayoutPanel();
+            tableLayoutPanel_right = new TableLayoutPanel();
+            customGroupBox_right_bottom = new CustomGroupBox();
+            customGroupBox_right_top = new CustomGroupBox();
+            tableLayoutPanel_button = new TableLayoutPanel();
+            button_cancel = new Button();
+            button_add_save = new Button();
+            button_edit_save = new Button();
+            customGroupBox_left = new CustomGroupBox();
+            tableLayoutPanel_left = new TableLayoutPanel();
+            panel_search = new Panel();
+            label_search = new Label();
+            textBox_search = new TextBox();
+            timer_show = new System.Windows.Forms.Timer(components);
             code = new DataGridViewTextBoxColumn();
             group_main = new DataGridViewTextBoxColumn();
             group_sub = new DataGridViewTextBoxColumn();
@@ -100,22 +116,6 @@
             effective_member = new DataGridViewTextBoxColumn();
             effective_hotkey = new DataGridViewTextBoxColumn();
             delete = new DataGridViewImageColumn();
-            tableLayoutPanel_back_detail_item = new TableLayoutPanel();
-            panel_detail = new Panel();
-            tableLayoutPanel_back = new TableLayoutPanel();
-            tableLayoutPanel_right = new TableLayoutPanel();
-            customGroupBox_right_bottom = new CustomGroupBox();
-            customGroupBox_right_top = new CustomGroupBox();
-            tableLayoutPanel_button = new TableLayoutPanel();
-            button_cancel = new Button();
-            button_add_save = new Button();
-            button_edit_save = new Button();
-            customGroupBox_left = new CustomGroupBox();
-            tableLayoutPanel_left = new TableLayoutPanel();
-            panel_search = new Panel();
-            label_search = new Label();
-            textBox_search = new TextBox();
-            timer_show = new System.Windows.Forms.Timer(components);
             customGroupBox_item.SuspendLayout();
             tableLayoutPanel_group.SuspendLayout();
             tableLayoutPanel_item.SuspendLayout();
@@ -821,6 +821,271 @@
             dataGridView_item.CellMouseEnter += dataGridView_item_CellMouseEnter;
             dataGridView_item.CellMouseLeave += dataGridView_item_CellMouseLeave;
             // 
+            // tableLayoutPanel_back_detail_item
+            // 
+            tableLayoutPanel_back_detail_item.AutoSize = true;
+            tableLayoutPanel_back_detail_item.ColumnCount = 1;
+            tableLayoutPanel_back_detail_item.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_back_detail_item.Controls.Add(customGroupBox_item, 0, 1);
+            tableLayoutPanel_back_detail_item.Controls.Add(customGroupBox_picture, 0, 0);
+            tableLayoutPanel_back_detail_item.Location = new Point(190, 55);
+            tableLayoutPanel_back_detail_item.Name = "tableLayoutPanel_back_detail_item";
+            tableLayoutPanel_back_detail_item.RowCount = 2;
+            tableLayoutPanel_back_detail_item.RowStyles.Add(new RowStyle(SizeType.Absolute, 280F));
+            tableLayoutPanel_back_detail_item.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_back_detail_item.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel_back_detail_item.Size = new Size(550, 900);
+            tableLayoutPanel_back_detail_item.TabIndex = 13;
+            // 
+            // panel_detail
+            // 
+            panel_detail.AutoScroll = true;
+            panel_detail.AutoSize = true;
+            panel_detail.BackColor = Color.White;
+            panel_detail.Controls.Add(tableLayoutPanel_back_detail_item);
+            panel_detail.Dock = DockStyle.Fill;
+            panel_detail.Location = new Point(10, 13);
+            panel_detail.Margin = new Padding(0);
+            panel_detail.Name = "panel_detail";
+            panel_detail.Size = new Size(880, 778);
+            panel_detail.TabIndex = 1;
+            // 
+            // tableLayoutPanel_back
+            // 
+            tableLayoutPanel_back.BackColor = Color.Transparent;
+            tableLayoutPanel_back.ColumnCount = 2;
+            tableLayoutPanel_back.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            tableLayoutPanel_back.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F));
+            tableLayoutPanel_back.Controls.Add(tableLayoutPanel_right, 1, 0);
+            tableLayoutPanel_back.Controls.Add(customGroupBox_left, 0, 0);
+            tableLayoutPanel_back.Dock = DockStyle.Fill;
+            tableLayoutPanel_back.Location = new Point(0, 0);
+            tableLayoutPanel_back.Margin = new Padding(0);
+            tableLayoutPanel_back.Name = "tableLayoutPanel_back";
+            tableLayoutPanel_back.RowCount = 1;
+            tableLayoutPanel_back.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_back.Size = new Size(1313, 934);
+            tableLayoutPanel_back.TabIndex = 4;
+            // 
+            // tableLayoutPanel_right
+            // 
+            tableLayoutPanel_right.BackColor = Color.Transparent;
+            tableLayoutPanel_right.ColumnCount = 1;
+            tableLayoutPanel_right.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_right.Controls.Add(customGroupBox_right_bottom, 0, 1);
+            tableLayoutPanel_right.Controls.Add(customGroupBox_right_top, 0, 0);
+            tableLayoutPanel_right.Dock = DockStyle.Fill;
+            tableLayoutPanel_right.Location = new Point(393, 0);
+            tableLayoutPanel_right.Margin = new Padding(0);
+            tableLayoutPanel_right.Name = "tableLayoutPanel_right";
+            tableLayoutPanel_right.RowCount = 2;
+            tableLayoutPanel_right.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
+            tableLayoutPanel_right.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_right.Size = new Size(920, 934);
+            tableLayoutPanel_right.TabIndex = 1;
+            // 
+            // customGroupBox_right_bottom
+            // 
+            customGroupBox_right_bottom.BackColor = Color.Transparent;
+            customGroupBox_right_bottom.BorderColor = Color.White;
+            customGroupBox_right_bottom.BorderRadius = 30;
+            customGroupBox_right_bottom.BorderThickness = 20;
+            customGroupBox_right_bottom.Controls.Add(panel_detail);
+            customGroupBox_right_bottom.Dock = DockStyle.Fill;
+            customGroupBox_right_bottom.Font = new Font("Segoe UI", 1F);
+            customGroupBox_right_bottom.Location = new Point(10, 130);
+            customGroupBox_right_bottom.Margin = new Padding(10, 10, 10, 3);
+            customGroupBox_right_bottom.Name = "customGroupBox_right_bottom";
+            customGroupBox_right_bottom.Padding = new Padding(10);
+            customGroupBox_right_bottom.Size = new Size(900, 801);
+            customGroupBox_right_bottom.TabIndex = 7;
+            customGroupBox_right_bottom.TabStop = false;
+            // 
+            // customGroupBox_right_top
+            // 
+            customGroupBox_right_top.BackColor = Color.Transparent;
+            customGroupBox_right_top.BorderColor = Color.White;
+            customGroupBox_right_top.BorderRadius = 30;
+            customGroupBox_right_top.BorderThickness = 20;
+            customGroupBox_right_top.Controls.Add(tableLayoutPanel_button);
+            customGroupBox_right_top.Dock = DockStyle.Fill;
+            customGroupBox_right_top.Font = new Font("Segoe UI", 1F);
+            customGroupBox_right_top.Location = new Point(10, 0);
+            customGroupBox_right_top.Margin = new Padding(10, 0, 10, 0);
+            customGroupBox_right_top.Name = "customGroupBox_right_top";
+            customGroupBox_right_top.Padding = new Padding(10);
+            customGroupBox_right_top.Size = new Size(900, 120);
+            customGroupBox_right_top.TabIndex = 6;
+            customGroupBox_right_top.TabStop = false;
+            // 
+            // tableLayoutPanel_button
+            // 
+            tableLayoutPanel_button.BackColor = Color.White;
+            tableLayoutPanel_button.ColumnCount = 3;
+            tableLayoutPanel_button.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel_button.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel_button.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel_button.Controls.Add(button_cancel, 2, 0);
+            tableLayoutPanel_button.Controls.Add(button_add_save, 0, 0);
+            tableLayoutPanel_button.Controls.Add(button_edit_save, 1, 0);
+            tableLayoutPanel_button.Dock = DockStyle.Fill;
+            tableLayoutPanel_button.Location = new Point(10, 13);
+            tableLayoutPanel_button.Margin = new Padding(0);
+            tableLayoutPanel_button.Name = "tableLayoutPanel_button";
+            tableLayoutPanel_button.RowCount = 1;
+            tableLayoutPanel_button.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_button.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel_button.Size = new Size(880, 97);
+            tableLayoutPanel_button.TabIndex = 5;
+            // 
+            // button_cancel
+            // 
+            button_cancel.BackColor = Color.White;
+            button_cancel.BackgroundImageLayout = ImageLayout.Zoom;
+            button_cancel.Dock = DockStyle.Fill;
+            button_cancel.Enabled = false;
+            button_cancel.FlatAppearance.BorderSize = 0;
+            button_cancel.FlatAppearance.MouseDownBackColor = Color.FromArgb(192, 255, 192);
+            button_cancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            button_cancel.FlatStyle = FlatStyle.Flat;
+            button_cancel.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
+            button_cancel.Location = new Point(589, 3);
+            button_cancel.Name = "button_cancel";
+            button_cancel.Size = new Size(288, 91);
+            button_cancel.TabIndex = 1;
+            button_cancel.TabStop = false;
+            button_cancel.Text = " ยกเลิก";
+            button_cancel.TextAlign = ContentAlignment.BottomCenter;
+            button_cancel.TextImageRelation = TextImageRelation.ImageAboveText;
+            button_cancel.UseVisualStyleBackColor = false;
+            button_cancel.Click += button_cancel_Click;
+            button_cancel.MouseEnter += button_MouseEnter;
+            button_cancel.MouseLeave += button_MouseLeave;
+            // 
+            // button_add_save
+            // 
+            button_add_save.BackColor = Color.White;
+            button_add_save.BackgroundImageLayout = ImageLayout.Zoom;
+            button_add_save.Dock = DockStyle.Fill;
+            button_add_save.FlatAppearance.BorderSize = 0;
+            button_add_save.FlatAppearance.MouseDownBackColor = Color.FromArgb(192, 255, 192);
+            button_add_save.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            button_add_save.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
+            button_add_save.Location = new Point(3, 3);
+            button_add_save.Name = "button_add_save";
+            button_add_save.Size = new Size(287, 91);
+            button_add_save.TabIndex = 1;
+            button_add_save.TabStop = false;
+            button_add_save.Text = " เพิ่ม";
+            button_add_save.TextAlign = ContentAlignment.BottomCenter;
+            button_add_save.TextImageRelation = TextImageRelation.ImageAboveText;
+            button_add_save.UseVisualStyleBackColor = false;
+            button_add_save.Click += button_add_item_Click;
+            button_add_save.MouseEnter += button_MouseEnter;
+            button_add_save.MouseLeave += button_MouseLeave;
+            // 
+            // button_edit_save
+            // 
+            button_edit_save.BackColor = Color.White;
+            button_edit_save.BackgroundImageLayout = ImageLayout.Zoom;
+            button_edit_save.Dock = DockStyle.Fill;
+            button_edit_save.Enabled = false;
+            button_edit_save.FlatAppearance.BorderSize = 0;
+            button_edit_save.FlatAppearance.MouseDownBackColor = Color.FromArgb(192, 255, 192);
+            button_edit_save.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            button_edit_save.FlatStyle = FlatStyle.Flat;
+            button_edit_save.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
+            button_edit_save.Location = new Point(296, 3);
+            button_edit_save.Name = "button_edit_save";
+            button_edit_save.Size = new Size(287, 91);
+            button_edit_save.TabIndex = 1;
+            button_edit_save.TabStop = false;
+            button_edit_save.Text = "แก้ไข";
+            button_edit_save.TextAlign = ContentAlignment.BottomCenter;
+            button_edit_save.TextImageRelation = TextImageRelation.ImageAboveText;
+            button_edit_save.UseVisualStyleBackColor = false;
+            button_edit_save.Click += button_edit_save_Click;
+            button_edit_save.MouseEnter += button_MouseEnter;
+            button_edit_save.MouseLeave += button_MouseLeave;
+            // 
+            // customGroupBox_left
+            // 
+            customGroupBox_left.BackColor = Color.Transparent;
+            customGroupBox_left.BorderColor = Color.White;
+            customGroupBox_left.BorderRadius = 30;
+            customGroupBox_left.BorderThickness = 20;
+            customGroupBox_left.Controls.Add(tableLayoutPanel_left);
+            customGroupBox_left.Dock = DockStyle.Fill;
+            customGroupBox_left.Font = new Font("Segoe UI", 1F);
+            customGroupBox_left.Location = new Point(0, 0);
+            customGroupBox_left.Margin = new Padding(0, 0, 0, 3);
+            customGroupBox_left.Name = "customGroupBox_left";
+            customGroupBox_left.Padding = new Padding(10);
+            customGroupBox_left.Size = new Size(393, 931);
+            customGroupBox_left.TabIndex = 5;
+            customGroupBox_left.TabStop = false;
+            // 
+            // tableLayoutPanel_left
+            // 
+            tableLayoutPanel_left.ColumnCount = 1;
+            tableLayoutPanel_left.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_left.Controls.Add(dataGridView_item, 0, 1);
+            tableLayoutPanel_left.Controls.Add(panel_search, 0, 0);
+            tableLayoutPanel_left.Dock = DockStyle.Fill;
+            tableLayoutPanel_left.Location = new Point(10, 13);
+            tableLayoutPanel_left.Margin = new Padding(0);
+            tableLayoutPanel_left.Name = "tableLayoutPanel_left";
+            tableLayoutPanel_left.RowCount = 2;
+            tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel_left.Size = new Size(373, 908);
+            tableLayoutPanel_left.TabIndex = 0;
+            // 
+            // panel_search
+            // 
+            panel_search.Controls.Add(label_search);
+            panel_search.Controls.Add(textBox_search);
+            panel_search.Dock = DockStyle.Fill;
+            panel_search.Location = new Point(0, 0);
+            panel_search.Margin = new Padding(0);
+            panel_search.Name = "panel_search";
+            panel_search.Size = new Size(373, 100);
+            panel_search.TabIndex = 0;
+            // 
+            // label_search
+            // 
+            label_search.BackColor = Color.White;
+            label_search.Dock = DockStyle.Fill;
+            label_search.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold);
+            label_search.ForeColor = Color.Gray;
+            label_search.Location = new Point(0, 0);
+            label_search.Name = "label_search";
+            label_search.Size = new Size(373, 64);
+            label_search.TabIndex = 1;
+            label_search.Text = "--";
+            label_search.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // textBox_search
+            // 
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
+            textBox_search.BorderStyle = BorderStyle.None;
+            textBox_search.Dock = DockStyle.Bottom;
+            textBox_search.Font = new Font("Segoe UI", 16.2F);
+            textBox_search.Location = new Point(0, 64);
+            textBox_search.Margin = new Padding(0);
+            textBox_search.Name = "textBox_search";
+            textBox_search.Size = new Size(373, 36);
+            textBox_search.TabIndex = 0;
+            textBox_search.TabStop = false;
+            textBox_search.TextAlign = HorizontalAlignment.Center;
+            textBox_search.TextChanged += textBox_search_TextChanged;
+            textBox_search.KeyDown += textBox_search_KeyDown;
+            // 
+            // timer_show
+            // 
+            timer_show.Interval = 50;
+            timer_show.Tick += timer_show_Tick;
+            // 
             // code
             // 
             code.HeaderText = "code";
@@ -854,7 +1119,7 @@
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             name.DefaultCellStyle = dataGridViewCellStyle2;
-            name.HeaderText = "สินค้า (0)";
+            name.HeaderText = "";
             name.MinimumWidth = 6;
             name.Name = "name";
             name.ReadOnly = true;
@@ -1103,271 +1368,6 @@
             delete.SortMode = DataGridViewColumnSortMode.Automatic;
             delete.Width = 70;
             // 
-            // tableLayoutPanel_back_detail_item
-            // 
-            tableLayoutPanel_back_detail_item.AutoSize = true;
-            tableLayoutPanel_back_detail_item.ColumnCount = 1;
-            tableLayoutPanel_back_detail_item.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_back_detail_item.Controls.Add(customGroupBox_item, 0, 1);
-            tableLayoutPanel_back_detail_item.Controls.Add(customGroupBox_picture, 0, 0);
-            tableLayoutPanel_back_detail_item.Location = new Point(190, 55);
-            tableLayoutPanel_back_detail_item.Name = "tableLayoutPanel_back_detail_item";
-            tableLayoutPanel_back_detail_item.RowCount = 2;
-            tableLayoutPanel_back_detail_item.RowStyles.Add(new RowStyle(SizeType.Absolute, 280F));
-            tableLayoutPanel_back_detail_item.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_back_detail_item.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel_back_detail_item.Size = new Size(550, 900);
-            tableLayoutPanel_back_detail_item.TabIndex = 13;
-            // 
-            // panel_detail
-            // 
-            panel_detail.AutoScroll = true;
-            panel_detail.AutoSize = true;
-            panel_detail.BackColor = Color.White;
-            panel_detail.Controls.Add(tableLayoutPanel_back_detail_item);
-            panel_detail.Dock = DockStyle.Fill;
-            panel_detail.Location = new Point(10, 13);
-            panel_detail.Margin = new Padding(0);
-            panel_detail.Name = "panel_detail";
-            panel_detail.Size = new Size(880, 778);
-            panel_detail.TabIndex = 1;
-            // 
-            // tableLayoutPanel_back
-            // 
-            tableLayoutPanel_back.BackColor = Color.Transparent;
-            tableLayoutPanel_back.ColumnCount = 2;
-            tableLayoutPanel_back.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
-            tableLayoutPanel_back.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F));
-            tableLayoutPanel_back.Controls.Add(tableLayoutPanel_right, 1, 0);
-            tableLayoutPanel_back.Controls.Add(customGroupBox_left, 0, 0);
-            tableLayoutPanel_back.Dock = DockStyle.Fill;
-            tableLayoutPanel_back.Location = new Point(0, 0);
-            tableLayoutPanel_back.Margin = new Padding(0);
-            tableLayoutPanel_back.Name = "tableLayoutPanel_back";
-            tableLayoutPanel_back.RowCount = 1;
-            tableLayoutPanel_back.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_back.Size = new Size(1313, 934);
-            tableLayoutPanel_back.TabIndex = 4;
-            // 
-            // tableLayoutPanel_right
-            // 
-            tableLayoutPanel_right.BackColor = Color.Transparent;
-            tableLayoutPanel_right.ColumnCount = 1;
-            tableLayoutPanel_right.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_right.Controls.Add(customGroupBox_right_bottom, 0, 1);
-            tableLayoutPanel_right.Controls.Add(customGroupBox_right_top, 0, 0);
-            tableLayoutPanel_right.Dock = DockStyle.Fill;
-            tableLayoutPanel_right.Location = new Point(393, 0);
-            tableLayoutPanel_right.Margin = new Padding(0);
-            tableLayoutPanel_right.Name = "tableLayoutPanel_right";
-            tableLayoutPanel_right.RowCount = 2;
-            tableLayoutPanel_right.RowStyles.Add(new RowStyle(SizeType.Absolute, 120F));
-            tableLayoutPanel_right.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_right.Size = new Size(920, 934);
-            tableLayoutPanel_right.TabIndex = 1;
-            // 
-            // customGroupBox_right_bottom
-            // 
-            customGroupBox_right_bottom.BackColor = Color.Transparent;
-            customGroupBox_right_bottom.BorderColor = Color.White;
-            customGroupBox_right_bottom.BorderRadius = 30;
-            customGroupBox_right_bottom.BorderThickness = 20;
-            customGroupBox_right_bottom.Controls.Add(panel_detail);
-            customGroupBox_right_bottom.Dock = DockStyle.Fill;
-            customGroupBox_right_bottom.Font = new Font("Segoe UI", 1F);
-            customGroupBox_right_bottom.Location = new Point(10, 130);
-            customGroupBox_right_bottom.Margin = new Padding(10, 10, 10, 3);
-            customGroupBox_right_bottom.Name = "customGroupBox_right_bottom";
-            customGroupBox_right_bottom.Padding = new Padding(10);
-            customGroupBox_right_bottom.Size = new Size(900, 801);
-            customGroupBox_right_bottom.TabIndex = 7;
-            customGroupBox_right_bottom.TabStop = false;
-            // 
-            // customGroupBox_right_top
-            // 
-            customGroupBox_right_top.BackColor = Color.Transparent;
-            customGroupBox_right_top.BorderColor = Color.White;
-            customGroupBox_right_top.BorderRadius = 30;
-            customGroupBox_right_top.BorderThickness = 20;
-            customGroupBox_right_top.Controls.Add(tableLayoutPanel_button);
-            customGroupBox_right_top.Dock = DockStyle.Fill;
-            customGroupBox_right_top.Font = new Font("Segoe UI", 1F);
-            customGroupBox_right_top.Location = new Point(10, 0);
-            customGroupBox_right_top.Margin = new Padding(10, 0, 10, 0);
-            customGroupBox_right_top.Name = "customGroupBox_right_top";
-            customGroupBox_right_top.Padding = new Padding(10);
-            customGroupBox_right_top.Size = new Size(900, 120);
-            customGroupBox_right_top.TabIndex = 6;
-            customGroupBox_right_top.TabStop = false;
-            // 
-            // tableLayoutPanel_button
-            // 
-            tableLayoutPanel_button.BackColor = Color.White;
-            tableLayoutPanel_button.ColumnCount = 3;
-            tableLayoutPanel_button.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel_button.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel_button.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel_button.Controls.Add(button_cancel, 2, 0);
-            tableLayoutPanel_button.Controls.Add(button_add_save, 0, 0);
-            tableLayoutPanel_button.Controls.Add(button_edit_save, 1, 0);
-            tableLayoutPanel_button.Dock = DockStyle.Fill;
-            tableLayoutPanel_button.Location = new Point(10, 13);
-            tableLayoutPanel_button.Margin = new Padding(0);
-            tableLayoutPanel_button.Name = "tableLayoutPanel_button";
-            tableLayoutPanel_button.RowCount = 1;
-            tableLayoutPanel_button.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_button.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel_button.Size = new Size(880, 97);
-            tableLayoutPanel_button.TabIndex = 5;
-            // 
-            // button_cancel
-            // 
-            button_cancel.BackColor = Color.White;
-            button_cancel.BackgroundImageLayout = ImageLayout.Zoom;
-            button_cancel.Dock = DockStyle.Fill;
-            button_cancel.Enabled = false;
-            button_cancel.FlatAppearance.BorderSize = 0;
-            button_cancel.FlatAppearance.MouseDownBackColor = Color.FromArgb(192, 255, 192);
-            button_cancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
-            button_cancel.FlatStyle = FlatStyle.Flat;
-            button_cancel.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            button_cancel.Location = new Point(589, 3);
-            button_cancel.Name = "button_cancel";
-            button_cancel.Size = new Size(288, 91);
-            button_cancel.TabIndex = 1;
-            button_cancel.TabStop = false;
-            button_cancel.Text = " ยกเลิก";
-            button_cancel.TextAlign = ContentAlignment.BottomCenter;
-            button_cancel.TextImageRelation = TextImageRelation.ImageAboveText;
-            button_cancel.UseVisualStyleBackColor = false;
-            button_cancel.Click += button_cancel_Click;
-            button_cancel.MouseEnter += button_MouseEnter;
-            button_cancel.MouseLeave += button_MouseLeave;
-            // 
-            // button_add_save
-            // 
-            button_add_save.BackColor = Color.White;
-            button_add_save.BackgroundImageLayout = ImageLayout.Zoom;
-            button_add_save.Dock = DockStyle.Fill;
-            button_add_save.FlatAppearance.BorderSize = 0;
-            button_add_save.FlatAppearance.MouseDownBackColor = Color.FromArgb(192, 255, 192);
-            button_add_save.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
-            button_add_save.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            button_add_save.Location = new Point(3, 3);
-            button_add_save.Name = "button_add_save";
-            button_add_save.Size = new Size(287, 91);
-            button_add_save.TabIndex = 1;
-            button_add_save.TabStop = false;
-            button_add_save.Text = " เพิ่ม";
-            button_add_save.TextAlign = ContentAlignment.BottomCenter;
-            button_add_save.TextImageRelation = TextImageRelation.ImageAboveText;
-            button_add_save.UseVisualStyleBackColor = false;
-            button_add_save.Click += button_add_item_Click;
-            button_add_save.MouseEnter += button_MouseEnter;
-            button_add_save.MouseLeave += button_MouseLeave;
-            // 
-            // button_edit_save
-            // 
-            button_edit_save.BackColor = Color.White;
-            button_edit_save.BackgroundImageLayout = ImageLayout.Zoom;
-            button_edit_save.Dock = DockStyle.Fill;
-            button_edit_save.Enabled = false;
-            button_edit_save.FlatAppearance.BorderSize = 0;
-            button_edit_save.FlatAppearance.MouseDownBackColor = Color.FromArgb(192, 255, 192);
-            button_edit_save.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
-            button_edit_save.FlatStyle = FlatStyle.Flat;
-            button_edit_save.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold);
-            button_edit_save.Location = new Point(296, 3);
-            button_edit_save.Name = "button_edit_save";
-            button_edit_save.Size = new Size(287, 91);
-            button_edit_save.TabIndex = 1;
-            button_edit_save.TabStop = false;
-            button_edit_save.Text = "แก้ไข";
-            button_edit_save.TextAlign = ContentAlignment.BottomCenter;
-            button_edit_save.TextImageRelation = TextImageRelation.ImageAboveText;
-            button_edit_save.UseVisualStyleBackColor = false;
-            button_edit_save.Click += button_edit_save_Click;
-            button_edit_save.MouseEnter += button_MouseEnter;
-            button_edit_save.MouseLeave += button_MouseLeave;
-            // 
-            // customGroupBox_left
-            // 
-            customGroupBox_left.BackColor = Color.Transparent;
-            customGroupBox_left.BorderColor = Color.White;
-            customGroupBox_left.BorderRadius = 30;
-            customGroupBox_left.BorderThickness = 20;
-            customGroupBox_left.Controls.Add(tableLayoutPanel_left);
-            customGroupBox_left.Dock = DockStyle.Fill;
-            customGroupBox_left.Font = new Font("Segoe UI", 1F);
-            customGroupBox_left.Location = new Point(0, 0);
-            customGroupBox_left.Margin = new Padding(0, 0, 0, 3);
-            customGroupBox_left.Name = "customGroupBox_left";
-            customGroupBox_left.Padding = new Padding(10);
-            customGroupBox_left.Size = new Size(393, 931);
-            customGroupBox_left.TabIndex = 5;
-            customGroupBox_left.TabStop = false;
-            // 
-            // tableLayoutPanel_left
-            // 
-            tableLayoutPanel_left.ColumnCount = 1;
-            tableLayoutPanel_left.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_left.Controls.Add(dataGridView_item, 0, 1);
-            tableLayoutPanel_left.Controls.Add(panel_search, 0, 0);
-            tableLayoutPanel_left.Dock = DockStyle.Fill;
-            tableLayoutPanel_left.Location = new Point(10, 13);
-            tableLayoutPanel_left.Margin = new Padding(0);
-            tableLayoutPanel_left.Name = "tableLayoutPanel_left";
-            tableLayoutPanel_left.RowCount = 2;
-            tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
-            tableLayoutPanel_left.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel_left.Size = new Size(373, 908);
-            tableLayoutPanel_left.TabIndex = 0;
-            // 
-            // panel_search
-            // 
-            panel_search.Controls.Add(label_search);
-            panel_search.Controls.Add(textBox_search);
-            panel_search.Dock = DockStyle.Fill;
-            panel_search.Location = new Point(0, 0);
-            panel_search.Margin = new Padding(0);
-            panel_search.Name = "panel_search";
-            panel_search.Size = new Size(373, 100);
-            panel_search.TabIndex = 0;
-            // 
-            // label_search
-            // 
-            label_search.BackColor = Color.White;
-            label_search.Dock = DockStyle.Fill;
-            label_search.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold);
-            label_search.ForeColor = Color.Gray;
-            label_search.Location = new Point(0, 0);
-            label_search.Name = "label_search";
-            label_search.Size = new Size(373, 64);
-            label_search.TabIndex = 1;
-            label_search.Text = "--";
-            label_search.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // textBox_search
-            // 
-            textBox_search.BackColor = Color.White;
-            textBox_search.BorderStyle = BorderStyle.None;
-            textBox_search.Dock = DockStyle.Bottom;
-            textBox_search.Font = new Font("Segoe UI", 16.2F);
-            textBox_search.Location = new Point(0, 64);
-            textBox_search.Margin = new Padding(0);
-            textBox_search.Name = "textBox_search";
-            textBox_search.Size = new Size(373, 36);
-            textBox_search.TabIndex = 0;
-            textBox_search.TabStop = false;
-            textBox_search.TextAlign = HorizontalAlignment.Center;
-            textBox_search.TextChanged += textBox_search_TextChanged;
-            textBox_search.KeyDown += textBox_search_KeyDown;
-            // 
-            // timer_show
-            // 
-            timer_show.Interval = 50;
-            timer_show.Tick += timer_show_Tick;
-            // 
             // Form_Item_Detail_Small
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1462,6 +1462,9 @@
         private TableLayoutPanel tableLayoutPanel_button;
         private TableLayoutPanel tableLayoutPanel_left;
         private TableLayoutPanel tableLayoutPanel_right;
+        private CustomGroupBox customGroupBox_left;
+        private CustomGroupBox customGroupBox_right_top;
+        private CustomGroupBox customGroupBox_right_bottom;
         private DataGridViewTextBoxColumn code;
         private DataGridViewTextBoxColumn group_main;
         private DataGridViewTextBoxColumn group_sub;
@@ -1493,8 +1496,5 @@
         private DataGridViewTextBoxColumn effective_member;
         private DataGridViewTextBoxColumn effective_hotkey;
         private DataGridViewImageColumn delete;
-        private CustomGroupBox customGroupBox_left;
-        private CustomGroupBox customGroupBox_right_top;
-        private CustomGroupBox customGroupBox_right_bottom;
     }
 }

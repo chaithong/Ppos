@@ -565,8 +565,8 @@
             // 
             panel_report.BackColor = Color.White;
             panel_report.Controls.Add(button_report_profit);
-            panel_report.Controls.Add(button_report_adjust);
             panel_report.Controls.Add(button_report_cost);
+            panel_report.Controls.Add(button_report_adjust);           
             panel_report.Controls.Add(button_report_sale);
             panel_report.Controls.Add(button_report_all);
             panel_report.Dock = DockStyle.Top;
@@ -632,7 +632,7 @@
             button_report_cost.Name = "button_report_cost";
             button_report_cost.Size = new Size(320, 50);
             button_report_cost.TabIndex = 0;
-            button_report_cost.Text = "- รายงานต้นทุนสินค้า";
+            button_report_cost.Text = "- รายงานเคลื่อนไหว";
             button_report_cost.TextAlign = ContentAlignment.MiddleLeft;
             button_report_cost.UseVisualStyleBackColor = false;
             button_report_cost.Click += button_report_cost_Click;

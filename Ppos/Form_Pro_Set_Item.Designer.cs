@@ -1530,10 +1530,12 @@
             // 
             // textBox_search
             // 
+            textBox_search.BackColor = Color.FromArgb(192, 255, 192);
             textBox_search.BorderStyle = BorderStyle.None;
             textBox_search.Dock = DockStyle.Bottom;
             textBox_search.Font = new Font("Segoe UI", 16.2F);
             textBox_search.Location = new Point(0, 84);
+            textBox_search.Margin = new Padding(0);
             textBox_search.Name = "textBox_search";
             textBox_search.Size = new Size(383, 36);
             textBox_search.TabIndex = 0;

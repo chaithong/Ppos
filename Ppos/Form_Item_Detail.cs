@@ -79,7 +79,7 @@ namespace Ppos
 
                 pictureBox_item.Image = Ppos.Properties.Resources.picture_dark;
 
-                dataGridView_item.Columns["name"].HeaderText = "";
+                dataGridView_item.Columns["name"]!.HeaderText = "";
 
                 // ตั้งต้นสถานะ
                 button_sale_vat.Image = Class_Image.resizeImage(Ppos.Properties.Resources.uncheck, new Size(40, 40));
