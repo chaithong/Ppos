@@ -55,8 +55,9 @@
             button_setting_store = new Button();
             panel_report = new Panel();
             button_report_profit = new Button();
-            button_report_adjust = new Button();
             button_report_cost = new Button();
+            button_report_onhead = new Button();
+            button_report_adjust = new Button();
             button_report_sale = new Button();
             button_report_all = new Button();
             panel_member = new Panel();
@@ -114,7 +115,7 @@
             button_exit.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button_exit.ForeColor = Color.Black;
             button_exit.ImageAlign = ContentAlignment.MiddleLeft;
-            button_exit.Location = new Point(0, 1420);
+            button_exit.Location = new Point(0, 1470);
             button_exit.Name = "button_exit";
             button_exit.Size = new Size(400, 70);
             button_exit.TabIndex = 0;
@@ -401,7 +402,7 @@
             button_setting.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             button_setting.ForeColor = Color.DimGray;
             button_setting.ImageAlign = ContentAlignment.MiddleLeft;
-            button_setting.Location = new Point(0, 1170);
+            button_setting.Location = new Point(0, 1220);
             button_setting.Margin = new Padding(0);
             button_setting.Name = "button_setting";
             button_setting.Size = new Size(400, 50);
@@ -449,7 +450,7 @@
             panel_setting.Controls.Add(button_setting_user);
             panel_setting.Controls.Add(button_setting_store);
             panel_setting.Dock = DockStyle.Top;
-            panel_setting.Location = new Point(0, 1220);
+            panel_setting.Location = new Point(0, 1270);
             panel_setting.Name = "panel_setting";
             panel_setting.Padding = new Padding(40, 0, 40, 0);
             panel_setting.Size = new Size(400, 200);
@@ -566,14 +567,15 @@
             panel_report.BackColor = Color.White;
             panel_report.Controls.Add(button_report_profit);
             panel_report.Controls.Add(button_report_cost);
-            panel_report.Controls.Add(button_report_adjust);           
+            panel_report.Controls.Add(button_report_onhead);
+            panel_report.Controls.Add(button_report_adjust);
             panel_report.Controls.Add(button_report_sale);
             panel_report.Controls.Add(button_report_all);
             panel_report.Dock = DockStyle.Top;
             panel_report.Location = new Point(0, 920);
             panel_report.Name = "panel_report";
             panel_report.Padding = new Padding(40, 0, 40, 0);
-            panel_report.Size = new Size(400, 250);
+            panel_report.Size = new Size(400, 300);
             panel_report.TabIndex = 5;
             // 
             // button_report_profit
@@ -586,7 +588,7 @@
             button_report_profit.FlatStyle = FlatStyle.Flat;
             button_report_profit.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             button_report_profit.ForeColor = Color.DimGray;
-            button_report_profit.Location = new Point(40, 200);
+            button_report_profit.Location = new Point(40, 250);
             button_report_profit.Name = "button_report_profit";
             button_report_profit.Size = new Size(320, 50);
             button_report_profit.TabIndex = 0;
@@ -596,27 +598,6 @@
             button_report_profit.Click += button_report_profit_Click;
             button_report_profit.MouseEnter += button_MouseEnter;
             button_report_profit.MouseLeave += button_MouseLeave;
-            // 
-            // button_report_adjust
-            // 
-            button_report_adjust.BackColor = Color.White;
-            button_report_adjust.Dock = DockStyle.Top;
-            button_report_adjust.FlatAppearance.BorderSize = 0;
-            button_report_adjust.FlatAppearance.MouseDownBackColor = Color.Transparent;
-            button_report_adjust.FlatAppearance.MouseOverBackColor = Color.Transparent;
-            button_report_adjust.FlatStyle = FlatStyle.Flat;
-            button_report_adjust.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            button_report_adjust.ForeColor = Color.DimGray;
-            button_report_adjust.Location = new Point(40, 150);
-            button_report_adjust.Name = "button_report_adjust";
-            button_report_adjust.Size = new Size(320, 50);
-            button_report_adjust.TabIndex = 0;
-            button_report_adjust.Text = "- รายงานปรับจำนวน";
-            button_report_adjust.TextAlign = ContentAlignment.MiddleLeft;
-            button_report_adjust.UseVisualStyleBackColor = false;
-            button_report_adjust.Click += button_report_adjust_Click;
-            button_report_adjust.MouseEnter += button_MouseEnter;
-            button_report_adjust.MouseLeave += button_MouseLeave;
             // 
             // button_report_cost
             // 
@@ -628,7 +609,7 @@
             button_report_cost.FlatStyle = FlatStyle.Flat;
             button_report_cost.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             button_report_cost.ForeColor = Color.DimGray;
-            button_report_cost.Location = new Point(40, 100);
+            button_report_cost.Location = new Point(40, 200);
             button_report_cost.Name = "button_report_cost";
             button_report_cost.Size = new Size(320, 50);
             button_report_cost.TabIndex = 0;
@@ -638,6 +619,48 @@
             button_report_cost.Click += button_report_cost_Click;
             button_report_cost.MouseEnter += button_MouseEnter;
             button_report_cost.MouseLeave += button_MouseLeave;
+            // 
+            // button_report_onhead
+            // 
+            button_report_onhead.BackColor = Color.White;
+            button_report_onhead.Dock = DockStyle.Top;
+            button_report_onhead.FlatAppearance.BorderSize = 0;
+            button_report_onhead.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button_report_onhead.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button_report_onhead.FlatStyle = FlatStyle.Flat;
+            button_report_onhead.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            button_report_onhead.ForeColor = Color.DimGray;
+            button_report_onhead.Location = new Point(40, 150);
+            button_report_onhead.Name = "button_report_onhead";
+            button_report_onhead.Size = new Size(320, 50);
+            button_report_onhead.TabIndex = 0;
+            button_report_onhead.Text = "- รายงานสินค้าคงเหลือ";
+            button_report_onhead.TextAlign = ContentAlignment.MiddleLeft;
+            button_report_onhead.UseVisualStyleBackColor = false;
+            button_report_onhead.Click += button_report_onhead_Click;
+            button_report_onhead.MouseEnter += button_MouseEnter;
+            button_report_onhead.MouseLeave += button_MouseLeave;
+            // 
+            // button_report_adjust
+            // 
+            button_report_adjust.BackColor = Color.White;
+            button_report_adjust.Dock = DockStyle.Top;
+            button_report_adjust.FlatAppearance.BorderSize = 0;
+            button_report_adjust.FlatAppearance.MouseDownBackColor = Color.Transparent;
+            button_report_adjust.FlatAppearance.MouseOverBackColor = Color.Transparent;
+            button_report_adjust.FlatStyle = FlatStyle.Flat;
+            button_report_adjust.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            button_report_adjust.ForeColor = Color.DimGray;
+            button_report_adjust.Location = new Point(40, 100);
+            button_report_adjust.Name = "button_report_adjust";
+            button_report_adjust.Size = new Size(320, 50);
+            button_report_adjust.TabIndex = 0;
+            button_report_adjust.Text = "- รายงานปรับจำนวน";
+            button_report_adjust.TextAlign = ContentAlignment.MiddleLeft;
+            button_report_adjust.UseVisualStyleBackColor = false;
+            button_report_adjust.Click += button_report_adjust_Click;
+            button_report_adjust.MouseEnter += button_MouseEnter;
+            button_report_adjust.MouseLeave += button_MouseLeave;
             // 
             // button_report_sale
             // 
@@ -674,7 +697,7 @@
             button_report_all.Name = "button_report_all";
             button_report_all.Size = new Size(320, 50);
             button_report_all.TabIndex = 0;
-            button_report_all.Text = "- รายงานขาย";
+            button_report_all.Text = "- รายงานสรุป";
             button_report_all.TextAlign = ContentAlignment.MiddleLeft;
             button_report_all.UseVisualStyleBackColor = false;
             button_report_all.Click += button_report_all_Click;
@@ -1170,6 +1193,7 @@
         private Button button_report_cost;
         private Button button_report_adjust;
         private Button button_report_profit;
+        private Button button_report_onhead;
 
         private Button button_set_item;
         private Button button_mix_item;

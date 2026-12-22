@@ -351,6 +351,10 @@ namespace Ppos
                                                    i.name as item_name,
                                                    t.trans_type as item_type,
                                                    t.item_qty ,
+                                                   case when t.item_barcode = i.small_barcode then i.small_unit 
+                                                        when t.item_barcode = i.medium_barcode then i.medium_unit 
+                                                        when t.item_barcode = i.large_barcode then i.large_unit 
+                                                        else '' end as item_unit,
                                                    t.item_cost 
                                                    from Transactions t 
                                                    join Item i on i.code = t.item_code
@@ -386,7 +390,9 @@ namespace Ppos
                             dataGridView_trans.Columns["item_name"]!.HeaderText = "สินค้า";
                             dataGridView_trans.Columns["item_type"]!.HeaderText = "";
                             dataGridView_trans.Columns["item_qty"]!.HeaderText = "จำนวน";
+                            dataGridView_trans.Columns["item_unit"]!.HeaderText = "";
                             dataGridView_trans.Columns["item_cost"]!.HeaderText = "ต้นทุน";
+                            dataGridView_trans.Columns["item_cost"]!.Visible = false;
 
                             button_excel.Visible = true;
 
@@ -405,7 +411,9 @@ namespace Ppos
                             dataGridView_trans.Columns["item_name"]!.HeaderText = "";
                             dataGridView_trans.Columns["item_type"]!.HeaderText = "";
                             dataGridView_trans.Columns["item_qty"]!.HeaderText = "";
+                            dataGridView_trans.Columns["item_unit"]!.HeaderText = "";
                             dataGridView_trans.Columns["item_cost"]!.HeaderText = "";
+                            dataGridView_trans.Columns["item_cost"]!.Visible = false;
 
                             button_excel.Visible = false;
 
@@ -464,11 +472,16 @@ namespace Ppos
                         dt_trans.Rows[i]["item_name"].ToString()!,
                         dt_trans.Rows[i]["item_type"].ToString()!,
                         Convert.ToDouble(dt_trans.Rows[i]["item_qty"]).ToString("#,##0.###"),
+                        dt_trans.Rows[i]["item_unit"].ToString()!,
                         Convert.ToDouble(dt_trans.Rows[i]["item_cost"]).ToString("#,##0.##"),
                         ""
                         );
 
                     dataGridView_trans.Columns["no"]!.HeaderText = Environment.NewLine + count_no.ToString("#,##0") + "/" + dt_trans.Rows.Count.ToString("#,##0");
+
+                    if (Convert.ToDouble(dt_trans.Rows[i]["item_cost"]) > 0 && !dataGridView_trans.Columns["item_cost"]!.Visible)
+                    { dataGridView_trans.Columns["item_cost"]!.Visible = true; }
+
                     dataGridView_trans.ClearSelection();
                 }
             }
@@ -924,15 +937,16 @@ namespace Ppos
                 {
                     using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                     {
-                        saveFileDialoge.FileName = "รายงานปรับจำนวน_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                        saveFileDialoge.FileName = "รายงานปรับจำนวน (" + currentDate_from.ToString("dd-MM-yyyy") + " ถึง " + currentDate_to.ToString("dd-MM-yyyy") + ")";
                         saveFileDialoge.DefaultExt = ".Xlsx";
                         saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                         saveFileDialoge.Title = "บันทึกไฟล์สินค้า";
-
+                        saveFileDialoge.OverwritePrompt = false;
 
                         if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                         {
-                            path_load = saveFileDialoge.FileName;
+                            path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
+
                             dataGridView_trans.Focus();
 
                             tableLayoutPanel_top.Enabled = false;

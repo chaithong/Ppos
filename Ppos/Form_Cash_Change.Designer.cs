@@ -38,6 +38,8 @@
             // 
             // button_OK
             // 
+            button_OK.BackgroundImage = Properties.Resources.cash_change;
+            button_OK.BackgroundImageLayout = ImageLayout.Zoom;
             button_OK.Dock = DockStyle.Fill;
             button_OK.FlatAppearance.BorderSize = 0;
             button_OK.FlatAppearance.MouseDownBackColor = Color.Transparent;

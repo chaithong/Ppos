@@ -198,6 +198,7 @@ namespace Ppos
             {
                 if (e.KeyCode == Keys.Enter)
                 {
+                    e.SuppressKeyPress = true;
                     if (textBox_amount.Text != string.Empty)
                     {
                         button_ok_Click(sender, e);

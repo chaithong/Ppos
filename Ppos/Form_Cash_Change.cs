@@ -17,7 +17,7 @@ namespace Ppos
             try
             {
                 label_cash_change.Text = Form_Pay.cash_change;
-                button_OK.Image = Class_Image.resizeImage(Ppos.Properties.Resources.confirms, new System.Drawing.Size(100, 100));
+               // button_OK.Image = Class_Image.resizeImage(Ppos.Properties.Resources.confirms, new System.Drawing.Size(100, 100));
             }
             catch
             {
@@ -27,6 +27,7 @@ namespace Ppos
 
         private void button_OK_Click(object sender, EventArgs e)
         {
+            
             this.Close();
         }
 
@@ -36,6 +37,7 @@ namespace Ppos
             {
                 if (e.KeyCode == Keys.Enter)
                 {
+                    e.SuppressKeyPress = true;
                     this.Close();
                 }
             }

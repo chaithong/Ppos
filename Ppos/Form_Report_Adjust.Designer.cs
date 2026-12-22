@@ -33,8 +33,8 @@
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
@@ -43,6 +43,7 @@
             DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
             label_item_name = new Label();
             timer_date = new System.Windows.Forms.Timer(components);
             label_date_to = new Label();
@@ -74,6 +75,9 @@
             button_excel = new Button();
             customGroupBox_right_bottom = new CustomGroupBox();
             dataGridView_trans = new DataGridView();
+            backgroundWorker_excel = new System.ComponentModel.BackgroundWorker();
+            backgroundWorker_report = new System.ComponentModel.BackgroundWorker();
+            timer_search = new System.Windows.Forms.Timer(components);
             fill1 = new DataGridViewTextBoxColumn();
             no = new DataGridViewTextBoxColumn();
             date = new DataGridViewTextBoxColumn();
@@ -82,11 +86,9 @@
             item_name = new DataGridViewTextBoxColumn();
             item_type = new DataGridViewTextBoxColumn();
             item_qty = new DataGridViewTextBoxColumn();
+            item_unit = new DataGridViewTextBoxColumn();
             item_cost = new DataGridViewTextBoxColumn();
             fill2 = new DataGridViewTextBoxColumn();
-            backgroundWorker_excel = new System.ComponentModel.BackgroundWorker();
-            backgroundWorker_report = new System.ComponentModel.BackgroundWorker();
-            timer_search = new System.Windows.Forms.Timer(components);
             tableLayoutPanel_back.SuspendLayout();
             customGroupBox_left.SuspendLayout();
             tableLayoutPanel_left.SuspendLayout();
@@ -597,15 +599,15 @@
             dataGridView_trans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridView_trans.ColumnHeadersHeight = 40;
             dataGridView_trans.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView_trans.Columns.AddRange(new DataGridViewColumn[] { fill1, no, date, time, item_barcode, item_name, item_type, item_qty, item_cost, fill2 });
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = SystemColors.Window;
-            dataGridViewCellStyle13.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle13.ForeColor = Color.DimGray;
-            dataGridViewCellStyle13.SelectionBackColor = Color.FromArgb(128, 255, 128);
-            dataGridViewCellStyle13.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle13.WrapMode = DataGridViewTriState.False;
-            dataGridView_trans.DefaultCellStyle = dataGridViewCellStyle13;
+            dataGridView_trans.Columns.AddRange(new DataGridViewColumn[] { fill1, no, date, time, item_barcode, item_name, item_type, item_qty, item_unit, item_cost, fill2 });
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = SystemColors.Window;
+            dataGridViewCellStyle14.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle14.ForeColor = Color.DimGray;
+            dataGridViewCellStyle14.SelectionBackColor = Color.FromArgb(128, 255, 128);
+            dataGridViewCellStyle14.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.False;
+            dataGridView_trans.DefaultCellStyle = dataGridViewCellStyle14;
             dataGridView_trans.Dock = DockStyle.Fill;
             dataGridView_trans.GridColor = Color.Lime;
             dataGridView_trans.Location = new Point(10, 13);
@@ -613,14 +615,14 @@
             dataGridView_trans.Name = "dataGridView_trans";
             dataGridView_trans.ReadOnly = true;
             dataGridView_trans.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = SystemColors.Control;
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle14.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.True;
-            dataGridView_trans.RowHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = SystemColors.Control;
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle15.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle15.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.True;
+            dataGridView_trans.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
             dataGridView_trans.RowHeadersVisible = false;
             dataGridView_trans.RowHeadersWidth = 51;
             dataGridView_trans.RowTemplate.Height = 50;
@@ -631,6 +633,22 @@
             dataGridView_trans.TabIndex = 4;
             dataGridView_trans.CellMouseEnter += dataGridView_trans_CellMouseEnter;
             dataGridView_trans.CellMouseLeave += dataGridView_trans_CellMouseLeave;
+            // 
+            // backgroundWorker_excel
+            // 
+            backgroundWorker_excel.WorkerSupportsCancellation = true;
+            backgroundWorker_excel.DoWork += backgroundWorker_excel_DoWork;
+            backgroundWorker_excel.RunWorkerCompleted += backgroundWorker_excel_RunWorkerCompleted;
+            // 
+            // backgroundWorker_report
+            // 
+            backgroundWorker_report.WorkerSupportsCancellation = true;
+            backgroundWorker_report.DoWork += backgroundWorker_report_DoWork;
+            backgroundWorker_report.RunWorkerCompleted += backgroundWorker_report_RunWorkerCompleted;
+            // 
+            // timer_search
+            // 
+            timer_search.Tick += timer_search_Tick;
             // 
             // fill1
             // 
@@ -718,11 +736,22 @@
             item_qty.ReadOnly = true;
             item_qty.Width = 23;
             // 
+            // item_unit
+            // 
+            item_unit.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleRight;
+            item_unit.DefaultCellStyle = dataGridViewCellStyle12;
+            item_unit.HeaderText = "";
+            item_unit.MinimumWidth = 6;
+            item_unit.Name = "item_unit";
+            item_unit.ReadOnly = true;
+            item_unit.Width = 23;
+            // 
             // item_cost
             // 
             item_cost.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleRight;
-            item_cost.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleRight;
+            item_cost.DefaultCellStyle = dataGridViewCellStyle13;
             item_cost.HeaderText = "";
             item_cost.MinimumWidth = 6;
             item_cost.Name = "item_cost";
@@ -736,22 +765,6 @@
             fill2.MinimumWidth = 6;
             fill2.Name = "fill2";
             fill2.ReadOnly = true;
-            // 
-            // backgroundWorker_excel
-            // 
-            backgroundWorker_excel.WorkerSupportsCancellation = true;
-            backgroundWorker_excel.DoWork += backgroundWorker_excel_DoWork;
-            backgroundWorker_excel.RunWorkerCompleted += backgroundWorker_excel_RunWorkerCompleted;
-            // 
-            // backgroundWorker_report
-            // 
-            backgroundWorker_report.WorkerSupportsCancellation = true;
-            backgroundWorker_report.DoWork += backgroundWorker_report_DoWork;
-            backgroundWorker_report.RunWorkerCompleted += backgroundWorker_report_RunWorkerCompleted;
-            // 
-            // timer_search
-            // 
-            timer_search.Tick += timer_search_Tick;
             // 
             // Form_Report_Adjust
             // 
@@ -828,6 +841,7 @@
         private DataGridViewTextBoxColumn item_name;
         private DataGridViewTextBoxColumn item_type;
         private DataGridViewTextBoxColumn item_qty;
+        private DataGridViewTextBoxColumn item_unit;
         private DataGridViewTextBoxColumn item_cost;
         private DataGridViewTextBoxColumn fill2;
     }

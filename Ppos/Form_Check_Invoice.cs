@@ -369,6 +369,7 @@ namespace Ppos
         {
             try
             {
+            
                 dataGridView_invoice.Columns["price_sum"]!.Visible = false;
                 dataGridView_invoice.Columns["phone"]!.Visible = false;
                 dataGridView_invoice.Columns["discount_promotion"]!.Visible = false;
@@ -411,6 +412,7 @@ namespace Ppos
                         dataGridView_invoice.Columns["seq"]!.HeaderText = "0";
                         if (dt.Rows.Count > 0)
                         {
+                          
                             Image void_bill;
                             string status = "";
                             for (int i = 0; i < dt.Rows.Count; i++)
@@ -510,6 +512,10 @@ namespace Ppos
                                 dataGridView_invoice.ClearSelection();
                             }
 
+                        }
+                        else
+                        {
+                        
                         }
                     }
                 }

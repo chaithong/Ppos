@@ -1013,7 +1013,7 @@ namespace Ppos
                     // เริ่มปรับ
                     string respond = null;
                     // ปรับกำหนดครั้ง
-                  //  for (int i = 0; i < 10; i++)
+                   // for (int i = 0; i < 100; i++)
                     {
                         // การเพิ่ม
                         if (Class_Parameter.inc_dec_custom == 1)

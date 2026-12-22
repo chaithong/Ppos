@@ -225,7 +225,7 @@ namespace Ppos
             {
                 if (e.CloseReason == CloseReason.UserClosing)
                 {
-                   
+
                     if (MessageBox.Show("ต้องการออกจากโปรแกรมใช่หรือไม่ ?", "ออกโปรแกรม", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.Cancel)
                     {
                         e.Cancel = true; // ยกเลิกการปิด
@@ -534,7 +534,8 @@ namespace Ppos
                     }
                     else
                     {
-                        // MessageBox.Show("ไม่เปิด");
+                      
+                       // MessageBox.Show("ไม่เปิด");
                     }
                 }
 
@@ -876,6 +877,7 @@ namespace Ppos
                 {
                     Form_Report_All form_Report_All = new Form_Report_All();
                     submenu_click(form_Report_All, (Button)sender);
+                  
                 }
             }
             catch
@@ -891,6 +893,21 @@ namespace Ppos
                 {
                     Form_Report_Sale form_Report_Sale = new Form_Report_Sale();
                     submenu_click(form_Report_Sale, (Button)sender);
+                }
+            }
+            catch
+            {
+
+            }
+        }
+        private void button_report_onhead_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Class_Parameter.Active && !Class_Parameter.runbackground)
+                {
+                    Form_Report_OnHead form_Report_OnHead = new Form_Report_OnHead();
+                    submenu_click(form_Report_OnHead, (Button)sender);
                 }
             }
             catch
@@ -944,8 +961,8 @@ namespace Ppos
 
             }
         }
-       
-      
+
+
 
         private void button_setting_Click(object sender, EventArgs e)
         {

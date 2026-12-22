@@ -954,15 +954,16 @@ namespace Ppos
                 {
                     using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                     {
-                        saveFileDialoge.FileName = "รายงานขายกำไร_("+ currentDate_from.ToString("dd-MM-yyyy") + " ถึง "+ currentDate_to.ToString("dd-MM-yyyy") + ")_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                        saveFileDialoge.FileName = "รายงานขายกำไร ("+ currentDate_from.ToString("dd-MM-yyyy") + " ถึง "+ currentDate_to.ToString("dd-MM-yyyy") + ")";
                         saveFileDialoge.DefaultExt = ".Xlsx";
                         saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                         saveFileDialoge.Title = "บันทึกไฟล์สินค้า";
-
+                        saveFileDialoge.OverwritePrompt = false;
 
                         if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                         {
-                            path_load = saveFileDialoge.FileName;
+                            path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
+
                             dataGridView_trans.Focus();
 
                             tableLayoutPanel_top.Enabled = false;
