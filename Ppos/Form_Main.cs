@@ -60,8 +60,8 @@ namespace Ppos
                 // button_menu.BackColor = Color.Cyan;
 
                 // ใส่รูปภาพ
-                pictureBox_logo.Image = Class_Image.resizeImage(Ppos.Properties.Resources.logo_Ppos,
-                new Size((pictureBox_logo.Height - 10) * Ppos.Properties.Resources.logo_Ppos.Width / Ppos.Properties.Resources.logo_Ppos.Height, pictureBox_logo.Height - 10));
+               // pictureBox_logo.Image = Class_Image.resizeImage(Ppos.Properties.Resources.logo_Ppos,
+              //  new Size((pictureBox_logo.Height - 10) * Ppos.Properties.Resources.logo_Ppos.Width / Ppos.Properties.Resources.logo_Ppos.Height, pictureBox_logo.Height - 10));
 
 
                 button_sale.Image = Class_Image.resizeImage(Ppos.Properties.Resources.sales, new Size(45, 45));
@@ -1186,33 +1186,7 @@ namespace Ppos
 
             }
         }
-        private void pictureBox_logo_MouseEnter(object sender, EventArgs e)
-        {
-            try
-            {
-                pictureBox_logo.Image = Class_Image.resizeImage(Ppos.Properties.Resources.logo_Ppos,
-new Size(pictureBox_logo.Height * Ppos.Properties.Resources.logo_Ppos.Width / Ppos.Properties.Resources.logo_Ppos.Height, pictureBox_logo.Height));
-
-            }
-            catch
-            {
-
-            }
-        }
-        private void pictureBox_logo_MouseLeave(object sender, EventArgs e)
-        {
-            try
-            {
-                pictureBox_logo.Image = Class_Image.resizeImage(Ppos.Properties.Resources.logo_Ppos,
-   new Size((pictureBox_logo.Height - 10) * Ppos.Properties.Resources.logo_Ppos.Width / Ppos.Properties.Resources.logo_Ppos.Height, pictureBox_logo.Height - 10));
-
-
-            }
-            catch
-            {
-
-            }
-        }
+      
         private void button_menu_MouseEnter(object sender, EventArgs e)
         {
             try

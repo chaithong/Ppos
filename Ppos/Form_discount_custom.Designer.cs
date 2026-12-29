@@ -438,7 +438,7 @@
             MinimizeBox = false;
             Name = "Form_discount_custom";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "ส่วนลดท้ายบิล";
+            Text = "ส่วนลดท้ายใบเสร็จ";
             Load += Form_discount_custom_Load;
             tableLayoutPanel_back.ResumeLayout(false);
             tableLayoutPanel_back_middle.ResumeLayout(false);

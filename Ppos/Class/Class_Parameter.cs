@@ -61,7 +61,7 @@ namespace Ppos.Class
 
         public static string pro_set_item = "โปรชุดสินค้า";
 
-        public static string pro_bill_value = "โปรมูลค่าท้ายบิล";
+        public static string pro_bill_value = "โปรมูลค่าท้ายใบเสร็จ";
 
 
         public static string criterion_type_qty = "จำนวน";
@@ -117,7 +117,7 @@ namespace Ppos.Class
 
         ////// configure
 
-        public static bool login_program { get; set; } = true;
+        public static bool login_program { get; set; } = false;
         public static bool use_item_medium_large { get; set; } = true;
         public static bool custom_cost_adjust { get; set; } = true;
         public static bool sale_show_hotkey { get; set; } = true;

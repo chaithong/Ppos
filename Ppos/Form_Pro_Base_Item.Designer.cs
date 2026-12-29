@@ -537,7 +537,7 @@
             label5.Name = "label5";
             label5.Size = new Size(188, 50);
             label5.TabIndex = 1;
-            label5.Text = "การใช้งานต่อบิล :";
+            label5.Text = "ใช้งานต่อใบเสร็จ :";
             label5.TextAlign = ContentAlignment.MiddleRight;
             // 
             // tableLayoutPanel_offer

@@ -185,7 +185,7 @@
             button_check_invoice.Name = "button_check_invoice";
             button_check_invoice.Size = new Size(169, 81);
             button_check_invoice.TabIndex = 2;
-            button_check_invoice.Text = "บิลขาย";
+            button_check_invoice.Text = "ใบเสร็จ";
             button_check_invoice.TextAlign = ContentAlignment.MiddleRight;
             button_check_invoice.TextImageRelation = TextImageRelation.ImageBeforeText;
             button_check_invoice.UseVisualStyleBackColor = false;

@@ -520,7 +520,7 @@ namespace Ppos.Class
 
                         // tax_id
                         cmd_sqlite.CommandText = @"INSERT INTO Invoice_Set(updated_by, updated_date, title,desc) 
-                                                   SELECT '',datetime('now', 'localtime'),'tax_id', 'True' 
+                                                   SELECT '',datetime('now', 'localtime'),'tax_id', 'False' 
                                                    WHERE NOT EXISTS(SELECT 1 from Invoice_Set where title = 'tax_id') ";
                         cmd_sqlite.ExecuteNonQuery();
                         // tax_id_fontsize
@@ -535,7 +535,7 @@ namespace Ppos.Class
                         cmd_sqlite.ExecuteNonQuery();
                         // phone
                         cmd_sqlite.CommandText = @"INSERT INTO Invoice_Set(updated_by, updated_date, title,desc) 
-                                                   SELECT '',datetime('now', 'localtime'),'phone', 'True' 
+                                                   SELECT '',datetime('now', 'localtime'),'phone', 'False' 
                                                    WHERE NOT EXISTS(SELECT 1 from Invoice_Set where title = 'phone') ";
                         cmd_sqlite.ExecuteNonQuery();
                         // phone_fontsize
@@ -625,7 +625,7 @@ namespace Ppos.Class
                         cmd_sqlite.ExecuteNonQuery();
                         // sum_vat
                         cmd_sqlite.CommandText = @"INSERT INTO Invoice_Set(updated_by, updated_date, title,desc) 
-                                                   SELECT '',datetime('now', 'localtime'),'sum_vat', 'True' 
+                                                   SELECT '',datetime('now', 'localtime'),'sum_vat', 'False' 
                                                    WHERE NOT EXISTS(SELECT 1 from Invoice_Set where title = 'sum_vat') ";
                         cmd_sqlite.ExecuteNonQuery();
                         // sum_vat_fontsize
@@ -747,7 +747,7 @@ namespace Ppos.Class
                                     )";
                         cmd_sqlite.ExecuteNonQuery();
                         cmd_sqlite.CommandText = @"INSERT INTO Setting_Configure(created_by, created_date, updated_by, updated_date, title, status) 
-                                                   SELECT '',datetime('now', 'localtime'), '', '', 'login_program', 1 
+                                                   SELECT '',datetime('now', 'localtime'), '', '', 'login_program', 0 
                                                    WHERE NOT EXISTS(SELECT 1 from Setting_Configure WHERE title = 'login_program') ";
                         cmd_sqlite.ExecuteNonQuery();
 

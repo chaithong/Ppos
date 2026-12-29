@@ -379,16 +379,15 @@
             pictureBox_logo.BackColor = Color.Transparent;
             pictureBox_logo.BackgroundImageLayout = ImageLayout.Zoom;
             pictureBox_logo.Dock = DockStyle.Left;
+            pictureBox_logo.Image = (Image)resources.GetObject("pictureBox_logo.Image");
             pictureBox_logo.Location = new Point(0, 0);
             pictureBox_logo.Margin = new Padding(0);
             pictureBox_logo.Name = "pictureBox_logo";
             pictureBox_logo.Size = new Size(400, 70);
-            pictureBox_logo.SizeMode = PictureBoxSizeMode.CenterImage;
+            pictureBox_logo.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox_logo.TabIndex = 0;
             pictureBox_logo.TabStop = false;
             pictureBox_logo.Click += pictureBox_logo_Click;
-            pictureBox_logo.MouseEnter += pictureBox_logo_MouseEnter;
-            pictureBox_logo.MouseLeave += pictureBox_logo_MouseLeave;
             // 
             // button_setting
             // 

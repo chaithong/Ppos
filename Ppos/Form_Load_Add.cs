@@ -76,7 +76,6 @@ namespace Ppos
         private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
         private void button_download_all_item_Click(object sender, EventArgs e)
         {
-
             try
             {
                 panel_load.Focus();
@@ -88,15 +87,16 @@ namespace Ppos
                     {
                         using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                         {
-                            saveFileDialoge.FileName = "สินค้า_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                            saveFileDialoge.FileName = "สินค้า";
                             saveFileDialoge.DefaultExt = ".Xlsx";
                             saveFileDialoge.Filter = "Xlsx|*.Xlsx";
-                            saveFileDialoge.Title = "บันทึกไฟล์สินค้า";
-
+                            saveFileDialoge.Title = "บันทึกไฟล์สินค้า"; 
+                            saveFileDialoge.OverwritePrompt = false;
 
                             if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                             {
-                                path_load = saveFileDialoge.FileName;
+                                path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
+
                                 panel_load.Focus();
 
                                 button_download_all_item.Visible = false;
@@ -302,14 +302,14 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_export_all_item_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
             {
                 Class_Parameter.runbackground = false;
 
-                MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
+                // MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 button_download_all_item.Visible = true;
 
@@ -368,7 +368,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_import_excel_DoWork(object sender, DoWorkEventArgs e)
         {
             try
@@ -833,7 +832,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void button_load_template_Click(object sender, EventArgs e)
         {
             try
@@ -841,16 +839,16 @@ namespace Ppos
                 panel_load.Focus();
                 using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                 {
-                    saveFileDialoge.FileName = "รูปแบบไฟล์เพิ่มสินค้า_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                    saveFileDialoge.FileName = "รูปแบบไฟล์เพิ่มสินค้า";
                     saveFileDialoge.DefaultExt = ".Xlsx";
                     saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                     saveFileDialoge.Title = "บันทึกรูปแบบไฟล์เพิ่มสินค้า";
-
+                    saveFileDialoge.OverwritePrompt = false;
 
                     if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                     {
+                        path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
 
-                        path_load = saveFileDialoge.FileName;
 
                         button_download_all_item.Enabled = false;
 
@@ -873,7 +871,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_export_excel_DoWork(object sender, DoWorkEventArgs e)
         {
             try
@@ -1005,7 +1002,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_export_excel_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
@@ -1020,7 +1016,8 @@ namespace Ppos
 
                 button_load_error.Enabled = true;
 
-                MessageBox.Show(path_load, "ดาวน์โหลดรูปแบบไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // MessageBox.Show(path_load, "ดาวน์โหลดรูปแบบไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
 
             }
             catch
@@ -1028,8 +1025,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
-
         private void button_load_error_Click(object sender, EventArgs e)
         {
             try
@@ -1037,16 +1032,15 @@ namespace Ppos
                 panel_load.Focus();
                 using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                 {
-                    saveFileDialoge.FileName = "ข้อมูลสินค้าไม่ถูกต้อง_" + DateTime.Now.ToString("ddMMyyyy_HHmmss") + "_สามารถแก้ไขและอัพโหลดสินค้าได้อีกครั้ง";
+                    saveFileDialoge.FileName = "ข้อมูลสินค้าไม่ถูกต้อง";
                     saveFileDialoge.DefaultExt = ".Xlsx";
                     saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                     saveFileDialoge.Title = "บันทึกไฟล์";
-
+                    saveFileDialoge.OverwritePrompt = false;
 
                     if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                     {
-                        path_load = saveFileDialoge.FileName;
-
+                        path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
 
                         button_download_all_item.Enabled = false;
 
@@ -1067,13 +1061,10 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_export_excel_error_DoWork(object sender, DoWorkEventArgs e)
         {
             try
             {
-
-
                 // 2. ประกาศตัวแปร COM Objects
                 Excel.Application App = new Excel.Application();
                 Excel.Workbooks workbooks = App.Workbooks;
@@ -1084,10 +1075,7 @@ namespace Ppos
                 GetWindowThreadProcessId((IntPtr)App.Hwnd, out excelProcessId);
                 try
                 {
-
                     worksheet.Name = "สินค้า";
-
-
 
                     worksheet.Columns.ColumnWidth = 20;
                     worksheet.Columns[1].ColumnWidth = 30;
@@ -1233,14 +1221,14 @@ namespace Ppos
             }
 
         }
-
         private void backgroundWorker_export_excel_error_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
             {
                 Class_Parameter.runbackground = false;
 
-                MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
+                // MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 panel_load.Width = 0;
 
@@ -1259,19 +1247,14 @@ namespace Ppos
             }
 
         }
-
-
-
         private void button_upload_all_item_MouseEnter(object sender, EventArgs e)
         {
             button_download_all_item.Image = Class_Image.resizeImage(Ppos.Properties.Resources.Excel, new Size(80, 80));
         }
-
         private void button_upload_all_item_MouseLeave(object sender, EventArgs e)
         {
             button_download_all_item.Image = Class_Image.resizeImage(Ppos.Properties.Resources.Excel, new Size(60, 60));
         }
-
         private void button_MouseEnter(object sender, EventArgs e)
         {
             try
@@ -1284,7 +1267,6 @@ namespace Ppos
 
             }
         }
-
         private void button_MouseLeave(object sender, EventArgs e)
         {
             try
@@ -1297,7 +1279,6 @@ namespace Ppos
 
             }
         }
-
         private void label_enter(object sender, EventArgs e)
         {
             try
@@ -1310,7 +1291,6 @@ namespace Ppos
 
             }
         }
-
         private void label_leave(object sender, EventArgs e)
         {
             try

@@ -2169,7 +2169,7 @@ namespace Ppos
 
                             MessageBox.Show(
                                    "ไม่สามารถแก้ไขสินค้าได้ !!" + Environment.NewLine +
-                                   "เป็นสินค้าที่มีการพักบิล",
+                                   "เป็นสินค้าที่มีการพักสินค้า",
                                    "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             return false;
                         }

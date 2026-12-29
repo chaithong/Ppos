@@ -268,7 +268,7 @@
             label4.Name = "label4";
             label4.Size = new Size(391, 42);
             label4.TabIndex = 0;
-            label4.Text = "การใช้งานต่อบิล :";
+            label4.Text = "ใช้งานต่อใบเสร็จ :";
             label4.TextAlign = ContentAlignment.MiddleRight;
             label4.MouseEnter += label_enter;
             label4.MouseLeave += label_leave;

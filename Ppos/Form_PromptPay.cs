@@ -43,6 +43,7 @@ namespace Ppos
 
                     this.Text += " โอนได้ไม่เกิน " + Convert.ToDouble(Form_Pay.amount_promptpay).ToString("#,##0.##") + " บาท";
                 }
+              //  button_ok_Click(sender, e);
                 textBox_amount.Focus();
             }
             catch

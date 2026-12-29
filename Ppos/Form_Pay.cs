@@ -207,8 +207,8 @@ namespace Ppos
                 label_price_net.Text = Form_Sale.price_net;
                 textBox_cash.Focus();
 
-               // button_cash_Click(sender, e);
-               button_transfer_Click(sender, e);
+                button_cash_Click(sender, e);
+              // button_transfer_Click(sender, e);
 
             }
             catch (Exception ex)

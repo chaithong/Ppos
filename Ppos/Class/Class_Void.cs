@@ -37,7 +37,7 @@ namespace Ppos.Class
                                     dt.Rows[i]["qty_small"].ToString()!,
                                     dt.Rows[i]["qty"].ToString()!,
                                     dt.Rows[i]["item_cost_avg"].ToString()!,
-                                    "ยกเลิกบิล",
+                                    "ยกเลิกใบเสร็จ",
                                     trx_no);
                             }
                         }

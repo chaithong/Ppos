@@ -279,12 +279,12 @@ namespace Ppos
                 hole_bill = Class_Sale.hole_invoid_body_temp();
                 if (hole_bill)
                 {
-                    button_hole_bill.Text = "เรียกบิล";
+                    button_hole_bill.Text = "เรียกสินค้า";
                     button_hole_bill.BackColor = Color.FromArgb(255, 192, 192);
                 }
                 else
                 {
-                    button_hole_bill.Text = "พักบิล";
+                    button_hole_bill.Text = "พักสินค้า";
                     button_hole_bill.BackColor = Color.White;
                 }
 
@@ -496,8 +496,10 @@ namespace Ppos
         {
             try
             {
-
-                seq_visible++;
+               
+                    seq_visible++;
+                
+               
                 if (seq_visible == 1 && Class_Parameter.sale_show_hotkey)
                 {
                     button_hotkey_1.Visible = true;
@@ -623,6 +625,8 @@ namespace Ppos
                     textBox_search.Focus();
                     Class_Parameter.runbackground = true;
                 }
+               
+
             }
             catch
             {
@@ -1542,7 +1546,7 @@ hole FROM Invoice_Body_Temp where void = false and hole = false ";
 
                         clear_bill();
                         // เปลี่ยนข้อความปุ่ม
-                        button_hole_bill.Text = "เรียกบิล";
+                        button_hole_bill.Text = "เรียกสินค้า";
                         button_hole_bill.BackColor = Color.FromArgb(255, 192, 192);
 
                         button_hole_bill.Enabled = true;
@@ -1566,13 +1570,13 @@ hole FROM Invoice_Body_Temp where void = false and hole = false ";
                         }
                         else
                         {
-                            MessageBox.Show("ไม่สามารถเรียกบิลที่พักได้ !!" + Environment.NewLine + "เนื่องจากมีการเลือกสมาชิกไว้", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show("ไม่สามารถเรียกสินค้าที่พักได้ !!" + Environment.NewLine + "เนื่องจากมีการเลือกสมาชิกไว้", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
 
                     }
                     else
                     {
-                        MessageBox.Show("ไม่สามารถเรียกบิลที่พักได้ !!" + Environment.NewLine + "เนื่องจากมีสินค้าในรายการ", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show("ไม่สามารถเรียกสินค้าที่พักได้ !!" + Environment.NewLine + "เนื่องจากมีสินค้าในรายการ", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
             }
@@ -1707,7 +1711,7 @@ hole FROM Invoice_Body_Temp where void = false ";
 
                 dataGridView_item.Enabled = true;
                 // เปลี่ยนข้อความปุ่ม
-                button_hole_bill.Text = "พักบิล";
+                button_hole_bill.Text = "พักสินค้า";
                 button_hole_bill.BackColor = Color.White;
                 hole_bill = false;
 

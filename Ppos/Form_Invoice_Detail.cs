@@ -322,7 +322,7 @@ namespace Ppos
             try
             {
                 dataGridView_item.Focus();
-                if (MessageBox.Show("ต้องการยกเลิกบิล " + Form_Check_Invoice.trx_no_detail + " ใช่หรือไม่ ?", "ยกเลิกบิล", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+                if (MessageBox.Show("ต้องการยกเลิกใบเสร็จ " + Form_Check_Invoice.trx_no_detail + " ใช่หรือไม่ ?", "ยกเลิกใบเสร็จ", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                 {
                     backgroundWorker_void.RunWorkerAsync();
                 }

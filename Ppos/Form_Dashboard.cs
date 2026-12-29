@@ -56,18 +56,14 @@ namespace Ppos
                     {
 
                         cmd_sqlite.CommandText = @"SELECT 
-                                                   coalesce(count(distinct ih.trx_no),0) as bill,
-                                                   coalesce(count(distinct ib.item_code),0) as item,
-                                                   coalesce(sum(ib.item_qty),0) as qty,
-                                                   coalesce(sum(ib.item_price_sum),0) as price_sum,
-                                                   coalesce(sum(ib.discount_promotion),0) as dis_pro,
-                                                   coalesce(sum(ib.discount_member),0) as dis_member,
-                                                   coalesce(sum(ib.discount_point),0) as dis_point,
-                                                   coalesce(sum(ib.discount_custom),0) as dis_custom,
-                                                   coalesce(sum(ib.discount_round),0) as dis_round,
-                                                   coalesce(sum(ib.price_net),0) as price_net
+                                                   coalesce(sum(ih.price_sum),0) as price_sum,
+                                                   coalesce(sum(ih.discount_promotion),0) as dis_pro,
+                                                   coalesce(sum(ih.discount_member),0) as dis_member,
+                                                   coalesce(sum(ih.discount_point),0) as dis_point,
+                                                   coalesce(sum(ih.discount_custom),0) as dis_custom,
+                                                   coalesce(sum(ih.discount_round),0) as dis_round,
+                                                   coalesce(sum(ih.price_net),0) as price_net
                                                    from Invoice_Head ih 
-                                                   join Invoice_Body ib on ib.trx_no = ih.trx_no and ib.void = false
                                                    where ih.status = 'C'
                                                    and date(ih.created_date) = '" + currentDate.ToString("yyyy-MM-dd") + "'";
                         SQLiteDataReader reader = cmd_sqlite.ExecuteReader();

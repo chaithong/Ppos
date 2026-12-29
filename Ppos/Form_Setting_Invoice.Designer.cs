@@ -460,7 +460,7 @@
             label21.Name = "label21";
             label21.Size = new Size(169, 36);
             label21.TabIndex = 2;
-            label21.Text = "ท้ายบิล :";
+            label21.Text = "ท้ายใบเสร็จ :";
             label21.TextAlign = ContentAlignment.MiddleRight;
             label21.MouseEnter += label_enter;
             label21.MouseLeave += label_leave;

@@ -45,7 +45,7 @@ namespace Ppos
                     // 4. กำหนดตำแหน่งให้กับฟอร์ม
                     this.Location = new Point(x, y);
                 }
-                pictureBox_logo.Image = Ppos.Properties.Resources.logo_Ppos;
+               // pictureBox_logo.Image = Ppos.Properties.Resources.logo_Ppos;
             }
             catch
             {

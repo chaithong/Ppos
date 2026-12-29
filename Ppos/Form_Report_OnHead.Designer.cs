@@ -469,9 +469,10 @@
             button_excel.FlatStyle = FlatStyle.Flat;
             button_excel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             button_excel.ForeColor = Color.Black;
-            button_excel.Location = new Point(662, 3);
+            button_excel.Location = new Point(659, 0);
+            button_excel.Margin = new Padding(0);
             button_excel.Name = "button_excel";
-            button_excel.Size = new Size(144, 91);
+            button_excel.Size = new Size(150, 97);
             button_excel.TabIndex = 0;
             button_excel.Text = "โหลด";
             button_excel.TextAlign = ContentAlignment.BottomCenter;

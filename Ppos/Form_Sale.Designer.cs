@@ -743,7 +743,7 @@
             button_hole_bill.Size = new Size(115, 87);
             button_hole_bill.TabIndex = 2;
             button_hole_bill.TabStop = false;
-            button_hole_bill.Text = "พักบิล";
+            button_hole_bill.Text = "พักสินค้า";
             button_hole_bill.TextAlign = ContentAlignment.BottomCenter;
             button_hole_bill.TextImageRelation = TextImageRelation.ImageAboveText;
             button_hole_bill.UseVisualStyleBackColor = false;

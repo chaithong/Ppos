@@ -2217,8 +2217,8 @@ namespace Ppos
                 else if (!comboBox_sum_vat.Visible)
                 {
                     comboBox_sum_vat.Visible = true;
-                    comboBox_sum_fontsize.Visible = true;
-                    comboBox_sum_bold.Visible = true;
+                    comboBox_sum_vat_fontsize.Visible = true;
+                    comboBox_sum_vat_bold.Visible = true;
                 }
                 else if (!comboBox_pro.Visible)
                 {

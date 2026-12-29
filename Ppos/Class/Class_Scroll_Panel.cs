@@ -48,14 +48,14 @@ namespace Ppos.Class
                                         if (control3 is not DataGridView)
                                         {
                                             RegisterEvents(control3);
-                                            /*foreach (Control control4 in control3.Controls)
+                                            foreach (Control control4 in control3.Controls)
                                             {
                                                 if (control4 is not DataGridView)
                                                 {
                                                     RegisterEvents(control4);
                                                 }
                                                    
-                                            }*/
+                                            }
                                         }
                                            
                                         

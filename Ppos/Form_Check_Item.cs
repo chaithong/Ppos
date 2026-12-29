@@ -276,7 +276,7 @@ namespace Ppos
                                 }
 
                                 dataGridView_item.Rows.Add("ประเภทส่วนลด :", dt.Rows[0]["offer_type"].ToString()! + " " + dt.Rows[0]["offer_value"].ToString()! + " " + dt.Rows[0]["discount_type"].ToString()!);
-                                dataGridView_item.Rows.Add("การใช้งานต่อบิล :", dt.Rows[0]["repeat"].ToString()!);
+                                dataGridView_item.Rows.Add("การใช้งานต่อใบเสร็จ :", dt.Rows[0]["repeat"].ToString()!);
                                 dataGridView_item.Rows.Add("วันที่ใช้งาน :", dt.Rows[0]["start_date"].ToString()! + " ถึง " + dt.Rows[0]["end_date"].ToString()!);
                                 if (dt.Rows[0]["end_time"].ToString()! != "00:00")
                                 {

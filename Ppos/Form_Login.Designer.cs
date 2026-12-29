@@ -59,6 +59,7 @@
             // pictureBox_logo
             // 
             pictureBox_logo.Dock = DockStyle.Bottom;
+            pictureBox_logo.Image = (Image)resources.GetObject("pictureBox_logo.Image");
             pictureBox_logo.Location = new Point(0, 16);
             pictureBox_logo.Margin = new Padding(0);
             pictureBox_logo.Name = "pictureBox_logo";
@@ -66,8 +67,6 @@
             pictureBox_logo.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox_logo.TabIndex = 0;
             pictureBox_logo.TabStop = false;
-            pictureBox_logo.MouseEnter += pictureBox_logo_MouseEnter;
-            pictureBox_logo.MouseLeave += pictureBox_logo_MouseLeave;
             // 
             // tableLayoutPanel_back
             // 

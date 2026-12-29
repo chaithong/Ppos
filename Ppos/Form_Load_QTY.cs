@@ -6,6 +6,7 @@ using System.Data;
 using System.Data.SQLite;
 using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -75,11 +76,6 @@ namespace Ppos
         // สรรหาฟังก์ชันจากภายนอกมาช่วยดึง Process ID ของหน้าต่าง Excel
         [DllImport("user32.dll")]
         private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
-        /// <summary>
-        /// ปุ่มรูปแบบ
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void button_template_Click(object sender, EventArgs e)
         {
             try
@@ -93,14 +89,15 @@ namespace Ppos
                     {
                         using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                         {
-                            saveFileDialoge.FileName = "ปรับจำนวน_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                            saveFileDialoge.FileName = "ปรับจำนวน";
                             saveFileDialoge.DefaultExt = ".Xlsx";
                             saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                             saveFileDialoge.Title = "บันทึกรูปแบบปรับจำนวน";
+                            saveFileDialoge.OverwritePrompt = false;
 
                             if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                             {
-                                path_load = saveFileDialoge.FileName;
+                                path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
 
                                 button_download_all_item.Enabled = false;
 
@@ -128,7 +125,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_template_DoWork(object sender, DoWorkEventArgs e)
         {
             try
@@ -321,14 +317,14 @@ namespace Ppos
             }
             catch { }
         }
-
         private void backgroundWorker_template_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
             {
                 Class_Parameter.runbackground = false;
 
-                MessageBox.Show(path_load, "ดาวน์โหลดรูปแบบปรับจำนวน เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
+                //  MessageBox.Show(path_load, "ดาวน์โหลดรูปแบบปรับจำนวน เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 button_download_all_item.Enabled = true;
 
@@ -347,12 +343,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
-        /// <summary>
-        /// // ปุ่มอัพโหลด
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void button_upload_Click(object sender, EventArgs e)
         {
             try
@@ -388,7 +378,6 @@ namespace Ppos
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_upload_DoWork(object sender, DoWorkEventArgs e)
         {
             try
@@ -904,12 +893,6 @@ where iteq.cus <> '') and status = '';";
                 Class_Parameter.runbackground = false;
             }
         }
-
-        /// <summary>
-        /// // ปุ่มข้อมูลไม่ถูกต้อง
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void button_error_Click(object sender, EventArgs e)
         {
             try
@@ -917,15 +900,15 @@ where iteq.cus <> '') and status = '';";
                 panel_load.Focus();
                 using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                 {
-                    saveFileDialoge.FileName = "ปรับจำนวน_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                    saveFileDialoge.FileName = "ปรับจำนวนข้อมูลไม่ถูกต้อง";
                     saveFileDialoge.DefaultExt = ".Xlsx";
                     saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                     saveFileDialoge.Title = "บันทึกไฟล์";
-
+                    saveFileDialoge.OverwritePrompt = false;
 
                     if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                     {
-                        path_load = saveFileDialoge.FileName;
+                        path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
 
 
                         button_download_all_item.Enabled = false;
@@ -947,8 +930,6 @@ where iteq.cus <> '') and status = '';";
                 Class_Parameter.runbackground = false;
             }
         }
-
-
         private void backgroundWorker_error_DoWork(object sender, DoWorkEventArgs e)
         {
             try
@@ -1110,14 +1091,14 @@ WHERE iteq.status <> '';";
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_error_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
             {
                 Class_Parameter.runbackground = false;
 
-                MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
+                // MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 panel_load.Width = 0;
 
@@ -1135,19 +1116,16 @@ WHERE iteq.status <> '';";
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void button_download_all_item_MouseEnter(object sender, EventArgs e)
         {
             button_download_all_item.Image = Class_Image.resizeImage(Ppos.Properties.Resources.Excel, new Size(80, 80));
 
         }
-
         private void button_download_all_item_MouseLeave(object sender, EventArgs e)
         {
             button_download_all_item.Image = Class_Image.resizeImage(Ppos.Properties.Resources.Excel, new Size(60, 60));
 
         }
-
         private void button_MouseEnter(object sender, EventArgs e)
         {
             try
@@ -1160,7 +1138,6 @@ WHERE iteq.status <> '';";
 
             }
         }
-
         private void button_MouseLeave(object sender, EventArgs e)
         {
             try
@@ -1185,7 +1162,6 @@ WHERE iteq.status <> '';";
 
             }
         }
-
         private void label_leave(object sender, EventArgs e)
         {
             try
@@ -1198,7 +1174,6 @@ WHERE iteq.status <> '';";
 
             }
         }
-
         private void button_download_all_item_Click(object sender, EventArgs e)
         {
             try
@@ -1212,15 +1187,16 @@ WHERE iteq.status <> '';";
                     {
                         using (SaveFileDialog saveFileDialoge = new SaveFileDialog())
                         {
-                            saveFileDialoge.FileName = "สินค้า_" + DateTime.Now.ToString("ddMMyyyy_HHmmss");
+                            saveFileDialoge.FileName = "สินค้า";
                             saveFileDialoge.DefaultExt = ".Xlsx";
                             saveFileDialoge.Filter = "Xlsx|*.Xlsx";
                             saveFileDialoge.Title = "บันทึกไฟล์สินค้า";
-
+                            saveFileDialoge.OverwritePrompt = false;
 
                             if (saveFileDialoge.ShowDialog(this) == DialogResult.OK)
                             {
-                                path_load = saveFileDialoge.FileName;
+                                path_load = Class_FileHelper.GetUniqueFilePath(Path.GetDirectoryName(saveFileDialoge.FileName)!, Path.GetFileName(saveFileDialoge.FileName));
+
 
                                 panel_load.Focus();
 
@@ -1424,14 +1400,14 @@ WHERE iteq.status <> '';";
                 Class_Parameter.runbackground = false;
             }
         }
-
         private void backgroundWorker_load_all_item_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             try
             {
                 Class_Parameter.runbackground = false;
 
-                MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
+                // MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 button_download_all_item.Visible = true;
 

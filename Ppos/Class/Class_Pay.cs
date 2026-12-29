@@ -96,7 +96,7 @@ namespace Ppos.Class
                                         dt.Rows[i]["qty_small"].ToString()!,
                                         dt.Rows[i]["qty"].ToString()!,
                                         dt.Rows[i]["item_cost_avg"].ToString()!,
-                                        "บิลขาย",
+                                        "ใบเสร็จรับเงิน",
                                         trx_no
                                         );
                                 }

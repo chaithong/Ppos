@@ -1166,7 +1166,8 @@ namespace Ppos
         {
             try
             {
-                MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Class_ExcelHelper.AskAndOpenExcel(path_load);
+                // MessageBox.Show(path_load, "ดาวน์โหลดไฟล์ เรียบร้อย", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 button_excel.Text = "โหลด";
 

@@ -274,7 +274,7 @@
             label2.Padding = new Padding(0, 0, 10, 0);
             label2.Size = new Size(527, 67);
             label2.TabIndex = 0;
-            label2.Text = "รวมรายรับ :";
+            label2.Text = "รายได้รวม :";
             label2.TextAlign = ContentAlignment.MiddleRight;
             label2.MouseEnter += label_mouse_enter;
             label2.MouseLeave += label_mouse_leave;
@@ -349,7 +349,7 @@
             label6.Name = "label6";
             label6.Size = new Size(527, 138);
             label6.TabIndex = 0;
-            label6.Text = "รายรับสุทธิ :";
+            label6.Text = "รายได้สุทธิ :";
             label6.TextAlign = ContentAlignment.MiddleRight;
             label6.MouseEnter += label_mouse_enter;
             label6.MouseLeave += label_mouse_leave;

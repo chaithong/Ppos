@@ -75,9 +75,6 @@
             button_excel = new Button();
             customGroupBox_right_bottom = new CustomGroupBox();
             dataGridView_trans = new DataGridView();
-            backgroundWorker_excel = new System.ComponentModel.BackgroundWorker();
-            backgroundWorker_report = new System.ComponentModel.BackgroundWorker();
-            timer_search = new System.Windows.Forms.Timer(components);
             fill1 = new DataGridViewTextBoxColumn();
             no = new DataGridViewTextBoxColumn();
             date = new DataGridViewTextBoxColumn();
@@ -89,6 +86,9 @@
             item_unit = new DataGridViewTextBoxColumn();
             item_cost = new DataGridViewTextBoxColumn();
             fill2 = new DataGridViewTextBoxColumn();
+            backgroundWorker_excel = new System.ComponentModel.BackgroundWorker();
+            backgroundWorker_report = new System.ComponentModel.BackgroundWorker();
+            timer_search = new System.Windows.Forms.Timer(components);
             tableLayoutPanel_back.SuspendLayout();
             customGroupBox_left.SuspendLayout();
             tableLayoutPanel_left.SuspendLayout();
@@ -550,9 +550,10 @@
             button_excel.FlatStyle = FlatStyle.Flat;
             button_excel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             button_excel.ForeColor = Color.Black;
-            button_excel.Location = new Point(762, 3);
+            button_excel.Location = new Point(759, 0);
+            button_excel.Margin = new Padding(0);
             button_excel.Name = "button_excel";
-            button_excel.Size = new Size(144, 91);
+            button_excel.Size = new Size(150, 97);
             button_excel.TabIndex = 0;
             button_excel.Text = "โหลด";
             button_excel.TextAlign = ContentAlignment.BottomCenter;
@@ -633,22 +634,6 @@
             dataGridView_trans.TabIndex = 4;
             dataGridView_trans.CellMouseEnter += dataGridView_trans_CellMouseEnter;
             dataGridView_trans.CellMouseLeave += dataGridView_trans_CellMouseLeave;
-            // 
-            // backgroundWorker_excel
-            // 
-            backgroundWorker_excel.WorkerSupportsCancellation = true;
-            backgroundWorker_excel.DoWork += backgroundWorker_excel_DoWork;
-            backgroundWorker_excel.RunWorkerCompleted += backgroundWorker_excel_RunWorkerCompleted;
-            // 
-            // backgroundWorker_report
-            // 
-            backgroundWorker_report.WorkerSupportsCancellation = true;
-            backgroundWorker_report.DoWork += backgroundWorker_report_DoWork;
-            backgroundWorker_report.RunWorkerCompleted += backgroundWorker_report_RunWorkerCompleted;
-            // 
-            // timer_search
-            // 
-            timer_search.Tick += timer_search_Tick;
             // 
             // fill1
             // 
@@ -765,6 +750,22 @@
             fill2.MinimumWidth = 6;
             fill2.Name = "fill2";
             fill2.ReadOnly = true;
+            // 
+            // backgroundWorker_excel
+            // 
+            backgroundWorker_excel.WorkerSupportsCancellation = true;
+            backgroundWorker_excel.DoWork += backgroundWorker_excel_DoWork;
+            backgroundWorker_excel.RunWorkerCompleted += backgroundWorker_excel_RunWorkerCompleted;
+            // 
+            // backgroundWorker_report
+            // 
+            backgroundWorker_report.WorkerSupportsCancellation = true;
+            backgroundWorker_report.DoWork += backgroundWorker_report_DoWork;
+            backgroundWorker_report.RunWorkerCompleted += backgroundWorker_report_RunWorkerCompleted;
+            // 
+            // timer_search
+            // 
+            timer_search.Tick += timer_search_Tick;
             // 
             // Form_Report_Adjust
             // 

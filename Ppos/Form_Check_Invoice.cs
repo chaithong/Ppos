@@ -119,7 +119,7 @@ namespace Ppos
                     if (e.ColumnIndex == dataGridView_invoice.Columns["void_bill"]!.Index &&
                         dataGridView_invoice.Rows[e.RowIndex].Cells["status"].Value!.ToString() == "ขาย")
                     {
-                        if (MessageBox.Show("ต้องการยกเลิกบิล " + dataGridView_invoice.Rows[e.RowIndex].Cells["trx_no"].Value!.ToString() + " ใช่หรือไม่ ?", "ยกเลิกบิล", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+                        if (MessageBox.Show("ต้องการยกเลิกใบเสร็จ " + dataGridView_invoice.Rows[e.RowIndex].Cells["trx_no"].Value!.ToString() + " ใช่หรือไม่ ?", "ยกเลิกใบเสร็จ", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
                         {
                             trx_no_void = dataGridView_invoice.Rows[e.RowIndex].Cells["trx_no"].Value!.ToString()!;
                             id_member_void = dataGridView_invoice.Rows[e.RowIndex].Cells["id_member"].Value!.ToString()!;
@@ -401,15 +401,15 @@ namespace Ppos
                             cmd_sqlite.CommandText += "and date(ih.created_date) = '" + currentDate.ToString("yyyy-MM-dd") + "' ";
                         }
                         cmd_sqlite.CommandText += "order by ih.id desc ";
-                        if (Limit > 0 && !show_all)
+                        /*if (Limit > 0 && !show_all)
                         {
                             cmd_sqlite.CommandText += "limit " + Limit;
-                        }
+                        }*/
                         SQLiteDataReader reader = cmd_sqlite.ExecuteReader();
                         System.Data.DataTable dt = new System.Data.DataTable();
                         dt.Load(reader);
 
-                        dataGridView_invoice.Columns["seq"]!.HeaderText = "0";
+                        dataGridView_invoice.Columns["seq"]!.HeaderText = "0/0";
                         if (dt.Rows.Count > 0)
                         {
                           
@@ -508,8 +508,12 @@ namespace Ppos
                                 {
                                     dataGridView_invoice.Rows[dataGridView_invoice.RowCount - 1].DefaultCellStyle.ForeColor = Color.Red;
                                 }
-                                dataGridView_invoice.Columns["seq"]!.HeaderText = (i + 1).ToString();
+                                dataGridView_invoice.Columns["seq"]!.HeaderText = (i + 1).ToString("#,##0")+"/"+dt.Rows.Count.ToString("#,##0");
                                 dataGridView_invoice.ClearSelection();
+                                if(!show_all && i+1 == 20)
+                                {
+                                    break;
+                                }
                             }
 
                         }
